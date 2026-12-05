@@ -55,3 +55,18 @@ h2[id], section[id] { scroll-margin-top: calc(var(--hdr) + 1rem); }
 .button.quiet { color: var(--ink); background: var(--card); border-color: var(--line); }
 .contrast > p { border-top: 1px solid var(--line); }
 .legacy-content .card, .legacy-content .resource-card, .legacy-content .orbit-home-card { border-radius: var(--r-card); box-shadow: var(--shadow-sm); }
+
+/* DOM: brand, theme, menu button, links. Desktop retains brand/nav/theme. */
+.hdr__bar > .theme-toggle { order: 2; flex: none; }
+.hdr__bar > .nav-toggle { order: 3; flex: none; }
+.hdr__bar > .primary-nav { order: 1; }
+@media (max-width: 899px) {
+  .hdr__bar > .theme-toggle { order: 1; margin-left: auto; }
+  .hdr__bar > .nav-toggle { order: 2; }
+  .hdr__bar > .primary-nav { order: 3; }
+}
+.card .card-heading { font-size: 1.3rem; line-height: 1.15; }
+.chain + .term, .chain + div, .term + .term { margin-top: 1.25rem; }
+
+/* Keep the original visible theme-control glyph. */
+.hdr .theme-toggle::before { content: none; }
