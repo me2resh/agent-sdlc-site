@@ -105,6 +105,11 @@ const menus = (...entries: MenuEntry[]): Partial<Route> => ({ menus: entries });
 /** Files that every site builds. */
 const siteFiles: readonly Route[] = [
   file('/404.html', 'public/404.html'),
+  file('/fonts/archivo-latin.woff2', 'public/fonts/archivo-latin.woff2'),
+  file('/fonts/ibm-plex-mono-latin-500-normal.woff2', 'public/fonts/ibm-plex-mono-latin-500-normal.woff2'),
+  file('/fonts/OFL-Archivo.txt', 'public/fonts/OFL-Archivo.txt'),
+  file('/fonts/OFL-IBM-Plex.txt', 'public/fonts/OFL-IBM-Plex.txt'),
+
   file('/apple-touch-icon.png', 'pages/apple-touch-icon.png.ts'),
   file('/favicon.ico', 'pages/favicon.ico.ts'),
   file('/favicon.svg', 'pages/favicon.svg.ts'),
@@ -161,7 +166,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   orbit: [
-    page('/', 'overview', 'pages/index.astro', 'A portable specification for expressing durable software intent and reconciling it against current reality before work is materialised.', menus(nav('ORBIT', 1, 'agentsdlc'))),
+    page('/', 'overview', 'pages/index.astro', 'A portable specification for expressing durable software intent and reconciling it against current reality before work is materialised.', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
     titled('/concepts', 'overview', 'routes/concepts.astro', 'Concepts', 'ORBIT separates durable intent, observed project state, reconciliation, and the next bounded change.', menus(nav('Concepts', 1))),
     titled('/quick-start', 'quick-start', 'routes/quick-start.astro', 'Quick Start', 'Write one ORBIT Plan, then observe the project, reconcile, and produce one slice.'),
     titled('/specification', 'specification', 'routes/specification.astro', 'Specification', 'The ORBIT draft defines the Plan, Project Snapshot, Reconciliation, and Execution Slice.', menus(nav('Specification', 2))),
@@ -189,7 +194,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   agdr: [
-    page('/', 'overview', 'pages/index.astro', 'A durable record of a consequential technical decision made by an AI agent.', menus(nav('AgDR', 2, 'agentsdlc'))),
+    page('/', 'overview', 'pages/index.astro', 'A durable record of a consequential technical decision made by an AI agent.', menus(nav('AgDR', 2, 'agentsdlc'), footer('AgDR', 7, 'agentsdlc'), footer('AgDR', 7, 'orbit'))),
     titled('/concepts', 'overview', 'routes/concepts.astro', 'Concepts', 'An AgDR stores one consequential decision and the rationale that remains after the session.'),
     titled('/quick-start', 'quick-start', 'routes/quick-start.astro', 'Quick Start', 'Copy the AgDR template, record one decision, and check it against the published schema.', menus(nav('Quick Start', 1))),
     titled('/specification', 'specification', 'routes/specification.astro', 'Specification', 'The AgDR specification defines the file, the frontmatter, the status values, and the decision body.', menus(nav('Specification', 2))),

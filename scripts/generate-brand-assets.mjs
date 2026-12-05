@@ -22,13 +22,8 @@
 // tokens.css through apps/site/src/lib/brand.mjs, and the hash check keeps
 // them in step with the tokens.
 //
-// Fonts: the social image uses the --font-display and --font-mono stacks
-// from tokens.css. The rasterizer uses the first font in each stack that is
-// installed. To get Spectral and Courier Prime without installing them,
-// put the TTF files (Google Fonts, OFL) in a folder, write a fontconfig
-// file that lists that folder, and run:
-//
-//   FONTCONFIG_FILE=/path/to/fonts.conf node scripts/generate-brand-assets.mjs
+// Fonts: use the self-hosted OFL fonts through Fontconfig so the output
+// does not depend on which fonts are installed on the build machine.
 
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -49,6 +44,16 @@ import { sites } from '../apps/site/src/lib/site.ts';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const tokensCss = readFileSync(join(root, 'packages/design-system/tokens.css'), 'utf8');
 const outDir = join(root, 'apps/site/src/assets/brand');
+
+if (!process.env.FONTCONFIG_FILE) {
+  const fontCache = join(root, 'apps/site/.astro/brand-fonts');
+  mkdirSync(fontCache, { recursive: true });
+  const xml = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const config = join(fontCache, 'fonts.conf');
+  writeFileSync(config, `<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd"><fontconfig><dir>${xml(join(root, 'apps/site/public/fonts'))}</dir><cachedir>${xml(fontCache)}</cachedir></fontconfig>`);
+  process.env.FONTCONFIG_FILE = config;
+}
+
 
 /** @param {string} svg @param {number} width @param {number} height */
 async function rasterize(svg, width, height) {

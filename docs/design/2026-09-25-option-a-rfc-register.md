@@ -1,3 +1,5 @@
+> Superseded by [the accepted ApexYard alignment decision](2026-12-05-apexyard-alignment.md), approved 5 Dec 2026.
+
 # Design decision: Option A, "RFC Register"
 
 Date: 2026-09-25
