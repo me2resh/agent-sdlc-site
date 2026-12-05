@@ -5,8 +5,9 @@
 //   - A site build contains a page or file only when this registry assigns
 //     it to that site. scripts/validate-routes.mjs compares each build with
 //     this list, in the two directions.
-//   - seo.ts reads this list for sitemap.xml and for the canonical owner of
-//     a page. There is no second route list.
+//   - seo.ts reads this list for sitemap.xml, the canonical owner of a
+//     page, and the title and description of each page. There is no second
+//     route list.
 //   - Paths use the one URL form: no trailing slash, except the root "/".
 //   - The primary nav and the footer of each site read this list through
 //     menuLinks() (agent-sdlc-site#16, design #18 section 7.3). A menu entry
@@ -25,6 +26,8 @@
 //
 // This module has no runtime import, so the Node validators can import it.
 import { publishedSchemas } from './published-schemas.mjs';
+// Home descriptions repeat the site descriptions in src/lib/site.ts. The
+// route validator checks that the two copies stay the same.
 import type { SiteKey } from './site';
 
 /** The section of a page. The 9 standard sections come from design #18 section 1.1. */
@@ -62,6 +65,13 @@ export interface Route {
   readonly sitemap?: boolean;
   /** The menu entries that link to this route. */
   readonly menus?: readonly MenuEntry[];
+  /**
+   * The document title before " — {site name}". Omit it on the home page.
+   * The home page uses "{site name} — {kicker}".
+   */
+  readonly title?: string;
+  /** The meta description. Required for a page. Unique across the three sites. */
+  readonly description?: string;
 }
 
 /** One link to a route in the primary nav or the footer of a site. */
@@ -83,7 +93,8 @@ export interface MenuLink {
   readonly owner: SiteKey;
 }
 
-const page = (path: string, section: Section, source: string, extra: Partial<Route> = {}): Route => ({ path, kind: 'page', section, source, ...extra });
+const page = (path: string, section: Section, source: string, description: string, extra: Partial<Route> = {}): Route => ({ path, kind: 'page', section, source, description, ...extra });
+const titled = (path: string, section: Section, source: string, title: string, description: string, extra: Partial<Route> = {}): Route => page(path, section, source, description, { title, ...extra });
 const file = (path: string, source: string, section: Section = 'site'): Route => ({ path, kind: 'file', section, source });
 const nav = (label: string, order: number, site?: SiteKey): MenuEntry => ({ menu: 'nav', label, order, ...(site ? { site } : {}) });
 const footer = (label: string, order: number, site?: SiteKey): MenuEntry => ({ menu: 'footer', label, order, ...(site ? { site } : {}) });
@@ -115,7 +126,8 @@ const siteFiles: readonly Route[] = [
 
 // The short interoperability page on ORBIT and AgDR. agentsdlc.ai owns the
 // profile (#25, PR #28). The page stays until the edge layer is live (Q12).
-const interoperabilityShort = page('/interoperability', 'overview', 'pages/interoperability.astro', { canonicalOwner: 'agentsdlc' });
+// Each copy has its own description. The canonical URL still points at agentsdlc.ai.
+const interoperabilityShort = (description: string): Route => titled('/interoperability', 'overview', 'pages/interoperability.astro', 'Interoperability', description, { canonicalOwner: 'agentsdlc' });
 
 const orbitExamples: readonly [string, readonly string[]][] = [
   ['plan', ['minimal', 'customer-sso']],
@@ -126,33 +138,55 @@ const orbitExamples: readonly [string, readonly string[]][] = [
 
 const orbitSchemaRecords = ['plan', 'project-snapshot', 'reconciliation', 'execution-slice'] as const;
 
+const orbitSchemaPages: Record<(typeof orbitSchemaRecords)[number], readonly [string, string]> = {
+  plan: ['Plan resource', 'The Plan resource records durable intent, outcomes, and acceptance criteria.'],
+  'project-snapshot': ['Project Snapshot resource', 'The Project Snapshot resource records project and repository state at one time.'],
+  reconciliation: ['Reconciliation resource', 'The Reconciliation resource assesses a Plan revision against a Project Snapshot.'],
+  'execution-slice': ['Execution Slice resource', 'The Execution Slice resource describes one bounded change and its provenance.']
+};
+
+const orbitExamplePages: Record<string, readonly [string, string]> = {
+  'plan/minimal': ['Plan: Minimal Plan', 'A minimal Plan record that validates against the ORBIT Plan schema.'],
+  'plan/customer-sso': ['Plan: Complete Plan', 'A complete Plan record with outcomes and acceptance criteria for one ORBIT Plan.'],
+  'project-snapshot/minimal': ['Project Snapshot: Minimal Project Snapshot', 'A minimal Project Snapshot with only the required fields and an empty repository list.'],
+  'project-snapshot/customer-platform': ['Project Snapshot: Complete Project Snapshot', 'A complete Project Snapshot that records one repository at a point in time.'],
+  'reconciliation/minimal': ['Reconciliation: Minimal Reconciliation', 'A minimal Reconciliation that assesses one Plan against one Project Snapshot.'],
+  'reconciliation/partial-verification': ['Reconciliation: Complete Reconciliation', 'A complete Reconciliation with criterion assessments and the evidence behind them.'],
+  'execution-slice/minimal': ['Execution Slice: Minimal Execution Slice', 'A minimal Execution Slice that names one bounded ORBIT change.'],
+  'execution-slice/customer-sso': ['Execution Slice: Complete Execution Slice', 'A complete Execution Slice with scope, exclusions, and repository provenance.']
+};
+
 /** Pages and files of each site. The sitemap uses this order. */
 export const routes: Record<SiteKey, readonly Route[]> = {
   agentsdlc: [
-    page('/', 'overview', 'pages/index.astro', menus(footer('About Agent SDLC', 1), footer('About Agent SDLC', 1, 'orbit'), footer('About Agent SDLC', 1, 'agdr'))),
-    page('/standards', 'overview', 'routes/standards.astro', menus(footer('Standards', 3))),
-    page('/interoperability', 'overview', 'pages/interoperability.astro', menus(nav('Interoperability', 3))),
-    page('/governance', 'governance', 'pages/[slug].astro', menus(nav('About', 4))),
-    page('/implementations', 'implementations', 'pages/[slug].astro', menus(footer('Implementations', 4))),
-    page('/contribute', 'governance', 'pages/[slug].astro', menus(footer('Contribute', 5))),
+    page('/', 'overview', 'pages/index.astro', 'Portable planning, execution context and decision provenance for agentic software engineering.', menus(footer('About Agent SDLC', 1), footer('About Agent SDLC', 1, 'orbit'), footer('About Agent SDLC', 1, 'agdr'))),
+    titled('/standards', 'overview', 'routes/standards.astro', 'Standards', 'ORBIT and AgDR are the open specifications in the Agent SDLC family.', menus(footer('Standards', 3))),
+    titled('/interoperability', 'overview', 'pages/interoperability.astro', 'Interoperability', 'An optional profile for references between ORBIT and AgDR artefacts.', menus(nav('Interoperability', 3))),
+    titled('/governance', 'governance', 'pages/[slug].astro', 'Governance', 'How Agent SDLC specifications are proposed, reviewed, and published.', menus(nav('About', 4))),
+    titled('/implementations', 'implementations', 'pages/[slug].astro', 'Implementations', 'What is known about software that implements the Agent SDLC specifications.', menus(footer('Implementations', 4))),
+    titled('/contribute', 'governance', 'pages/[slug].astro', 'Contribute', 'How to propose a change to an Agent SDLC specification, schema, or example.', menus(footer('Contribute', 5))),
     ...siteFiles
   ],
   orbit: [
-    page('/', 'overview', 'pages/index.astro', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
-    page('/concepts', 'overview', 'routes/concepts.astro', menus(nav('Concepts', 1))),
-    page('/quick-start', 'quick-start', 'routes/quick-start.astro'),
-    page('/specification', 'specification', 'routes/specification.astro', menus(nav('Specification', 2))),
-    page('/schemas', 'schema', 'pages/[slug].astro', menus(nav('Schemas', 3))),
-    ...orbitSchemaRecords.map(record => page(`/schemas/${record}`, 'schema', 'pages/schemas/[resource].astro')),
-    page('/adopter-guide', 'quick-start', 'routes/adopter-guide.astro', menus(nav('Adopter guide', 6))),
-    page('/reconciliation', 'overview', 'pages/[slug].astro', menus(nav('Reconciliation', 4))),
-    page('/execution-slices', 'overview', 'pages/[slug].astro', menus(nav('Execution slices', 5))),
-    page('/examples', 'examples', 'pages/[slug].astro'),
-    ...orbitExamples.flatMap(([record, slugs]) => slugs.map(slug => page(`/examples/${record}/${slug}`, 'examples', 'pages/examples/[resource]/[example].astro'))),
-    page('/conformance', 'conformance', 'pages/[slug].astro', menus(nav('Conformance', 7))),
-    page('/changelog', 'changelog', 'pages/[slug].astro', menus(nav('Changelog', 8))),
-    page('/contribute', 'governance', 'pages/[slug].astro', menus(nav('Contribute', 9), footer('Contribute', 5))),
-    interoperabilityShort,
+    page('/', 'overview', 'pages/index.astro', 'A portable specification for expressing durable software intent and reconciling it against current reality before work is materialised.', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
+    titled('/concepts', 'overview', 'routes/concepts.astro', 'Concepts', 'ORBIT separates durable intent, observed project state, reconciliation, and the next bounded change.', menus(nav('Concepts', 1))),
+    titled('/quick-start', 'quick-start', 'routes/quick-start.astro', 'Quick Start', 'Write one ORBIT Plan, then observe the project, reconcile, and produce one slice.'),
+    titled('/specification', 'specification', 'routes/specification.astro', 'Specification', 'The ORBIT draft defines the Plan, Project Snapshot, Reconciliation, and Execution Slice.', menus(nav('Specification', 2))),
+    titled('/schemas', 'schema', 'pages/[slug].astro', 'Resources & schemas', 'Four ORBIT resources, each with a JSON Schema and a stable URL.', menus(nav('Schemas', 3))),
+    ...orbitSchemaRecords.map(record => titled(`/schemas/${record}`, 'schema', 'pages/schemas/[resource].astro', orbitSchemaPages[record][0], orbitSchemaPages[record][1])),
+    titled('/adopter-guide', 'quick-start', 'routes/adopter-guide.astro', 'Adopter guide', 'How to take one outcome through an ORBIT plan, snapshot, reconciliation, and slice.', menus(nav('Adopter guide', 6))),
+    titled('/reconciliation', 'overview', 'pages/[slug].astro', 'Reconciliation', 'How a reconciler compares a Plan with current project facts and records the evidence.', menus(nav('Reconciliation', 4))),
+    titled('/execution-slices', 'overview', 'pages/[slug].astro', 'Execution slices', 'How an execution slice states one justified change, its scope, and its provenance.', menus(nav('Execution slices', 5))),
+    titled('/examples', 'examples', 'pages/[slug].astro', 'Examples', 'ORBIT examples as readable pages and as JSON that validates against the schemas.'),
+    ...orbitExamples.flatMap(([record, slugs]) => slugs.map(slug => {
+      const seo = orbitExamplePages[`${record}/${slug}`];
+      if (!seo) throw new Error(`Missing SEO for /examples/${record}/${slug}`);
+      return titled(`/examples/${record}/${slug}`, 'examples', 'pages/examples/[resource]/[example].astro', seo[0], seo[1]);
+    })),
+    titled('/conformance', 'conformance', 'pages/[slug].astro', 'Conformance', 'The evidence an ORBIT producer, observer, reconciler, or executor shows.', menus(nav('Conformance', 7))),
+    titled('/changelog', 'changelog', 'pages/[slug].astro', 'Changelog', 'Published changes to the ORBIT specification.', menus(nav('Changelog', 8))),
+    titled('/contribute', 'governance', 'pages/[slug].astro', 'Contribute', 'How to propose a change to the ORBIT specification, its schemas, or its examples.', menus(nav('Contribute', 9), footer('Contribute', 5))),
+    interoperabilityShort('The Agent SDLC interoperability profile is published on agentsdlc.ai. ORBIT stays independent.'),
     ...orbitExamples.flatMap(([record, slugs]) => slugs.map(slug => file(`/examples/${record}/${slug}.json`, 'pages/examples/[resource]/[example].json.ts', 'examples'))),
     // Legacy schema file names. Design #18 PR 7 moves them to the $id URLs.
     ...orbitSchemaRecords.flatMap(record => [
@@ -164,17 +198,17 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   agdr: [
-    page('/', 'overview', 'pages/index.astro', menus(nav('AgDR', 2, 'agentsdlc'), footer('AgDR', 7, 'agentsdlc'), footer('AgDR', 7, 'orbit'))),
-    page('/concepts', 'overview', 'routes/concepts.astro'),
-    page('/quick-start', 'quick-start', 'routes/quick-start.astro', menus(nav('Quick Start', 1))),
-    page('/specification', 'specification', 'routes/specification.astro', menus(nav('Specification', 2))),
-    page('/schema', 'schema', 'pages/[slug].astro', menus(nav('Schema', 3))),
-    page('/examples', 'examples', 'pages/[slug].astro', menus(nav('Examples', 4))),
-    page('/integrations', 'implementations', 'pages/[slug].astro', menus(nav('Integrations', 5))),
-    page('/conformance', 'conformance', 'pages/[slug].astro', menus(nav('Conformance', 6))),
-    page('/related-standards', 'overview', 'pages/[slug].astro', menus(nav('Related standards', 7))),
-    page('/changelog', 'changelog', 'pages/[slug].astro'),
-    interoperabilityShort,
+    page('/', 'overview', 'pages/index.astro', 'A durable record of a consequential technical decision made by an AI agent.', menus(nav('AgDR', 2, 'agentsdlc'), footer('AgDR', 7, 'agentsdlc'), footer('AgDR', 7, 'orbit'))),
+    titled('/concepts', 'overview', 'routes/concepts.astro', 'Concepts', 'An AgDR stores one consequential decision and the rationale that remains after the session.'),
+    titled('/quick-start', 'quick-start', 'routes/quick-start.astro', 'Quick Start', 'Copy the AgDR template, record one decision, and check it against the published schema.', menus(nav('Quick Start', 1))),
+    titled('/specification', 'specification', 'routes/specification.astro', 'Specification', 'The AgDR specification defines the file, the frontmatter, the status values, and the decision body.', menus(nav('Specification', 2))),
+    titled('/schema', 'schema', 'pages/[slug].astro', 'Schema', 'The JSON Schema that checks Agent Decision Record frontmatter.', menus(nav('Schema', 3))),
+    titled('/examples', 'examples', 'pages/[slug].astro', 'Examples', 'Example Agent Decision Records for authentication, storage, migration, and release choices.', menus(nav('Examples', 4))),
+    titled('/integrations', 'implementations', 'pages/[slug].astro', 'Integrations', 'Set up AgDR in your coding agent from a tagged source, then validate records in CI.', menus(nav('Integrations', 5))),
+    titled('/conformance', 'conformance', 'pages/[slug].astro', 'Conformance', 'What an AgDR producer, validator, and consumer each does.', menus(nav('Conformance', 6))),
+    titled('/related-standards', 'overview', 'pages/[slug].astro', 'Related standards', 'AgDR records one agent decision. Another standard can describe deliberation beside it.', menus(nav('Related standards', 7))),
+    titled('/changelog', 'changelog', 'pages/[slug].astro', 'Changelog', 'Published releases of the Agent Decision Record specification.'),
+    interoperabilityShort('The Agent SDLC interoperability profile is published on agentsdlc.ai. AgDR stays independent.'),
     file('/agdr-spec.md', 'routes/agdr-spec.md.ts', 'specification'),
     file('/changelog.md', 'routes/changelog.md.ts', 'changelog'),
     file('/schema/agdr.schema.json', 'routes/schema/agdr.schema.json.ts', 'schema'),
