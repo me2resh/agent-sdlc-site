@@ -19,27 +19,27 @@
 // source repository publishes one.
 export const AGDR_SPEC_SOURCE = {
   repo: 'me2resh/agent-decision-record',
-  ref: 'ddebc6ddb9654fc513e6308f11c5dd529ab72df3',
+  ref: 'e919620659226cca2f6ceab9e4c19bfe427d144a',
   files: [
     {
       source: 'SPEC.md',
       dest: 'apps/site/src/data/agdr/SPEC.md',
-      sha256: '309add5853803921cfd22937f7406b73d038f9d29c1ef66d9ae47b98d66c3a90'
+      sha256: 'cef192cac807b874eeccfc3675206fde653d23b3d48c6e7046fa25381bf66e59'
     },
     {
       source: 'CHANGELOG.md',
       dest: 'apps/site/src/data/agdr/CHANGELOG.md',
-      sha256: '049642b5e8209e244ba7aa005bd96d8432bf7db6f20fd4d3d2b2b709a6132792'
+      sha256: '544be73ab3feb7d4ae50d8f70007973fdcbe7ce8f6ff18bfcbf942425d5ac922'
     },
     {
       source: 'schema/agdr.schema.json',
       dest: 'apps/site/src/data/agdr/agdr.schema.json',
-      sha256: 'f5619b1bf70169f75898d4826ed3ce9896259545be37a895bfab9eea0490a937'
+      sha256: '3add7433e2607e9371ae21eb9b2c8f584e1cdaa4b491b4346a5cd177434905c0'
     },
     {
       source: 'schema/agdr-json.schema.json',
       dest: 'apps/site/src/data/agdr/agdr-json.schema.json',
-      sha256: 'c86a932cf675a5335eef0913ea9efd7d65e5a34c9db7a410e2efc7deab328e36'
+      sha256: '96e1a70d6aab212ae6a0132c79c4491ee1a595a83b94b525cfec9f9dc021214e'
     }
   ]
 };

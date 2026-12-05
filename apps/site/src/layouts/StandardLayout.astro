@@ -1,7 +1,7 @@
 ---
 import { orbitVersionBanner } from '../lib/orbit-version';
 import { currentSite, sites } from '../lib/site';
-import { agdrVersionBanner } from '../lib/agdr-changelog';
+import { agdrSourceBanner, agdrVersionBanner } from '../lib/agdr-changelog';
 import { canonicalUrl, socialImage } from '../lib/seo';
 import { menuLinks, type MenuLink } from '../lib/routes';
 import '@agent-sdlc/design-system/tokens.css';
@@ -16,7 +16,7 @@ const site = sites[key];
 // that site's URL as its canonical.
 const canonical = canonicalUrl(key, Astro.url.pathname);
 const ogImage = canonicalUrl(key, socialImage.path);
-const version = key === 'agdr' ? agdrVersionBanner : key === 'orbit' ? orbitVersionBanner : 'Agent SDLC';
+const version = key === 'agdr' ? (/^\/(specification|schema)\/?$/.test(Astro.url.pathname) ? agdrSourceBanner : agdrVersionBanner) : key === 'orbit' ? orbitVersionBanner : 'Agent SDLC';
 const title = Astro.props.title ? `${Astro.props.title} — ${site.name}` : `${site.name} — ${site.kicker}`;
 const footerLabel = key === 'agentsdlc' ? 'Agent SDLC' : `${site.name} · Agent SDLC`;
 // The nav and the footer read the route registry (src/lib/routes.ts,
