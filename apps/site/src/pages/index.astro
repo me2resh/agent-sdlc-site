@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
-import { currentSite } from '../lib/site';
 import { agdrCurrentVersion } from '../lib/agdr-changelog';
+import { currentSite } from '../lib/site';
 const key = currentSite(import.meta.env.PUBLIC_SITE_KEY);
 const agdrExample = `---
 id: AgDR-0001
@@ -21,7 +21,67 @@ Why: Native API Gateway integration and managed security.
 Trade-off: Hosted UI limitations and AWS lock-in.`;
 const interop = `{\n  \"rel\": \"implements\",\n  \"type\": \"orbit.execution-slice\",\n  \"id\": \"slice-004\"\n}`;
 ---
-{key === 'agentsdlc' && <Layout><section class="page landing"><p class="pathbar">~/agentsdlc</p><p class="eyebrow">Agent SDLC</p><h1>Open artefacts for<br />agentic software engineering.</h1><p class="lede">Agents move between sessions, tools and repositories. Engineering intent and reasoning should survive them.</p><div class="actions"><a class="button quiet" href="#standards">See how Agent SDLC works ↓</a></div><div id="standards" class="standards-heading"><p class="section-label">STANDARDS</p></div><div class="standards-grid"><section class="standard editorial"><p class="section-label">STANDARD</p><p class="standard-name">ORBIT</p><h2>Keep execution aligned<br />with durable outcomes.</h2><p class="meta">Planning and Reconciliation Specification</p><p>Define intent and outcomes once. Reconcile them against current software reality. Materialise only the next bounded execution slice.</p><a href="https://orbitspec.dev">Explore ORBIT →</a><p class="meta">orbitspec.dev</p></section><section class="standard editorial"><p class="section-label">STANDARD</p><p class="standard-name">AgDR</p><h2>Record what the agent<br />decided and why.</h2><p class="meta">Agent Decision Record Specification</p><p>Preserve consequential technical decisions and rationale beyond the agent session that created the code.</p><a href="https://agdr.dev">Explore AgDR →</a><p class="meta">agdr.dev</p></section></div><section class="editorial"><p class="section-label">HOW THEY WORK TOGETHER</p><h2>Independent by design.<br />Composable when useful.</h2><p class="meta">INTEROPERABILITY</p><p>ORBIT determines what work is justified next. AgDR preserves why a consequential technical decision was made during that work.</p><p>Neither standard depends on the other.</p><pre class="code">ORBIT Plan
+{key === 'agentsdlc' && <Layout>
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="crumb">~/agentsdlc</p>
+      <p class="label">Agent SDLC</p>
+      <h1>Open artefacts for agentic software engineering.</h1>
+      <p class="lede">Agents move between sessions, tools and repositories. Engineering intent and reasoning should survive them.</p>
+      <div class="keys"><a class="key key--primary" href="#standards">See how Agent SDLC works ↓</a><a class="key" href="https://agentsdlc.ai/interoperability">Read the interoperability profile</a></div>
+    </div>
+    <div><section class="gate-card" aria-label="Example: one change and the records that point to it">
+  <div class="gc-head"><div><h2 class="gc-pr">Pull request <code>example/app#42</code></h2><p class="gc-title">Rate limits on the public API</p></div><span class="tag tag--ex">Example</span></div>
+  <ol class="gc-rows">
+    <li class="gc-row"><div class="gc-main"><span class="gc-av" style="color:var(--accent-orbit)"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-18 16 16)"/><circle cx="26.5" cy="9" r="2.1" fill="currentColor"/></svg></span><span class="gc-step"><b>Slice</b><span>ORBIT</span></span><span class="gc-fact"><code>slice-004</code>: the next justified change</span><span class="gc-state gc-state--link">implements</span></div></li>
+    <li class="gc-row"><div class="gc-main"><span class="gc-av" style="color:var(--accent-orbit)"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-18 16 16)"/><circle cx="26.5" cy="9" r="2.1" fill="currentColor"/></svg></span><span class="gc-step"><b>Criterion</b><span>ORBIT</span></span><span class="gc-fact"><code>ac-2</code>: an acceptance criterion of the Plan</span><span class="gc-state gc-state--link">contributes-to</span></div></li>
+    <li class="gc-row"><div class="gc-main"><span class="gc-av" style="color:var(--accent-agdr)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 L13 6 H27 V26 H13 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="2" fill="currentColor"/></svg></span><span class="gc-step"><b>Decision</b><span>AgDR</span></span><span class="gc-fact"><code>agdr-12</code>: why the agent chose a token bucket</span><span class="gc-state gc-state--link">decision-record</span></div></li>
+  </ol>
+  <div class="gc-foot"><span>Typed links. Neither standard depends on the other.</span><a class="link" href="https://agentsdlc.ai/interoperability">Read the profile →</a></div>
+</section></div>
+  </div>
+</section>
+
+<section class="sec" id="standards">
+  <div class="wrap">
+    <div class="sec__head"><span class="label">STANDARDS</span><h2 class="h2">Two standards. One family.</h2></div>
+    <div class="cards cards--2">
+      <section class="card card--std" style="--c:var(--accent-orbit)">
+        <span class="std-name"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-18 16 16)"/><circle cx="26.5" cy="9" r="2.1" fill="currentColor"/></svg>ORBIT</span>
+        <span class="label">STANDARD</span><span class="label">Planning and Reconciliation Specification</span>
+        <h2 class="card-heading">Keep execution aligned with durable outcomes.</h2>
+        <p>Define intent and outcomes once. Reconcile them against current software reality. Materialise only the next bounded execution slice.</p>
+        <a class="link" style="color:var(--c)" href="https://orbitspec.dev">Explore ORBIT →</a><p class="mono">orbitspec.dev</p>
+      </section>
+      <section class="card card--std" style="--c:var(--accent-agdr)">
+        <span class="std-name"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 L13 6 H27 V26 H13 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="2" fill="currentColor"/></svg>AgDR</span>
+        <span class="label">STANDARD</span><span class="label">Agent Decision Record Specification</span>
+        <h2 class="card-heading">Record what the agent decided and why.</h2>
+        <p>Preserve consequential technical decisions and rationale beyond the agent session that created the code.</p>
+        <a class="link" style="color:var(--c)" href="https://agdr.dev">Explore AgDR →</a><p class="mono">agdr.dev</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--deep has-rail">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="wrap side">
+    <div class="side__text">
+      <span class="label">HOW THEY WORK TOGETHER</span>
+      <h2 class="h2">Independent by design. Composable when useful.</h2>
+      <p>ORBIT determines what work is justified next. AgDR preserves why a consequential technical decision was made during that work.</p>
+      <p>Neither standard depends on the other.</p>
+    </div>
+    <div><ol class="chain">
+      <li><span class="stn is-on"></span><b>ORBIT Plan</b><span>Durable intent and outcomes</span></li>
+      <li><span class="stn is-on"></span><b>Reconciliation</b><span>Evidence against current reality</span></li>
+      <li><span class="stn is-on"></span><b>Execution Slice</b><span>The next bounded change</span></li>
+      <li><span class="stn"></span><b>Agent</b><span>Writes the code and, when a choice is consequential, an AgDR</span></li>
+    </ol>
+    <div><p class="label">INTEROPERABILITY</p><pre class="term">ORBIT Plan
     ↓
 Reconciliation
     ↓
@@ -29,17 +89,183 @@ Execution Slice
     ↓
 Agent
  ├──→ Code
- └──→ AgDR</pre><pre class="code">{interop}</pre></section><section class="split"><div><p class="section-label">WHY AGENT SDLC</p><h2>Sessions disappear.<br />Engineering context should not.</h2><p>Agentic development creates useful context inside conversations, agent runs and prompts. Agent SDLC defines small durable artefacts for the parts that need to survive.</p></div><div class="contrast-rows"><div class="contrast-row"><b>Transient</b><b>Durable artefacts</b></div><div class="contrast-row"><p><strong>Conversation</strong><br />Useful while the session is active, but not a durable engineering record.</p><p><strong>ORBIT Plan</strong><br />Preserves intended outcomes.</p></div><div class="contrast-row"><p><strong>Agent session</strong><br />Ends when the run finishes or context resets.</p><p><strong>AgDR</strong><br />Preserves why a consequential technical decision was made.</p></div><div class="contrast-row"><p><strong>Runtime prompt</strong><br />Describes what the agent knew or was told at that moment.</p><p><strong>Evidence and execution provenance</strong><br />Can preserve what supported an assessment and which project state justified work.</p></div></div></section><div class="trust-strip"><b>OPEN BY DEFAULT</b><span>Versioned specifications</span><span>Machine-readable schemas</span><span>Public change history</span><span>Implementation-neutral contracts</span><a href="/governance">About Agent SDLC →</a></div></section></Layout>}
-{key === 'agdr' && <Layout><section class="page landing"><p class="pathbar">~/agdr</p><p class="eyebrow">AgDR {agdrCurrentVersion} · OPEN STANDARD</p><h1>Record what the agent decided<br />and why.</h1><p class="lede">AI agents make consequential technical choices during implementation. AgDR preserves the decision and its rationale after the session ends.</p><div class="actions"><a class="button" href="/quick-start">Adopt AgDR</a><a class="button quiet" href="#record">See an example</a><a class="button quiet" href="/specification">Read the specification</a></div><section id="record" class="editorial"><p class="section-label">THE RECORD</p><h2>A decision that survives the session.</h2><p>AgDR records the context, alternatives, decision and consequences of a consequential choice.</p><pre class="code">{agdrExample}</pre><p class="code-actions">Copy Markdown · View raw</p><p><a href="https://github.com/me2resh/agent-decision-record/blob/main/examples/AgDR-0001-auth-provider-choice.md">View source ↗</a></p></section><section class="editorial"><p class="section-label">ADOPT</p><h2>Use AgDR with the agent you already have.</h2><div class="rows"><p><b>Claude Code</b><span>Plugin <code>/agent-decision-record:decide</code> or manual <code>/decide</code></span></p><p><b>Codex</b><span><code>agdr-decide</code> skill in <code>$CODEX_HOME/skills/agdr-decide</code> (default <code>~/.codex/skills/agdr-decide</code>); invoke <code>$agdr-decide</code></span></p><p><b>Cursor</b><span>Always-on <code>.mdc</code> rule</span></p><p><b>GitHub Copilot</b><span>Repository instructions</span></p><p><b>Windsurf</b><span>Cascade rule</span></p><p><b>Any AI</b><span>System prompt instructions</span></p><p><b>Git + CI</b><span>Hooks and validator workflow</span></p></div><a href="/integrations">See installation paths →</a></section><section class="split"><div><p class="section-label">THREE FILES. ANY AGENT.</p><h2>Portable by default.</h2><p>AgDR does not require a plugin or proprietary runtime. Copy the template, schema and validator into any repository.</p><p><a href="/quick-start">Copy the setup →</a></p></div><pre class="code">agdr-template.md
+ └──→ AgDR</pre><pre class="term">{interop}</pre></div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap side">
+    <div class="side__text">
+      <span class="label">WHY AGENT SDLC</span>
+      <h2 class="h2">Sessions disappear. Engineering context should not.</h2>
+      <p>Agentic development creates useful context inside conversations, agent runs and prompts. Agent SDLC defines small durable artefacts for the parts that need to survive.</p>
+    </div>
+    <div class="contrast">
+      <span class="h">Transient</span><span class="h">Durable artefacts</span>
+      <p><b>Conversation</b>Useful while the session is active, but not a durable engineering record.</p><p><b>ORBIT Plan</b>Preserves intended outcomes.</p>
+      <p><b>Agent session</b>Ends when the run finishes or context resets.</p><p><b>AgDR</b>Preserves why a consequential technical decision was made.</p>
+      <p><b>Runtime prompt</b>Describes what the agent knew or was told at that moment.</p><p><b>Evidence and execution provenance</b>Can preserve what supported an assessment and which project state justified work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--deep">
+  <div class="wrap trust"><span class="label">OPEN BY DEFAULT</span><span class="tag">Versioned specifications</span><span class="tag">Machine-readable schemas</span><span class="tag">Public change history</span><span class="tag">Implementation-neutral contracts</span><a class="link" href="/governance">About Agent SDLC →</a></div>
+</section>
+
+</Layout>}
+{key === 'orbit' && <Layout>
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="crumb">~/orbit</p>
+      <p class="label">ORBIT</p>
+      <p class="hero__kick">ORBIT · v0.2 Draft</p>
+      <h1>Planning and reconciliation for agentic software.</h1>
+      <p class="lede">ORBIT keeps durable outcomes separate from disposable execution work. It gives teams a shared language for intent, evidence, and the next justified change.</p>
+      <div class="keys"><a class="key key--primary" href="/adopter-guide">Start adopting ORBIT</a><a class="key" href="/specification">Read the specification</a></div>
+    </div>
+    <div><section class="gate-card" aria-label="Example: one reconciliation, one row per outcome">
+  <div class="gc-head"><div><h2 class="gc-pr">Reconciliation <code>reconciliation-001</code></h2><p class="gc-title">Plan <code>plan-sso</code> against snapshot <code>2026-09-14</code></p></div><span class="tag tag--ex">Example</span></div>
+  <ol class="gc-rows">
+    <li class="gc-row"><div class="gc-main"><span class="gc-av" style="color:var(--accent-orbit)"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-18 16 16)"/><circle cx="26.5" cy="9" r="2.1" fill="currentColor"/></svg></span><span class="gc-step"><b>Outcome 1</b><span>Observed</span></span><span class="gc-fact">Evidence recorded for each criterion</span><span class="gc-state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--check-mark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Met</span></div></li>
+    <li class="gc-row"><div class="gc-main"><span class="gc-av" style="color:var(--accent-orbit)"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-18 16 16)"/><circle cx="26.5" cy="9" r="2.1" fill="currentColor"/></svg></span><span class="gc-step"><b>Outcome 2</b><span>Assessed</span></span><span class="gc-fact">One criterion has no evidence yet</span><span class="gc-state gc-state--link">Gap</span></div></li>
+    <li class="gc-row"><div class="gc-main"><span class="gc-av" style="color:var(--accent-orbit)"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-18 16 16)"/><circle cx="26.5" cy="9" r="2.1" fill="currentColor"/></svg></span><span class="gc-step"><b>Slice</b><span>Derived</span></span><span class="gc-fact"><code>slice-001</code>: the next justified change</span><span class="gc-state gc-state--link">Ready</span></div></li>
+  </ol>
+  <div class="gc-foot"><span>Durable intent stays. Only the next slice is made.</span></div>
+</section></div>
+  </div>
+</section>
+
+<section class="sec has-rail">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec__head"><span class="label">THE LOOP</span><h2 class="h2">Observe before you execute.</h2><p class="lede">ORBIT turns planning into a repeatable evidence loop. Durable intent stays stable while project reality changes.</p></div>
+    <ol class="loop" aria-label="The ORBIT loop: plan, observe, reconcile, slice, execute, then observe again"><li class="loop__s"><span class="stn"></span><h3 class="loop__n">01 · PLAN</h3><p>Durable intent</p></li><li class="loop__s"><span class="stn"></span><h3 class="loop__n">02 · OBSERVE</h3><p>Current project state</p></li><li class="loop__s"><span class="stn"></span><h3 class="loop__n">03 · RECONCILE</h3><p>Evidence and gaps</p></li><li class="loop__s"><span class="stn"></span><h3 class="loop__n">04 · SLICE</h3><p>Next justified change</p></li><li class="loop__s"><span class="stn"></span><h3 class="loop__n">05 · EXECUTE</h3><p>Provider-specific work</p></li><li class="loop__ret" aria-hidden="true"><span>↺ back to Observe after each slice</span></li></ol>
+  </div>
+</section>
+
+<section class="sec sec--deep">
+  <div class="wrap">
+    <div class="sec__head"><span class="label">Start here</span><h2 class="h2">Six ways into ORBIT.</h2></div>
+    <div class="cards"><a class="card" href="/concepts"><span class="label">Learn</span><h2 class="card-heading">Understand the model</h2><p>See how Plans, snapshots, reconciliations, and slices relate.</p><span class="link">Read Concepts →</span></a><a class="card" href="/schemas"><span class="label">Reference</span><h2 class="card-heading">Use the contracts</h2><p>Browse the four portable resources and their machine-readable schemas.</p><span class="link">Browse Schemas →</span></a><a class="card" href="/adopter-guide"><span class="label">Adopt</span><h2 class="card-heading">Connect your workflow</h2><p>Introduce ORBIT without replacing your agent, tracker, repository, or CI.</p><span class="link">Open adopter guide →</span></a><a class="card" href="/reconciliation"><span class="label">Reference</span><h2 class="card-heading">Reconcile reality</h2><p>Compare current project facts with durable intent and record evidence.</p><span class="link">Read Reconciliation →</span></a><a class="card" href="/execution-slices"><span class="label">Reference</span><h2 class="card-heading">Materialise one slice</h2><p>Turn justified work into a bounded, execution-ready change.</p><span class="link">Read Execution slices →</span></a><a class="card" href="/conformance"><span class="label">Adopt</span><h2 class="card-heading">Check conformance</h2><p>Keep producers, observers, reconcilers, and executors interoperable.</p><span class="link">View Conformance →</span></a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap"><div class="callout" style="display:flex;justify-content:space-between;gap:2rem;align-items:center;flex-wrap:wrap"><div><b>A Plan is not a backlog.</b><p>ORBIT defines portable planning and reconciliation artefacts. Your execution host decides how a justified slice becomes an issue, branch, agent run, or CI workflow.</p></div><a class="link" href="/conformance">See the boundaries →</a></div></div>
+</section>
+
+</Layout>}
+{key === 'agdr' && <Layout>
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="crumb">~/agdr</p>
+      <p class="hero__kick">AgDR {agdrCurrentVersion} · OPEN STANDARD</p>
+      <h1>Record what the agent decided and why.</h1>
+      <p class="lede">AI agents make consequential technical choices during implementation. AgDR preserves the decision and its rationale after the session ends.</p>
+      <div class="keys"><a class="key key--primary" href="/quick-start">Adopt AgDR</a><a class="key" href="#record">See an example</a><a class="key" href="/specification">Read the specification</a></div>
+    </div>
+    <div><section class="gate-card" aria-label="Example: the validator checks one AgDR">
+  <div class="gc-tabs" aria-hidden="true"><span class="gc-tab is-on">Checks</span><span class="gc-tab">Record</span></div>
+  <div class="gc-head"><div><h2 class="gc-pr">Decision record <code>AgDR-0001</code></h2><p class="gc-title">Auth Provider for Serverless Chrome Extension</p></div><span class="tag tag--ex">Example</span></div>
+  <ol class="gc-rows">
+    <li class="gc-row"><div class="gc-main"><span class="gc-av" style="color:var(--accent-agdr)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 L13 6 H27 V26 H13 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="2" fill="currentColor"/></svg></span><span class="gc-step"><b>Metadata</b><span>Frontmatter</span></span><span class="gc-fact"><code>agent</code>, <code>model</code>, <code>trigger</code>, <code>timestamp</code></span><span class="gc-state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--check-mark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Valid</span></div></li>
+    <li class="gc-row"><div class="gc-main"><span class="gc-av" style="color:var(--accent-agdr)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 L13 6 H27 V26 H13 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="2" fill="currentColor"/></svg></span><span class="gc-step"><b>Status</b><span>Enum</span></span><span class="gc-fact"><code>executed</code></span><span class="gc-state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--check-mark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Valid</span></div></li>
+    <li class="gc-row"><div class="gc-main"><span class="gc-av" style="color:var(--accent-agdr)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 L13 6 H27 V26 H13 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="2" fill="currentColor"/></svg></span><span class="gc-step"><b>Identity</b><span>Filename</span></span><span class="gc-fact"><code>AgDR-0001-auth-provider-choice.md</code></span><span class="gc-state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--check-mark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Valid</span></div></li>
+    <li class="gc-row"><div class="gc-main"><span class="gc-av" style="color:var(--accent-agdr)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 L13 6 H27 V26 H13 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="2" fill="currentColor"/></svg></span><span class="gc-step"><b>Sections</b><span>Body</span></span><span class="gc-fact">Context, alternatives, decision, consequences</span><span class="gc-state"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--check-mark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Valid</span></div></li>
+  </ol>
+  <div class="gc-foot"><code>node scripts/validate-agdr.js</code><span>0 errors</span></div>
+</section></div>
+  </div>
+</section>
+
+<section class="sec" id="record">
+  <div class="wrap side">
+    <div class="side__text"><span class="label">THE RECORD</span><h2 class="h2">A decision that survives the session.</h2><p>AgDR records the context, alternatives, decision and consequences of a consequential choice.</p><a class="link" href="https://github.com/me2resh/agent-decision-record/blob/main/examples/AgDR-0001-auth-provider-choice.md">View source ↗</a></div>
+    <div><pre class="term">{agdrExample}</pre></div>
+  </div>
+</section>
+
+<section class="sec sec--deep">
+  <div class="wrap side">
+    <div class="side__text"><span class="label">ADOPT</span><h2 class="h2">Use AgDR with the agent you already have.</h2><a class="link" href="/integrations">See installation paths →</a></div>
+    <ul class="rows"><li><b>Claude Code</b><span>Plugin <code>/agent-decision-record:decide</code> or manual <code>/decide</code></span></li><li><b>Codex</b><span><code>agdr-decide</code> skill in <code>$CODEX_HOME/skills/agdr-decide</code> (default <code>~/.codex/skills/agdr-decide</code>); invoke <code>$agdr-decide</code></span></li><li><b>Cursor</b><span>Always-on <code>.mdc</code> rule</span></li><li><b>GitHub Copilot</b><span>Repository instructions</span></li><li><b>Windsurf</b><span>Cascade rule</span></li><li><b>Any AI</b><span>System prompt instructions</span></li><li><b>Git + CI</b><span>Hooks and validator workflow</span></li></ul>
+  </div>
+</section>
+
+<section class="sec has-rail">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="wrap side">
+    <div class="side__text"><span class="label">THREE FILES. ANY AGENT.</span><h2 class="h2">Portable by default.</h2><p>AgDR does not require a plugin or proprietary runtime. Copy the template, schema and validator into any repository.</p><a class="link" href="/quick-start">Copy the setup →</a></div>
+    <div><ol class="chain">
+      <li><span class="stn is-on"></span><b><code>agdr-template.md</code></b><span>The record shape</span></li>
+      <li><span class="stn is-on"></span><b><code>agdr.schema.json</code></b><span>The machine-readable contract</span></li>
+      <li><span class="stn is-on"></span><b><code>validate-agdr.js</code></b><span>The check in Git hooks and CI</span></li>
+      <li><span class="stn"></span><b><code>docs/agdr/AgDR-*.md</code></b><span>Your records</span></li>
+    </ol><pre class="term">agdr-template.md
        +
 agdr.schema.json
        +
 validate-agdr.js
        ↓
-docs/agdr/AgDR-*.md</pre></section><section class="editorial"><p class="section-label">MACHINE CHECKABLE</p><h2>A standard the agent can fail.</h2><p>The repository validator checks metadata, enums, filename identity, required sections, Y-statements, unique IDs and supersession references.</p><pre class="terminal">$ node scripts/validate-agdr.js docs/agdr/*.md
+docs/agdr/AgDR-*.md</pre></div>
+  </div>
+</section>
+
+<section class="sec sec--deep">
+  <div class="wrap side">
+    <div class="side__text">
+      <span class="label">MACHINE CHECKABLE</span>
+      <h2 class="h2">A standard the agent can fail.</h2>
+      <p>The repository validator checks metadata, enums, filename identity, required sections, Y-statements, unique IDs and supersession references.</p>
+      <a class="link" href="https://github.com/me2resh/agent-decision-record/blob/main/scripts/validate-agdr.js">View validator source ↗</a>
+    </div>
+    <pre class="term">$ node scripts/validate-agdr.js docs/agdr/*.md
 ✓ AgDR-0001 valid
 ✓ AgDR-0002 valid
 
 2 records checked
-0 errors</pre><p><a href="https://github.com/me2resh/agent-decision-record/blob/main/scripts/validate-agdr.js">View validator source ↗</a></p></section><section class="split"><div><p class="section-label">WHEN TO RECORD</p><h2>Record choices that change the system.</h2><p><b>Create an AgDR</b><br />Choose a library, architecture, storage model, migration strategy, security approach or lasting project convention.</p></div><div><p><b>Do not create an AgDR</b><br />Variable names, formatting, routine refactoring, existing conventions and straightforward fixes.</p></div></section><section class="split"><div><p class="section-label">ADR VS AGDR</p><h2>AgDR complements ADR.</h2></div><div class="comparison"><p><b>ADR</b><br />Human or team · design process · usually manual</p><p><b>AgDR</b><br />AI agent · during execution · metadata and automated checks</p></div></section><section class="editorial"><p class="section-label">REAL EXAMPLES</p><h2>Decisions from the repository.</h2><p>Authentication, data models, migration strategies, mobile architecture, release workflows and image loading.</p><a href="/examples">Browse examples →</a></section><section class="editorial"><p class="section-label">INTEROPERABILITY</p><h2>Independent by design.</h2><p>AgDR remains useful on its own. With ORBIT, a record can optionally reference the execution slice or outcome context where the decision was made.</p><a href="https://agentsdlc.ai/interoperability">Read the profile →</a></section></section></Layout>}
-{key === 'orbit' && <Layout><section class="page orbit-home"><div class="orbit-kicker"><span>ORBIT</span><span>·</span><span>v0.1 Draft</span></div><h1>Planning and reconciliation for agentic software.</h1><p class="lede">ORBIT keeps durable outcomes separate from disposable execution work. It gives teams a shared language for intent, evidence, and the next justified change.</p><div class="button-row"><a class="button" href="/quick-start">Start with the quick start</a><a class="button quiet" href="/specification">Read the specification</a></div><div class="orbit-home-grid"><a class="orbit-home-card" href="/concepts"><span>Learn</span><h2>Understand the model</h2><p>See how Plans, snapshots, reconciliations, and slices relate.</p><strong>Read Concepts →</strong></a><a class="orbit-home-card" href="/schemas"><span>Reference</span><h2>Use the contracts</h2><p>Browse the four portable resources and their machine-readable schemas.</p><strong>Browse Schemas →</strong></a><a class="orbit-home-card" href="/adopter-guide"><span>Adopt</span><h2>Connect your workflow</h2><p>Introduce ORBIT without replacing your agent, tracker, repository, or CI.</p><strong>Open Implementation guide →</strong></a><a class="orbit-home-card" href="/reconciliation"><span>Reference</span><h2>Reconcile reality</h2><p>Compare current project facts with durable intent and record evidence.</p><strong>Read Reconciliation →</strong></a><a class="orbit-home-card" href="/execution-slices"><span>Reference</span><h2>Materialise one slice</h2><p>Turn justified work into a bounded, execution-ready change.</p><strong>Read Execution slices →</strong></a><a class="orbit-home-card" href="/conformance"><span>Adopt</span><h2>Check conformance</h2><p>Keep producers, observers, reconcilers, and executors interoperable.</p><strong>View Conformance →</strong></a></div><section class="editorial"><p class="section-label">THE LOOP</p><h2>Observe before you execute.</h2><p>ORBIT turns planning into a repeatable evidence loop. Durable intent stays stable while project reality changes.</p><div class="orbit-home-loop"><div><b>01 · PLAN</b><span>Durable intent</span></div><div><b>02 · OBSERVE</b><span>Current project state</span></div><div><b>03 · RECONCILE</b><span>Evidence and gaps</span></div><div><b>04 · SLICE</b><span>Next justified change</span></div><div><b>05 · EXECUTE</b><span>Provider-specific work</span></div></div></section><div class="orbit-home-note"><p><strong>A Plan is not a backlog.</strong><br />ORBIT defines portable planning and reconciliation artefacts. Your execution host decides how a justified slice becomes an issue, branch, agent run, or CI workflow.</p><a href="/conformance">See the boundaries →</a></div></section></Layout>}
+0 errors</pre>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap side">
+    <div class="side__text">
+      <span class="label">WHEN TO RECORD</span>
+      <h2 class="h2">Record choices that change the system.</h2>
+      <p><b>Create an AgDR</b><br />Choose a library, architecture, storage model, migration strategy, security approach or lasting project convention.</p>
+    </div>
+    <div class="callout"><p><b>Do not create an AgDR</b><br />Variable names, formatting, routine refactoring, existing conventions and straightforward fixes.</p></div>
+  </div>
+</section>
+
+<section class="sec sec--deep">
+  <div class="wrap side">
+    <div class="side__text"><span class="label">ADR VS AGDR</span><h2 class="h2">AgDR complements ADR.</h2></div>
+    <div class="cards cards--2">
+      <div class="card"><p><b>ADR</b><br />Human or team · design process · usually manual</p></div>
+      <div class="card"><p><b>AgDR</b><br />AI agent · during execution · metadata and automated checks</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap side">
+    <div class="side__text"><span class="label">REAL EXAMPLES</span><h2 class="h2">Decisions from the repository.</h2></div>
+    <div class="side__text"><p>Authentication, data models, migration strategies, mobile architecture, release workflows and image loading.</p><a class="link" href="/examples">Browse examples →</a></div>
+  </div>
+</section>
+
+<section class="sec sec--deep has-rail">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="wrap side">
+    <div class="side__text"><span class="label">INTEROPERABILITY</span><h2 class="h2">Independent by design.</h2></div>
+    <div class="side__text"><p>AgDR remains useful on its own. With ORBIT, a record can optionally reference the execution slice or outcome context where the decision was made.</p><a class="link" href="https://agentsdlc.ai/interoperability">Read the profile →</a></div>
+  </div>
+</section>
+</Layout>}
