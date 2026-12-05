@@ -94,6 +94,11 @@ const menus = (...entries: MenuEntry[]): Partial<Route> => ({ menus: entries });
 /** Files that every site builds. */
 const siteFiles: readonly Route[] = [
   file('/404.html', 'public/404.html'),
+  file('/fonts/archivo-latin.woff2', 'public/fonts/archivo-latin.woff2'),
+  file('/fonts/ibm-plex-mono-latin-500-normal.woff2', 'public/fonts/ibm-plex-mono-latin-500-normal.woff2'),
+  file('/fonts/OFL-Archivo.txt', 'public/fonts/OFL-Archivo.txt'),
+  file('/fonts/OFL-IBM-Plex.txt', 'public/fonts/OFL-IBM-Plex.txt'),
+
   file('/apple-touch-icon.png', 'pages/apple-touch-icon.png.ts'),
   file('/favicon.ico', 'pages/favicon.ico.ts'),
   file('/favicon.svg', 'pages/favicon.svg.ts'),
@@ -131,7 +136,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   orbit: [
-    page('/', 'overview', 'pages/index.astro', menus(nav('ORBIT', 1, 'agentsdlc'))),
+    page('/', 'overview', 'pages/index.astro', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
     page('/concepts', 'overview', 'routes/concepts.astro', menus(nav('Concepts', 1))),
     page('/quick-start', 'quick-start', 'routes/quick-start.astro'),
     page('/specification', 'specification', 'routes/specification.astro', menus(nav('Specification', 2))),
@@ -155,7 +160,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   agdr: [
-    page('/', 'overview', 'pages/index.astro', menus(nav('AgDR', 2, 'agentsdlc'))),
+    page('/', 'overview', 'pages/index.astro', menus(nav('AgDR', 2, 'agentsdlc'), footer('AgDR', 7, 'agentsdlc'), footer('AgDR', 7, 'orbit'))),
     page('/concepts', 'overview', 'routes/concepts.astro'),
     page('/quick-start', 'quick-start', 'routes/quick-start.astro', menus(nav('Quick Start', 1))),
     page('/specification', 'specification', 'routes/specification.astro', menus(nav('Specification', 2))),
