@@ -2,6 +2,12 @@
 
 Running log of material architecture choices in this repository. Newest first.
 
+## 2026-12-05: Scheduled uptime checks
+
+- **Ticket:** GH-82.
+- **Change:** Add `.github/workflows/uptime.yml`. Every 15 minutes, and on a manual run, it requests each URL in the list at the top of the script, checks the status and any required body text, and reads each host certificate. A failure opens or comments on one issue labelled `uptime`. A run where every check passes closes open `uptime` issues. The decision record is `docs/agdr/AgDR-0004-uptime-check.md`.
+- **Reasoning:** The sites need a check that stays in this repository and uses the runner's curl, openssl, and gh. The workflow token is the only credential. A scheduled workflow matches the other report-only schedules and keeps the URL list next to the workflow. See AgDR-0004 for the options set aside (an external monitor, and Route 53 health checks).
+
 ## 2026-10-31: ORBIT schema pin and drift report
 
 - **Ticket:** GH-45 / ORBIT pages behind orbit-spec.
