@@ -12,6 +12,11 @@
 //   - og:url differs from the canonical URL,
 //   - a page has no favicon links, no og:image, or no Twitter Card tags, or
 //     a file they name is missing from the build,
+//   - a page title or meta description differs from the route registry, or
+//     two built pages share one (GH-52),
+//   - JSON-LD is missing, does not parse, or has no WebSite and Organization,
+//   - twitter:site is present for a site with no account, or absent for a
+//     site that has one,
 //   - robots.txt names a different sitemap,
 //   - a redirect stub is in a sitemap.
 //
@@ -25,6 +30,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { routes } from '../apps/site/src/lib/routes.ts';
+import { documentTitle, sites, twitterSite } from '../apps/site/src/lib/site.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'apps/site/dist');
@@ -76,6 +83,11 @@ function meta(html, attr, name) {
   return all(html, new RegExp(`<meta ${attr}="${name.replace(/[:.]/g, '\\$&')}" content="([^"]*)"`, 'g'));
 }
 
+/** @param {string} value */
+function decode(value) {
+  return value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
+
 /** @type {Record<string, Set<string>>} */
 const sitemaps = {};
 for (const key of SITES) {
@@ -92,6 +104,10 @@ for (const key of SITES) {
 
 let pageCount = 0;
 let stubCount = 0;
+/** @type {Map<string, string>} */
+const seenTitles = new Map();
+/** @type {Map<string, string>} */
+const seenDescriptions = new Map();
 for (const key of SITES) {
   const origin = origins[key];
   const siteDir = join(dist, key);
@@ -160,6 +176,53 @@ for (const key of SITES) {
     if (meta(html, 'name', 'twitter:card')[0] !== 'summary_large_image') problems.push(`${where}: no twitter:card summary_large_image`);
     const twitterImage = meta(html, 'name', 'twitter:image');
     if (twitterImage[0] !== ogImage[0]) problems.push(`${where}: twitter:image differs from og:image`);
+
+    // Title, description, and JSON-LD (GH-52).
+    const route = routes[key].find(item => item.kind === 'page' && item.path === path);
+    const expectedTitle = documentTitle(key, route?.title);
+    const title = decode(all(html, /<title>([^<]*)<\/title>/g)[0] ?? '');
+    if (title !== expectedTitle) problems.push(`${where}: title "${title}" differs from "${expectedTitle}"`);
+    const description = decode(meta(html, 'name', 'description')[0] ?? '');
+    if (!route?.description || description !== route.description) problems.push(`${where}: meta description differs from the route registry`);
+    if (meta(html, 'property', 'og:description')[0] !== meta(html, 'name', 'description')[0]) problems.push(`${where}: og:description differs from the meta description`);
+    if (meta(html, 'name', 'twitter:description')[0] !== meta(html, 'name', 'description')[0]) problems.push(`${where}: twitter:description differs from the meta description`);
+    const priorTitle = seenTitles.get(title);
+    if (title && priorTitle) problems.push(`${where}: title "${title}" is also used by ${priorTitle}`);
+    else if (title) seenTitles.set(title, where);
+    const priorDescription = seenDescriptions.get(description);
+    if (description && priorDescription) problems.push(`${where}: description is also used by ${priorDescription}`);
+    else if (description) seenDescriptions.set(description, where);
+
+    const handle = twitterSite[key];
+    const twitterSiteTags = meta(html, 'name', 'twitter:site');
+    if (handle) {
+      if (twitterSiteTags.length !== 1 || twitterSiteTags[0] !== handle) problems.push(`${where}: twitter:site is ${twitterSiteTags.join(', ') || '(none)'}, expected ${handle}`);
+    } else if (twitterSiteTags.length !== 0) {
+      problems.push(`${where}: twitter:site is set, but ${key} has no account`);
+    }
+
+    const jsonLd = all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);
+    if (jsonLd.length !== 1) {
+      problems.push(`${where}: has ${jsonLd.length} JSON-LD scripts, expected 1`);
+    } else {
+      let data;
+      try {
+        data = JSON.parse(jsonLd[0]);
+      } catch (err) {
+        problems.push(`${where}: JSON-LD does not parse (${err instanceof Error ? err.message : err})`);
+        data = null;
+      }
+      const graph = data && Array.isArray(data['@graph']) ? data['@graph'] : [];
+      const types = graph.map(node => node && node['@type']);
+      const website = graph.find(node => node && node['@type'] === 'WebSite');
+      const organization = graph.find(node => node && node['@type'] === 'Organization');
+      const siteUrl = `${origins[key]}/`;
+      if (data?.['@context'] !== 'https://schema.org') problems.push(`${where}: JSON-LD @context is not https://schema.org`);
+      if (!website || !organization) problems.push(`${where}: JSON-LD graph has ${types.join(', ') || 'no types'}, expected WebSite and Organization`);
+      if (website && (website.name !== sites[key].name || website.url !== siteUrl)) problems.push(`${where}: WebSite JSON-LD name or url does not match ${sites[key].name} ${siteUrl}`);
+      if (organization && (organization.name !== sites[key].name || organization.url !== siteUrl)) problems.push(`${where}: Organization JSON-LD name or url does not match ${sites[key].name} ${siteUrl}`);
+      if (website && organization && website.publisher?.['@id'] !== organization['@id']) problems.push(`${where}: WebSite publisher does not point at the Organization`);
+    }
   }
 
   for (const asset of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'og-image.png']) {
@@ -177,5 +240,5 @@ if (problems.length > 0) {
 }
 const urlCount = SITES.reduce((sum, key) => sum + sitemaps[key].size, 0);
 console.log(
-  `sitemap validation passed: ${pageCount} built pages and ${urlCount} sitemap URLs agree on 3 sites; ${stubCount} redirect stubs are skipped and not in a sitemap; canonical URLs use the registry domains and no trailing slash; favicon, og:image, and Twitter Card tags are present`
+  `sitemap validation passed: ${pageCount} built pages and ${urlCount} sitemap URLs agree on 3 sites; ${stubCount} redirect stubs are skipped and not in a sitemap; canonical URLs use the registry domains and no trailing slash; favicon, og:image, and Twitter Card tags are present; each page has its own title and description and valid WebSite and Organization JSON-LD`
 );
