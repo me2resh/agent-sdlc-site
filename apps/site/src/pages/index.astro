@@ -124,7 +124,7 @@ Agent
       <p class="hero__kick">ORBIT · v0.2 Draft</p>
       <h1>Planning and reconciliation for agentic software.</h1>
       <p class="lede">ORBIT keeps durable outcomes separate from disposable execution work. It gives teams a shared language for intent, evidence, and the next justified change.</p>
-      <div class="keys"><a class="key key--primary" href="/quick-start">Start with the quick start</a><a class="key" href="/specification">Read the specification</a></div>
+      <div class="keys"><a class="key key--primary" href="/adopter-guide">Start adopting ORBIT</a><a class="key" href="/specification">Read the specification</a></div>
     </div>
     <div><section class="gate-card" aria-label="Example: one reconciliation, one row per outcome">
   <div class="gc-head"><div><h2 class="gc-pr">Reconciliation <code>reconciliation-001</code></h2><p class="gc-title">Plan <code>plan-sso</code> against snapshot <code>2026-09-14</code></p></div><span class="tag tag--ex">Example</span></div>
@@ -149,7 +149,7 @@ Agent
 <section class="sec sec--deep">
   <div class="wrap">
     <div class="sec__head"><span class="label">Start here</span><h2 class="h2">Six ways into ORBIT.</h2></div>
-    <div class="cards"><a class="card" href="/concepts"><span class="label">Learn</span><h2 class="card-heading">Understand the model</h2><p>See how Plans, snapshots, reconciliations, and slices relate.</p><span class="link">Read Concepts →</span></a><a class="card" href="/schemas"><span class="label">Reference</span><h2 class="card-heading">Use the contracts</h2><p>Browse the four portable resources and their machine-readable schemas.</p><span class="link">Browse Schemas →</span></a><a class="card" href="/adopter-guide"><span class="label">Adopt</span><h2 class="card-heading">Connect your workflow</h2><p>Introduce ORBIT without replacing your agent, tracker, repository, or CI.</p><span class="link">Open Adopter guide →</span></a><a class="card" href="/reconciliation"><span class="label">Reference</span><h2 class="card-heading">Reconcile reality</h2><p>Compare current project facts with durable intent and record evidence.</p><span class="link">Read Reconciliation →</span></a><a class="card" href="/execution-slices"><span class="label">Reference</span><h2 class="card-heading">Materialise one slice</h2><p>Turn justified work into a bounded, execution-ready change.</p><span class="link">Read Execution slices →</span></a><a class="card" href="/conformance"><span class="label">Adopt</span><h2 class="card-heading">Check conformance</h2><p>Keep producers, observers, reconcilers, and executors interoperable.</p><span class="link">View Conformance →</span></a></div>
+    <div class="cards"><a class="card" href="/concepts"><span class="label">Learn</span><h2 class="card-heading">Understand the model</h2><p>See how Plans, snapshots, reconciliations, and slices relate.</p><span class="link">Read Concepts →</span></a><a class="card" href="/schemas"><span class="label">Reference</span><h2 class="card-heading">Use the contracts</h2><p>Browse the four portable resources and their machine-readable schemas.</p><span class="link">Browse Schemas →</span></a><a class="card" href="/adopter-guide"><span class="label">Adopt</span><h2 class="card-heading">Connect your workflow</h2><p>Introduce ORBIT without replacing your agent, tracker, repository, or CI.</p><span class="link">Open adopter guide →</span></a><a class="card" href="/reconciliation"><span class="label">Reference</span><h2 class="card-heading">Reconcile reality</h2><p>Compare current project facts with durable intent and record evidence.</p><span class="link">Read Reconciliation →</span></a><a class="card" href="/execution-slices"><span class="label">Reference</span><h2 class="card-heading">Materialise one slice</h2><p>Turn justified work into a bounded, execution-ready change.</p><span class="link">Read Execution slices →</span></a><a class="card" href="/conformance"><span class="label">Adopt</span><h2 class="card-heading">Check conformance</h2><p>Keep producers, observers, reconcilers, and executors interoperable.</p><span class="link">View Conformance →</span></a></div>
   </div>
 </section>
 
@@ -186,7 +186,7 @@ Agent
 <section class="sec" id="record">
   <div class="wrap side">
     <div class="side__text"><span class="label">THE RECORD</span><h2 class="h2">A decision that survives the session.</h2><p>AgDR records the context, alternatives, decision and consequences of a consequential choice.</p><a class="link" href="https://github.com/me2resh/agent-decision-record/blob/main/examples/AgDR-0001-auth-provider-choice.md">View source ↗</a></div>
-    <div><p><button type="button" class="copy-record">Copy Markdown</button> · <a href="https://github.com/me2resh/agent-decision-record/raw/refs/heads/main/examples/AgDR-0001-auth-provider-choice.md">View raw</a></p><pre class="term">{agdrExample}</pre></div>
+    <div><pre class="term">{agdrExample}</pre></div>
   </div>
 </section>
 
@@ -269,9 +269,3 @@ docs/agdr/AgDR-*.md</pre></div>
   </div>
 </section>
 </Layout>}
-<script>
-  document.querySelector('.copy-record')?.addEventListener('click', async () => {
-    const record = document.querySelector('#record pre')?.textContent;
-    if (record) await navigator.clipboard.writeText(record);
-  });
-</script>
