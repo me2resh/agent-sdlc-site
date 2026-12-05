@@ -49,7 +49,8 @@ export const publishedSchemas = [
   orbitSchema(snapshot, 'orbit/project-snapshot.schema.json'),
   orbitSchema(reconciliation, 'orbit/reconciliation.schema.json'),
   orbitSchema(slice, 'orbit/execution-slice.schema.json'),
-  { site: 'agdr', path: '/schema/agdr/v1.2.json', dataFile: 'agdr/agdr.schema.json' },
+  { site: 'agdr', path: '/schema/agdr/v1.2.json', dataFile: 'agdr/released-1.2.0.schema.json' },
+  { site: 'agdr', path: '/schema/agdr/draft.json', dataFile: 'agdr/agdr.schema.json' },
   { site: 'agdr', path: '/schema/agdr-json/draft.json', dataFile: 'agdr/agdr-json.schema.json' }
 ];
 

@@ -11,16 +11,18 @@
 // fetches. To move the pin: change `ref`, run `npm run sync:agdr-spec`,
 // then copy the hashes it prints into this file.
 //
-// Why a commit and not a release tag: the source repository has no tag.
-// Its only GitHub Release, v1.2.0, is a draft whose target predates
-// section 9 "JSON serialisation" (added on main on 2026-09-20, PR #27).
-// The site publishes AgDR 1.2.0 and labels section 9 as unreleased
-// (maintainer decision, option b). Move the pin to a release tag when the
-// source repository publishes one.
+// Current specification files track main; the released schema has its own
+// immutable v1.2.0 tag commit override below.
 export const AGDR_SPEC_SOURCE = {
   repo: 'me2resh/agent-decision-record',
   ref: 'e919620659226cca2f6ceab9e4c19bfe427d144a',
   files: [
+    {
+      source: 'schema/agdr.schema.json',
+      dest: 'apps/site/src/data/agdr/released-1.2.0.schema.json',
+      ref: 'e4e1a4e1702951a1a28bae918381daa61a792b70', // v1.2.0
+      sha256: 'f5619b1bf70169f75898d4826ed3ce9896259545be37a895bfab9eea0490a937'
+    },
     {
       source: 'SPEC.md',
       dest: 'apps/site/src/data/agdr/SPEC.md',

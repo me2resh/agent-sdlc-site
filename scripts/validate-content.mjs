@@ -76,6 +76,19 @@ const notice = agdrSpecMdBuild.indexOf('> **Note from agdr.dev:** Unreleased.');
 if (notice === -1 || section2 === -1 || notice > section2) throw new Error('/agdr-spec.md build output is missing the unreleased notice above section 2');
 if (/section 9[^\n]*published/i.test(agdrSpecMdBuild + agdrBuild)) throw new Error('AgDR output calls section 9 published');
 
+// Independent release contract: do not derive these expectations from the
+// publication mapping, which could accidentally point the release at main.
+const releasedAgdr = readFileSync(join(root, 'apps/site/dist/agdr/schema/agdr/v1.2.json'));
+const pinnedAgdr = readFileSync(join(root, 'apps/site/src/data/agdr/released-1.2.0.schema.json'));
+if (!releasedAgdr.equals(pinnedAgdr)) throw new Error('AgDR /schema/agdr/v1.2.json differs from the pinned v1.2.0 tag schema');
+for (const field of ['approver_type', 'rules_version']) {
+  if (releasedAgdr.includes(field)) throw new Error(`AgDR released schema contains unreleased field ${field}`);
+}
+const draftAgdr = readFileSync(join(root, 'apps/site/dist/agdr/schema/agdr/draft.json'));
+if (!draftAgdr.equals(readFileSync(join(root, 'apps/site/src/data/agdr/agdr.schema.json')))) {
+  throw new Error('AgDR /schema/agdr/draft.json differs from the current vendored schema');
+}
+
 // Published schema URLs are a byte copy of the vendored file (GH-80).
 for (const schema of publishedSchemas) {
   const source = join(root, 'apps/site/src/data', schema.dataFile);
@@ -114,7 +127,7 @@ for (const site of ['agentsdlc', 'orbit']) {
 }
 
 for (const output of [agdrBuild, agdrSpecMdBuild, readFileSync(join(root, 'apps/site/dist/agdr/schema/index.html'), 'utf8')]) {
-  for (const field of ['approver_type', 'rules_version', '/schema/agdr.schema.json']) {
+  for (const field of ['approver_type', 'rules_version', '/schema/agdr/draft.json', '/schema/agdr-json/draft.json']) {
     if (!output.includes(field)) throw new Error(`AgDR unreleased notice is missing ${field}`);
   }
 }
