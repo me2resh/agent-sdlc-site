@@ -131,7 +131,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   orbit: [
-    page('/', 'overview', 'pages/index.astro', menus(nav('ORBIT', 1, 'agentsdlc'))),
+    page('/', 'overview', 'pages/index.astro', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
     page('/concepts', 'overview', 'routes/concepts.astro', menus(nav('Concepts', 1))),
     page('/quick-start', 'quick-start', 'routes/quick-start.astro'),
     page('/specification', 'specification', 'routes/specification.astro', menus(nav('Specification', 2))),
@@ -155,7 +155,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   agdr: [
-    page('/', 'overview', 'pages/index.astro', menus(nav('AgDR', 2, 'agentsdlc'))),
+    page('/', 'overview', 'pages/index.astro', menus(nav('AgDR', 2, 'agentsdlc'), footer('AgDR', 7, 'agentsdlc'), footer('AgDR', 7, 'orbit'))),
     page('/concepts', 'overview', 'routes/concepts.astro'),
     page('/quick-start', 'quick-start', 'routes/quick-start.astro', menus(nav('Quick Start', 1))),
     page('/specification', 'specification', 'routes/specification.astro', menus(nav('Specification', 2))),
