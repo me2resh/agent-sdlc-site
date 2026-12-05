@@ -11,7 +11,7 @@ const site = sites[key];
 // that site's URL as its canonical.
 const canonical = canonicalUrl(key, Astro.url.pathname);
 const ogImage = canonicalUrl(key, socialImage.path);
-const version = key === 'agdr' ? agdrVersionBanner : key === 'orbit' ? 'ORBIT v0.1 · Draft' : 'Agent SDLC';
+const version = key === 'agdr' ? agdrVersionBanner : key === 'orbit' ? 'ORBIT v0.2 draft · In progress' : 'Agent SDLC';
 const title = Astro.props.title ? `${Astro.props.title} — ${site.name}` : `${site.name} — ${site.kicker}`;
 const footerLabel = key === 'agentsdlc' ? 'Agent SDLC' : `${site.name} · Agent SDLC`;
 // The nav and the footer read the route registry (src/lib/routes.ts,
@@ -60,7 +60,7 @@ const marks: Record<typeof key, string> = {
     root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
   })();
 </script>
-</head><body class={`${key}-site`}><a class="skip-link" href="#main">Skip to main content</a><header><div class="header-top"><div class="brand-line"><a href={key === 'agentsdlc' ? '/' : 'https://agentsdlc.ai'} class="brand" set:html={`${marks[key]}<span class="brand-name">${key === 'agentsdlc' ? '~/agent-sdlc' : site.name}</span>`} /><span class="version">{version}</span></div><div class="header-actions">{key !== 'agentsdlc' && <a class="utility" href="https://agentsdlc.ai">Agent SDLC ↗</a>}<a class="utility" href={site.sourceRepo}>GitHub ↗</a><button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">☼</button></div></div><nav class="primary-nav" aria-label="Primary">{nav.map(link => <a href={menuHref(link)} aria-current={isCurrent(link) ? 'page' : undefined}>{link.label}</a>)}</nav></header><main id="main" tabindex="-1"><slot /></main><footer><span>{footerLabel}</span>{footerLinks.map(link => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}<span class="maintained-by">Maintained by ApexYard</span></footer></body></html>
+</head><body class={`${key}-site`}><a class="skip-link" href="#main">Skip to main content</a><header><div class="header-top"><div class="brand-line"><a href={key === 'orbit' ? 'https://agentsdlc.ai' : '/'} class="brand" set:html={`${marks[key]}<span class="brand-name">${key === 'agentsdlc' ? '~/agent-sdlc' : site.name}</span>`} /><span class="version">{version}</span></div><div class="header-actions">{key !== 'agentsdlc' && <a class="utility" href="https://agentsdlc.ai">Agent SDLC ↗</a>}<a class="utility" href={site.sourceRepo}>GitHub ↗</a><button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">☼</button></div></div><nav class="primary-nav" aria-label="Primary">{nav.map(link => <a href={menuHref(link)} aria-current={isCurrent(link) ? 'page' : undefined}>{link.label}</a>)}</nav></header><main id="main" tabindex="-1"><slot /></main><footer><span>{footerLabel}</span>{footerLinks.map(link => <a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a>)}<a class="maintained-by" href="https://apexyard.ai">Maintained by ApexYard</a></footer></body></html>
 <script is:inline>
   const root = document.documentElement;
   document.querySelector('.theme-toggle')?.addEventListener('click', () => {
