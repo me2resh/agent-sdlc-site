@@ -68,4 +68,10 @@ for (const output of [agdrBuild, agdrSpecMdBuild, readFileSync(join(root, 'apps/
   }
 }
 
+// The integration steps name the real plugin command and Codex skill location.
+const agdrIntegrations = readFileSync(join(root, 'apps/site/dist/agdr/integrations/index.html'), 'utf8');
+for (const fact of ['/agent-decision-record:decide', '$CODEX_HOME/skills/agdr-decide', '$agdr-decide']) {
+  if (!agdrIntegrations.includes(fact)) throw new Error(`AgDR integrations page is missing ${fact}`);
+}
+
 console.log(`content validation passed: schemas parse, no page source hard-codes an AgDR version, every AgDR page shows AgDR ${agdrVersion}, and section 9 is present and marked unreleased`);
