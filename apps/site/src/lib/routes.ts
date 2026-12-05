@@ -24,6 +24,7 @@
 //     must list it.
 //
 // This module has no runtime import, so the Node validators can import it.
+import { publishedSchemas } from './published-schemas.mjs';
 import type { SiteKey } from './site';
 
 /** The section of a page. The 9 standard sections come from design #18 section 1.1. */
@@ -102,6 +103,7 @@ const siteFiles: readonly Route[] = [
   file('/apple-touch-icon.png', 'pages/apple-touch-icon.png.ts'),
   file('/favicon.ico', 'pages/favicon.ico.ts'),
   file('/favicon.svg', 'pages/favicon.svg.ts'),
+  file('/llms-full.txt', 'pages/llms-full.txt.ts'),
   file('/llms.txt', 'pages/llms.txt.ts'),
   file('/og-image.png', 'pages/og-image.png.ts'),
   file('/robots.txt', 'pages/robots.txt.ts'),
@@ -157,6 +159,8 @@ export const routes: Record<SiteKey, readonly Route[]> = {
       file(`/schema/${record === 'plan' ? 'orbit-plan' : record}.json`, 'pages/schema/[name].json.ts', 'schema'),
       file(`/schema/${record}.schema.json`, 'pages/schema/[name].json.ts', 'schema')
     ]),
+    // The $id path of each vendored schema. The build copies the file bytes.
+    ...publishedSchemas.filter(schema => schema.site === 'orbit').map(schema => file(schema.path, `data/${schema.dataFile}`, 'schema')),
     ...siteFiles
   ],
   agdr: [
@@ -175,6 +179,9 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     file('/changelog.md', 'routes/changelog.md.ts', 'changelog'),
     file('/schema/agdr.schema.json', 'routes/schema/agdr.schema.json.ts', 'schema'),
     file('/schema/agdr-json.schema.json', 'routes/schema/agdr-json.schema.json.ts', 'schema'),
+    // Published paths for the vendored AgDR schemas. The source repository
+    // points $id here in its own ticket. The build copies the file bytes.
+    ...publishedSchemas.filter(schema => schema.site === 'agdr').map(schema => file(schema.path, `data/${schema.dataFile}`, 'schema')),
     ...siteFiles
   ]
 };

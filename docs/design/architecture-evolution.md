@@ -2,6 +2,19 @@
 
 Running log of material architecture choices in this repository. Newest first.
 
+## 2026-12-05: Schema URLs, discovery files, and the production redirect store
+
+- **Ticket:** GH-80.
+- **Change:** The ORBIT build copies each vendored schema to the path of its `$id` (`/schema/<record>/v0.1.json`). The AgDR build copies the vendored schemas to `/schema/agdr/v1.2.json` and `/schema/agdr-json/draft.json`. Vendored bytes stay the source, and the spec-sync checks still hash those files. Legacy schema filenames stay in the build. `llms.txt` reads the ORBIT draft label from `orbitDraftVersion` (`v0.2 draft`), the same constant the layout banner uses. Each site serves `llms-full.txt`; the AgDR file includes the published specification text, and the Credit block stays at the end. `robots.txt` keeps the wildcard allow and adds an allow group for each named crawler. After the three production S3 syncs, one job writes every site's `dist/<site>/_redirects.json` into the production CloudFront KeyValueStore with `aws cloudfront-keyvaluestore update-keys`. The store ARN is `vars.PRODUCTION_KVS_ARN`. The #64 concurrency group stays `promote-production`.
+- **Reasoning:** A schema `$id` has to resolve on the site that publishes the standard. AgDR's vendored `$id` still names the source repository; this site publishes the agdr.dev paths that repository can adopt without this checkout editing vendored bytes. Discovery files were hard-coding an older ORBIT draft than the layout. The redirect map already ships as `_redirects.json`; production has to load that map into the store the viewer-request function reads.
+- **Decisions:**
+  - One production KeyValueStore holds every site. Keys are already `<site>|<path>`. One job writes the store after all three syncs, because parallel `UpdateKeys` calls conflict on the store ETag. Staging has no KeyValueStore step, so there is nothing there to mirror.
+  - Each stored value is compact JSON with `code`, `to`, and `cacheControl`. The viewer-request function lives outside this repository and reads those three fields. The workflow deletes store keys with a site prefix that the new map does not contain.
+  - KeyValueStore API calls use `--region us-east-1`. That API accepts only that region. The rest of the workflow stays on `eu-west-1`.
+  - Cache invalidation stays in the per-site sync job. The store write follows the syncs and does not gate invalidation, so a store failure still publishes the static files. HTML stubs and the legacy schema files remain the fallback.
+  - ORBIT has no vendored specification document. Its `llms-full.txt` is the discovery summary plus the Credit block. AgDR appends the served specification, including the unreleased notice for section 9.
+  - Removing the legacy schema filenames waits until the edge redirects are verified. `pendingTargets` drops the schema URLs this change builds and keeps `/spec/1.2.0/spec.md`.
+
 ## 2026-10-31: ORBIT schema pin and drift report
 
 - **Ticket:** GH-45 / ORBIT pages behind orbit-spec.

@@ -33,6 +33,7 @@
 /favicon.ico
 /favicon.svg
 /interoperability
+/llms-full.txt
 /llms.txt
 /og-image.png
 /quick-start
@@ -42,12 +43,16 @@
 /schema/agdr.schema.json
 /schema/execution-slice.json
 /schema/execution-slice.schema.json
+/schema/execution-slice/v0.1.json
 /schema/orbit-plan.json
 /schema/plan.schema.json
+/schema/plan/v0.1.json
 /schema/project-snapshot.json
 /schema/project-snapshot.schema.json
+/schema/project-snapshot/v0.1.json
 /schema/reconciliation.json
 /schema/reconciliation.schema.json
+/schema/reconciliation/v0.1.json
 /schemas
 /schemas/execution-slice
 /schemas/plan

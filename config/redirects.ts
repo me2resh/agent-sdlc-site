@@ -53,7 +53,7 @@ const ORBIT = 'https://orbitspec.dev';
 const AGDR = 'https://agdr.dev';
 const AGENTSDLC = 'https://agentsdlc.ai';
 
-/** The $id URL of each ORBIT schema (design #18 section 1.3). PR 7 serves them. */
+/** The $id URL of each ORBIT schema (design #18 section 1.3). The ORBIT build serves the file at that path. */
 const orbitSchemaFiles: readonly Redirect[] = [
   ['orbit-plan.json', 'plan'],
   ['plan.schema.json', 'plan'],
@@ -68,8 +68,8 @@ const orbitSchemaFiles: readonly Redirect[] = [
 /** The AgDR files that other sites served as "Not found" (design #18 section 4.2). */
 const agdrSoftFiles: readonly Redirect[] = [
   { from: '/agdr-spec.md', to: `${AGDR}/spec/1.2.0/spec.md`, code: 301, reason: 'Soft-404 file (#31). PR 4 serves the target.' },
-  { from: '/schema/agdr.schema.json', to: `${AGDR}/schema/agdr/v1.2.json`, code: 301, reason: 'Soft-404 file (#31). PR 5 serves the target.' },
-  { from: '/schema/agdr-json.schema.json', to: `${AGDR}/schema/agdr-json/draft.json`, code: 301, reason: 'Soft-404 file (#31). PR 5 serves the target.' }
+  { from: '/schema/agdr.schema.json', to: `${AGDR}/schema/agdr/v1.2.json`, code: 301, reason: 'Soft-404 file (#31). agdr.dev serves the target.' },
+  { from: '/schema/agdr-json.schema.json', to: `${AGDR}/schema/agdr-json/draft.json`, code: 301, reason: 'Soft-404 file (#31). agdr.dev serves the target.' }
 ];
 
 export const redirects: Record<StandardKey, readonly Redirect[]> = {
@@ -109,13 +109,7 @@ export const redirects: Record<StandardKey, readonly Redirect[]> = {
  * 404 at the edge (design #18, PR 2b row).
  */
 export const pendingTargets: Readonly<Record<string, string>> = {
-  [`${AGDR}/spec/1.2.0/spec.md`]: 'PR 4',
-  [`${AGDR}/schema/agdr/v1.2.json`]: 'PR 5',
-  [`${AGDR}/schema/agdr-json/draft.json`]: 'PR 5',
-  [`${ORBIT}/schema/plan/v0.1.json`]: 'PR 7',
-  [`${ORBIT}/schema/project-snapshot/v0.1.json`]: 'PR 7',
-  [`${ORBIT}/schema/reconciliation/v0.1.json`]: 'PR 7',
-  [`${ORBIT}/schema/execution-slice/v0.1.json`]: 'PR 7'
+  [`${AGDR}/spec/1.2.0/spec.md`]: 'PR 4'
 };
 
 /**

@@ -14,7 +14,7 @@ export const AGDR_UNRELEASED_HEADING = '## 9. JSON serialisation';
 export const agdrUnreleasedNotice =
   `Unreleased. Section 9 "JSON serialisation" is not part of AgDR ${agdrCurrentVersion}. ` +
   'It is draft text for the next AgDR release. It can change before that release. ' +
-  'The JSON Schema for this section (/schema/agdr-json.schema.json) has the same status.';
+  'The JSON Schema for this section (/schema/agdr-json/draft.json) has the same status.';
 
 /**
  * Returns the spec text with the unreleased notice placed directly above
