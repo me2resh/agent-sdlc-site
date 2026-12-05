@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { readCurrentAgdrVersion } from './lib/agdr-current-version.mjs';
 import { checkAgdrVersionLiterals } from './check-agdr-version-literals.mjs';
@@ -20,6 +20,17 @@ checkAgdrVersionLiterals(root);
 for (const site of ['agentsdlc', 'orbit', 'agdr']) {
   const index = join(root, 'apps/site/dist', site, 'index.html');
   if (!existsSync(index)) throw new Error(`Missing build output for ${site}`);
+  for (const entry of readdirSync(join(root, 'apps/site/dist', site), { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+    const file = join(entry.parentPath, entry.name);
+    const html = readFileSync(file, 'utf8');
+    for (const tag of html.matchAll(/<[a-z][^>]*>/gi)) {
+      const classes = tag[0].match(/\sclass\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+      if (classes && (classes[1] ?? classes[2] ?? classes[3]).split(/\s+/).includes('code-actions')) {
+        throw new Error(`Dead code-actions element in ${file}`);
+      }
+    }
+  }
 }
 
 // Every built AgDR page shows the current version from
