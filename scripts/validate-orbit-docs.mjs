@@ -33,6 +33,17 @@ for (const route of pages) {
  assert.equal(button.tagName,'button');assert.equal(attr(button,'aria-expanded'),'false');
  for (const link of nodes.filter(n => n.tagName === 'a' && attr(n,'href')?.startsWith('#') && n.parentNode?.tagName === 'li')) assert(nodes.some(n => attr(n,'id') === attr(link,'href').slice(1)), `${route.path}: missing section anchor`);
 }
+// Preserve the owner-approved installation routes and the status prerequisite.
+const quickStart = walk(parse(readFileSync(new URL('../apps/site/dist/orbit/quick-start/index.html', import.meta.url), 'utf8')));
+assert.deepEqual(quickStart.filter(n => n.tagName === 'h3').map(text), ['CLI', 'ORBIT plugin', 'ApexYard /orbit'], 'quick start: three installation routes');
+assert(quickStart.some(n => n.tagName === 'a' && attr(n, 'href') === 'https://apexyard.ai/skills' && text(n) === "ApexYard's /orbit skill"), 'quick start: ApexYard skill link');
+assert(quickStart.some(n => n.tagName === 'p' && text(n) === 'The status command is newer than v0.1.0. To use it, install from the main branch instead:'), 'quick start: status main-branch prerequisite');
+assert(quickStart.some(n => n.tagName === 'pre' && text(n) === 'npm install -g github:me2resh/orbit-spec'), 'quick start: status-capable install');
+// Static guard for the shipped rail; the all-page browser probe proves live behavior.
+const railHtml = readFileSync(new URL('../apps/site/dist/orbit/specification/index.html', import.meta.url), 'utf8');
+const railScript = walk(parse(railHtml)).filter(n => n.tagName === 'script').map(text).find(s => s.includes('const headings =')) || '';
+for (const pattern of [/new IntersectionObserver/, /addEventListener\('hashchange'/, /link.addEventListener\('click'/, /window\.location\.hash/, /link.getAttribute\('href'\) === hash/, /mark\(hashTarget\)/, /window\.scrollY \+ window\.innerHeight >= document\.documentElement\.scrollHeight/, /mark\(visible\.lastIndexOf\(true\)\)/]) assert.match(railScript, pattern, 'rail must handle hash targets and the last visible heading at page bottom');
+assert(!walk(parse(railHtml)).some(n => n.tagName === 'li' && attr(n, 'class') === 'is-on'), 'rail must stay neutral without JS');
 for (const [slug, source] of [['integrations','adapter-contract'],['revising-a-criterion','revising-a-criterion'],['cross-outcome-slices','cross-outcome-slices']]) {
  const html=readFileSync(new URL(`../apps/site/dist/orbit/${slug}/index.html`,import.meta.url),'utf8');
  assert(html.includes(`5695bf27f82ec8316660e9a0445f086185dcfad4/docs/${source}.md`));
@@ -57,7 +68,7 @@ const contents = new Element(), button = new Element(), nav = new Element();
 runInNewContext(text(script), {
  HTMLElement:Element, HTMLButtonElement:Element, KeyboardEvent,
  matchMedia:()=>({matches:true,addEventListener(){}}), window:{},
- document:{querySelector:s=>s.startsWith('aside')?contents:button,getElementById:()=>nav,querySelectorAll:()=>[]}
+ document:{documentElement:{classList:{add(){}}},querySelector:s=>s.startsWith('aside')?contents:button,getElementById:()=>nav,querySelectorAll:()=>[]}
 });
 assert.equal(nav.hidden,true);
 handlers.click();assert.equal(nav.hidden,false);assert.equal(button.getAttribute('aria-expanded'),'true');

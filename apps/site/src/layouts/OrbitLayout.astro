@@ -70,21 +70,6 @@ const marks: Record<typeof key, string> = {
     themeButton?.setAttribute('aria-pressed', String(next === 'dark'));
     try { window.localStorage.setItem('theme', next); } catch (err) { /* no-op: private mode / storage disabled */ }
   });
-  const menuButton = document.querySelector('button.nav-toggle');
-  menuButton?.addEventListener('click', () => {
-    const expanded = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(expanded));
-    menuButton.setAttribute('aria-label', expanded ? 'Close menu' : 'Open menu');
-    document.querySelector('.primary-nav')?.classList.toggle('is-open', expanded);
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Open menu');
-      document.querySelector('.primary-nav')?.classList.remove('is-open');
-      if (menuButton instanceof HTMLElement) menuButton.focus();
-    }
-  });
 </script>
 
 <script is:inline>
@@ -126,12 +111,13 @@ const marks: Record<typeof key, string> = {
 @media(max-width:899px) {
  .orbit-top { gap:.65rem; font-size:.75rem; flex-wrap:wrap; } .orbit-site .hdr__bar { gap:.5rem; } .orbit-site .brand { font-size:1rem; } .orbit-site .theme-toggle { width:30px; }
  .orbit-docs { display:block; } .orbit-contents { position:static; max-height:none; overflow:visible; padding:1rem var(--gutter); border-right:0; border-bottom:1px solid var(--line); }
- .contents-button { display:block; padding:.6rem 1rem; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:var(--r-btn); font:inherit; }
+ .js .contents-button { display:block; padding:.6rem 1rem; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:var(--r-btn); font:inherit; }
  .orbit-contents nav { position:static; max-height:none; } .orbit-contents.is-enhanced nav[hidden] { display:none; }
 }
 </style>
 <script is:inline>
 (() => {
+ document.documentElement.classList.add('js');
  const contents = document.querySelector('aside.orbit-contents');
  const button = document.querySelector('button.contents-button');
  const nav = document.getElementById('orbit-contents');
@@ -148,10 +134,32 @@ const marks: Record<typeof key, string> = {
  const headings = links.map(link => document.getElementById(decodeURIComponent((link.getAttribute('href') || '').slice(1))));
  const mark = (/** @type {number} */ index) => links.forEach((link, i) => { const active = i === index; link.closest('li')?.classList.toggle('is-on', active); link.closest('li')?.querySelector('.stn')?.classList.toggle('is-on', active); if(active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); });
  if (links.length && 'IntersectionObserver' in window) {
-  const update = () => { let active = 0; headings.forEach((heading,i) => { if(heading && heading.getBoundingClientRect().top <= 150) active = i; }); mark(active); };
-  const observer = new IntersectionObserver(update, { rootMargin:'-100px 0px -60% 0px', threshold:[0,1] });
+  let hashTarget = -1;
+  const markHashTarget = (hash = window.location.hash) => {
+   hashTarget = links.findIndex(link => link.getAttribute('href') === hash);
+   if (hashTarget >= 0) mark(hashTarget);
+  };
+  const update = () => {
+   const visible = headings.map(heading => {
+    const rect = heading?.getBoundingClientRect();
+    return !!rect && rect.top >= 0 && rect.top < window.innerHeight;
+   });
+   // A clicked heading wins while visible, including headings that cannot reach the top.
+   if (hashTarget >= 0 && visible[hashTarget]) { mark(hashTarget); return; }
+   hashTarget = -1;
+   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+   if (atBottom && visible.includes(true)) { mark(visible.lastIndexOf(true)); return; }
+   let active = 0;
+   headings.forEach((heading, i) => { if (heading && heading.getBoundingClientRect().top <= 150) active = i; });
+   mark(active);
+  };
+  links.forEach(link => link.addEventListener('click', () => markHashTarget(link.getAttribute('href') || '')));
+  window.addEventListener('hashchange', () => markHashTarget());
+  const observer = new IntersectionObserver(update, { threshold:[0,1] });
   headings.forEach(heading => { if(heading) observer.observe(heading); });
-  window.addEventListener('scroll', update, {passive:true}); update();
+  window.addEventListener('scroll', update, {passive:true});
+  markHashTarget();
+  update();
  }
 })();
 </script>

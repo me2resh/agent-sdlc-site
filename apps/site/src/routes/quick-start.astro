@@ -26,17 +26,32 @@ const example = `{
 <p>Run <code>scripts/validate-agdr.js</code> from your chosen tag against your first record. Check the frontmatter, required headings and filename before you commit it.</p>
 </section></Layout> : <Layout title="Quick Start"><section class="page"><p class="eyebrow">ORBIT v0.2 · Draft</p><h1>Start with one outcome.</h1><p class="lede">Install the CLI, write one Plan, then observe, reconcile, and sync a bounded slice.</p><pre class="code">{example}</pre>
 
-<h2>Install</h2>
-<p>Install the ORBIT CLI from the v0.1.0 tag:</p>
+<h2>Routes</h2>
+<p>Three free routes run the same <code>orbit</code> CLI.</p>
+
+<h3>CLI</h3>
+<p>The npm package is not published yet. Install the CLI from the v0.1.0 tag:</p>
 <pre class="code">npm install -g github:me2resh/orbit-spec#v0.1.0</pre>
-<p>For commands added since that tag, choose a source revision that includes them and record the revision you use.</p>
+<p>The <code>status</code> command is newer than v0.1.0. To use it, install from the main branch instead:</p>
+<pre class="code">npm install -g github:me2resh/orbit-spec</pre>
+
+<h3>ORBIT plugin</h3>
+<p>The general <code>/orbit</code> skill from <code>me2resh/orbit-spec</code> works in any repository and keeps records under <code>orbit/</code>. In Claude Code, add the ApexYard marketplace and install the plugin:</p>
+<pre class="code">/plugin marketplace add me2resh/apexyard
+/plugin install orbit@apexyard</pre>
+<p>The plugin runs the same <code>orbit</code> CLI.</p>
+<p>Until the npm package is published, install the CLI with the GitHub install command above.</p>
+
+<h3>ApexYard <code>/orbit</code></h3>
+<p><a href="https://apexyard.ai/skills">ApexYard's <code>/orbit</code> skill</a> is free and opt-in. It comes with an ApexYard fork: fork the repository and run <code>/setup</code>. It keeps ORBIT records under <code>docs/orbit/</code> per project and uses the separate <code>orbit</code> CLI. Install the CLI with the GitHub install command above.</p>
+
 <p>Connect your execution host through the <a href="/integrations">adapter contract</a>.</p>
 <h2>Run</h2>
 <p>Check whether the latest Reconciliation is still current:</p>
 <pre class="code">orbit status --root orbit</pre>
-<p>Render plan progress as a graph:</p>
+<p>Render plan progress as Markdown with a Mermaid graph:</p>
 <pre class="code">orbit progress --root orbit</pre>
-<p>Preview an issue for one Execution Slice (no write):</p>
+<p>Preview a GitHub issue for one Execution Slice (no write):</p>
 <pre class="code">orbit sync github \
   --plan orbit/plans/plan.json \
   --snapshot orbit/snapshots/snapshot.json \
