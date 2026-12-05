@@ -56,3 +56,26 @@ The AWS role must trust this repository's GitHub OIDC subject. Keep staging
 domains protected and noindexed in the infrastructure layer. Canonical domains
 remain in `config/standards.ts`, so deployment hostnames can change without
 changing the published identity of a standard.
+
+## Uptime
+
+`.github/workflows/uptime.yml` checks the public sites every 15 minutes
+and when someone starts it from the Actions page. The schedule uses the
+workflow on the default branch. A manual run uses the branch selected on
+the Actions page.
+
+The URL list is the array at the top of the script in that workflow.
+Each entry is one check: the URL, the status that passes (a comma joins
+statuses that all pass), and, for a 200 response, text the body must
+contain. Change an entry to change the check. The workflow reads each
+host certificate once. A certificate with fewer than 21 days left fails
+the run. The job runs on `ubuntu-latest`.
+
+A failing run opens an issue labelled `uptime`, or comments on the open
+one, and creates the `uptime` label when it is missing. A run where
+every check passes closes each open `uptime` issue and leaves a recovery
+comment. The workflow uses `GITHUB_TOKEN` only.
+
+The schedule starts about 2,880 runs a month. That is about 2,880
+minutes a month, free for a public repository. A run that retries takes
+longer.
