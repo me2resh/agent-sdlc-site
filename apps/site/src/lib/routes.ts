@@ -161,6 +161,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
   ],
   agdr: [
     page('/', 'overview', 'pages/index.astro', menus(nav('AgDR', 2, 'agentsdlc'), footer('AgDR', 7, 'agentsdlc'), footer('AgDR', 7, 'orbit'))),
+    page('/vs-commit-messages', 'overview', 'routes/vs-commit-messages.astro', menus(nav('How it compares', 8))),
     page('/concepts', 'overview', 'routes/concepts.astro'),
     page('/quick-start', 'quick-start', 'routes/quick-start.astro', menus(nav('Quick Start', 1))),
     page('/specification', 'specification', 'routes/specification.astro', menus(nav('Specification', 2))),

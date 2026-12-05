@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/StandardLayout.astro';
+import { canonicalUrl } from '../lib/seo';
+const title = 'Decision records compared with commit messages, PR descriptions and agent logs';
+const description = 'Compare what decision records, commit messages, PR descriptions and agent logs capture, where each fits, and how to use them together.';
+const url = canonicalUrl('agdr', '/vs-commit-messages');
+const faq = [
+  { question: 'Can a commit message explain a decision?', answer: 'Yes. A commit message can include reasons and alternatives. Its scope is the commit; a separate decision record gives a consequential choice its own identity and a place to describe reasoning across changes.' },
+  { question: 'Does a PR description replace a decision record?', answer: 'It can hold the same reasoning if the team writes it there. A PR description centres on a proposed change and its review. A decision record centres on the choice, which can span several pull requests.' },
+  { question: 'Does AgDR require a session identifier?', answer: 'No. The session field is recommended, not required. The required frontmatter fields are id, timestamp, agent, model, trigger and status.' },
+  { question: 'Does every change need an AgDR?', answer: 'No. The specification excludes trivial choices, following an existing project convention, and bug fixes with an obvious, undebatable solution. It calls for records when an agent compares options, chooses a library, selects a pattern, makes an architecture choice or picks a convention.' }
+];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'TechArticle', headline: title, description, datePublished: '2026-12-05', dateModified: '2026-12-05', author: { '@type': 'Person', name: 'Ahmed Mohamed', url: 'https://me2resh.com' }, publisher: { '@type': 'Organization', name: 'ApexScript Ltd', url: 'https://apexscript.com' }, about: ['Decision records', 'Commit messages', 'PR descriptions', 'Agent logs'], url },
+    { '@type': 'FAQPage', mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }
+  ]
+};
+---
+<Layout title={title} description={description} sourceLabel="Source" sourceHref="/specification">
+  <section class="page">
+    <h1>{title}</h1>
+    <p class="lede">A decision record is a document that preserves a choice and its rationale.</p>
+    <p>A commit message is a description attached to a recorded change in version history.</p>
+    <p>A PR description is a summary of a proposed change for review through a pull request.</p>
+    <p>An agent log is a record of activity during an agent's execution or session.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of decision and change documentation">
+      <table>
+        <thead><tr><th scope="col">Practice</th><th scope="col">What it captures</th><th scope="col">What needs care</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Decision record (AgDR)</th><td>A choice, alternatives and justification, with decision metadata.</td><td>It does not replace the code change, review discussion or execution trace.</td></tr>
+          <tr><th scope="row">Commit message</th><td>A summary of a recorded change; reasons can be included.</td><td>Reasoning across several commits needs explicit links or explanation.</td></tr>
+          <tr><th scope="row">PR description</th><td>The scope and purpose of a proposed change; review and testing context can be included.</td><td>A decision spanning several pull requests needs a shared reference.</td></tr>
+          <tr><th scope="row">Agent log</th><td>Activity such as steps, outputs and errors, depending on what is logged.</td><td>Alternatives and the final rationale need explicit capture; a trace alone does not guarantee them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Where each fits</h2>
+    <p>Use commit messages to explain individual changes, PR descriptions to orient reviewers, and agent logs to inspect execution. Each can contain decision reasoning, but none of these practices alone requires a separate, structured decision record.</p>
+    <p>AgDR is a standard for documenting technical decisions made by AI coding agents. Its required body contains a title, a Y-statement, <code>## Options Considered</code> with at least two real options and their pros and cons, and <code>## Decision</code> with a <code>because …</code> justification. The Y-statement connects situation, concern, decision, goal and tradeoff.</p>
+    <p>A consequential choice benefits from its own durable reference when readers need to revisit why it exists across changes and sessions. AgDR stores records per project at <code>docs/agdr/AgDR-&#123;NNNN&#125;-&#123;slug&#125;.md</code>. Its required frontmatter fields are <code>id</code>, <code>timestamp</code>, <code>agent</code>, <code>model</code>, <code>trigger</code> and <code>status</code>; <code>session</code> is recommended. Read the <a href="/specification">AgDR specification</a> for the full requirements or visit the <a href="/">AgDR home page</a>.</p>
+    <h2>Using them together</h2>
+    <p>Record the choice and alternatives in an AgDR, reference its identifier from the implementing commit messages and PR description, and retain relevant agent logs as supporting context. This is a way to connect the decision to implementation and review without copying the full trace into the record.</p>
+    <p>The specification recommends <code>## Artifacts</code> for links to the PR, commit or related AgDRs when there is substance to include. When a newer decision replaces an older one, set the older record's <code>status</code> to <code>superseded</code> and use <code>supersedes</code> on the newer record to identify the record it replaces.</p>
+    <h2>FAQ</h2>
+    {faq.map(({ question, answer }) => <Fragment><h3>{question}</h3><p>{answer}</p></Fragment>)}
+    <p>Using them together keeps the choice, change, review and execution context connected.</p>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </section>
+</Layout>
