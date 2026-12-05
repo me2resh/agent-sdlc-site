@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/StandardLayout.astro';
+import { canonicalUrl } from '../lib/seo';
+const title = 'ORBIT and ticket boards or roadmaps';
+const description = 'Compare durable outcomes and evidence-based reconciliation in ORBIT with task tracking on ticket boards and direction setting in roadmaps.';
+const url = canonicalUrl('orbit', '/vs-ticket-boards');
+const faq = [
+  { question: 'Is an ORBIT Plan a ticket backlog?', answer: 'No. A Plan contains durable intent, outcomes and acceptance criteria. ORBIT derives the next bounded Execution Slice from current reality rather than treating the Plan as a backlog.' },
+  { question: 'Does a completed ticket prove an outcome is achieved?', answer: 'A completed ticket records workflow progress. In ORBIT, a Reconciliation assesses acceptance criteria against observed project state and records evidence for each assessment.' },
+  { question: 'Does ORBIT replace a roadmap?', answer: 'A roadmap communicates intended direction and priorities. ORBIT provides portable planning and reconciliation artefacts. A team can use a roadmap to communicate direction while using ORBIT to assess outcomes against current evidence.' },
+  { question: 'Can an Execution Slice become a ticket?', answer: 'Yes. The execution host decides how a justified slice becomes a ticket. Keep the link to the Execution Slice so its scope and provenance remain available alongside the board’s workflow status.' }
+];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'TechArticle', headline: title, description, datePublished: '2026-12-05', dateModified: '2026-12-05', author: { '@type': 'Person', name: 'Ahmed Mohamed', url: 'https://me2resh.com' }, publisher: { '@type': 'Organization', name: 'ApexScript Ltd', url: 'https://apexscript.com' }, about: ['ORBIT', 'Ticket boards', 'Roadmaps'], url },
+    { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }
+  ]
+};
+---
+<Layout title={title} description={description}>
+  <section class="page">
+    <h1>{title}</h1>
+    <p class="lede">ORBIT is a planning and reconciliation specification for durable software intent and outcomes.</p>
+    <p>A ticket board is a view of tasks and their workflow status. A roadmap is a view of intended direction and priorities over time.</p>
+    <div class="table-wrap"><table>
+      <caption>Planning, tracking and evidence</caption>
+      <thead><tr><th scope="col">Concern</th><th scope="col">ORBIT</th><th scope="col">Ticket boards and roadmaps</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Planning focus</th><td>A Plan preserves intent, outcomes and acceptance criteria.</td><td>A board tracks tasks; a roadmap communicates direction and priorities.</td></tr>
+        <tr><th scope="row">Current state</th><td>A ProjectSnapshot records observed project and repository state.</td><td>A board shows recorded workflow status; a roadmap shows intended direction.</td></tr>
+        <tr><th scope="row">Assessment</th><td>A Reconciliation assesses a Plan revision against a ProjectSnapshot, with evidence.</td><td>Reviewing tasks or priorities helps a team discuss progress and adjust plans.</td></tr>
+        <tr><th scope="row">Next work</th><td>An ExecutionSlice describes the next bounded change justified by evidence.</td><td>A board organises work items; a roadmap provides context for prioritising them.</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Where each fits</h2>
+    <p>A ticket board fits day-to-day coordination of tasks and workflow status. A roadmap fits communication about direction and priorities. Either can carry links to supporting evidence; neither practice alone prescribes ORBIT’s record structure.</p>
+    <p>ORBIT fits planning that keeps desired outcomes available across execution cycles. A Plan separates durable intent from disposable execution work. A Reconciliation connects acceptance criteria to evidence, and an ExecutionSlice carries the Plan revision, Reconciliation and repository provenance that justify a bounded change.</p>
+    <p>Read the <a href="/specification">ORBIT v0.2 draft specification</a> and <a href="/schemas">resource schemas</a>, or return to the <a href="/">ORBIT home page</a>.</p>
+    <h2>Using them together</h2>
+    <p>Keep the intended direction visible on the roadmap and durable outcomes in the Plan. Observe project state, reconcile it against the Plan, then derive the next justified Execution Slice. The execution host can materialise that slice as a ticket on the board.</p>
+    <p>Keep a link from the ticket to the slice. After execution, use fresh observations and evidence to reassess the Plan’s acceptance criteria. Board status supports coordination; reconciliation supports the assessment of outcomes.</p>
+    <h2>FAQ</h2>
+    {faq.map(item => <><h3>{item.question}</h3><p>{item.answer}</p></>)}
+    <p><strong>Using them together:</strong> communicate direction with a roadmap, coordinate tasks on a board, and use ORBIT to reconcile durable outcomes before materialising the next bounded change.</p>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </section>
+</Layout>

@@ -137,6 +137,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
   ],
   orbit: [
     page('/', 'overview', 'pages/index.astro', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
+    page('/vs-ticket-boards', 'overview', 'routes/vs-ticket-boards.astro'),
     page('/concepts', 'overview', 'routes/concepts.astro', menus(nav('Concepts', 1))),
     page('/quick-start', 'quick-start', 'routes/quick-start.astro'),
     page('/specification', 'specification', 'routes/specification.astro', menus(nav('Specification', 2))),
