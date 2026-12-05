@@ -1,8 +1,9 @@
 ---
+import { agdrUnreleasedNotice } from '../lib/agdr-unreleased';
 import Layout from '../layouts/StandardLayout.astro';
 import { currentSite, sites } from '../lib/site';
 import { routesFrom } from '../lib/routes';
-import { agdrChangelogEntries, agdrCurrentVersion, agdrVersionBanner } from '../lib/agdr-changelog';
+import { agdrChangelogEntries, agdrCurrentVersion, agdrSourceBanner, agdrVersionBanner } from '../lib/agdr-changelog';
 import OrbitSchemaIndex from '../components/OrbitSchemaIndex.astro';
 import OrbitConformancePage from '../components/OrbitConformancePage.astro';
 const siteKey = currentSite(import.meta.env.PUBLIC_SITE_KEY);
@@ -23,10 +24,10 @@ export const pages: Record<string, Page> = {
     ['v0.1.0 · 2026-10-09','First public release of the ORBIT specification and reference CLI. Includes the four JSON schemas (Plan, ProjectSnapshot, Reconciliation, ExecutionSlice), the lifecycle commands (plan, snapshot, reconcile, slice, validate), validate --root, sync github, progress with a Mermaid graph, multi-repository snapshots, and unique default IDs for snapshots, reconciliations, and slices.'],
     ['After v0.1.0 on main','Claude Code plugin packaging; optional Plan revisionNote and revising-a-criterion guidance; read-only orbit status; validate --all resolves history records read-only; slice provenance filled from the snapshot with announced fallback IDs; validated body prefix for orbit sync github; CI runs tests on every pull request.']
   ] },
-  schema: { eyebrow: `AgDR ${agdrCurrentVersion} schema`, title: 'Validate Agent Decision Records.', intro: 'The published schema is copied from the normative repository source and is available as machine-readable JSON.', sections: [['Raw schema','Download the <a href="/schema/agdr.schema.json">AgDR JSON Schema</a>.'],['Normative source','The agent-decision-record repository remains the source of truth.'],['Validation','Examples must validate against the published schema in CI.']] },
+  schema: { eyebrow: agdrSourceBanner, title: 'Validate Agent Decision Records.', intro: 'The schema follows the current specification source, including unreleased additions.', sections: [['Unreleased additions', agdrUnreleasedNotice],['Raw schema','Download the <a href="/schema/agdr.schema.json">AgDR JSON Schema</a>.'],['Normative source','The agent-decision-record repository remains the source of truth.'],['Validation','Examples must validate against the published schema in CI.']] },
   integrations: { eyebrow: 'AgDR integrations', title: 'Add AgDR to your agent workflow.', intro: 'Start with the tagged source you choose in the quick start. Use the tool instructions from that same tag.', sections: [
-    ['Claude Code','Choose the manual <code>/decide</code> command or the plugin integration in the source repository. Add the instructions to your project, then use <code>/decide</code> to record a consequential choice.'],
-    ['Codex','Add the AgDR skill from the tagged source under <code>.codex/skills</code> in your project. Ask the agent to record a consequential decision with that skill.'],
+    ['Claude Code','Use <code>/agent-decision-record:decide</code> with the Claude Code plugin, or <code>/decide</code> after manually copying <code>commands/decide.md</code>.'],
+    ['Codex','Install the <code>agdr-decide</code> skill folder to <code>$CODEX_HOME/skills/agdr-decide</code> (or <code>~/.codex/skills/agdr-decide</code> when CODEX_HOME is unset). Invoke it as <code>$agdr-decide</code>.'],
     ['Cursor','Add the AgDR <code>.mdc</code> rule from the tagged source to your project rules. Enable it as an always-on rule so the agent uses it during implementation.'],
     ['GitHub Copilot','Add the AgDR instructions from the tagged source to your repository instructions. Ask the agent to record a decision using those instructions.'],
     ['Windsurf','Add the AgDR Cascade rule from the tagged source to your project rules. Ask Cascade to record a consequential decision.'],
