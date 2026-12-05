@@ -2,6 +2,12 @@
 
 Running log of material architecture choices in this repository. Newest first.
 
+## 2026-12-05: ApexYard route on the ORBIT quick start
+
+- **Ticket:** GH-56 / Add the ApexYard `/orbit` route to the ORBIT quick-start.
+- **Change:** The ORBIT quick start lists two free routes that run the same `orbit` CLI: the GitHub install, and ApexYard's `/orbit` skill with a link to `https://apexyard.ai`.
+- **Reasoning:** Adopters had one documented install path. ApexYard's free `/orbit` skill is a working implementation, so the quick start names it as a route. The link goes to apexyard.ai, the public site the ticket names. The skills page on that site does not document `/orbit`, so the link is the site root.
+
 ## 2026-10-31: ORBIT schema pin and drift report
 
 - **Ticket:** GH-45 / ORBIT pages behind orbit-spec.
