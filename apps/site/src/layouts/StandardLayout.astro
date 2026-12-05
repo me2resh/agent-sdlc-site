@@ -1,7 +1,7 @@
 ---
 import { currentSite, sites } from '../lib/site';
 import { agdrSourceBanner, agdrVersionBanner } from '../lib/agdr-changelog';
-import { canonicalUrl, socialImage } from '../lib/seo';
+import { canonicalUrl, pageHead, socialImage, structuredData, twitterSite } from '../lib/seo';
 import { menuLinks, type MenuLink } from '../lib/routes';
 import '@agent-sdlc/design-system/tokens.css';
 import '../styles/legacy.css';
@@ -16,7 +16,17 @@ const site = sites[key];
 const canonical = canonicalUrl(key, Astro.url.pathname);
 const ogImage = canonicalUrl(key, socialImage.path);
 const version = key === 'agdr' ? (/^\/(specification|schema)\/?$/.test(Astro.url.pathname) ? agdrSourceBanner : agdrVersionBanner) : key === 'orbit' ? 'ORBIT v0.2 draft · In progress' : 'Agent SDLC';
-const title = Astro.props.title ? `${Astro.props.title} — ${site.name}` : `${site.name} — ${site.kicker}`;
+// The document title and meta description come from the route registry
+// (src/lib/routes.ts). A page may still pass `title`. That value must match
+// the registry label, so the visible heading and the <title> cannot drift.
+const head = pageHead(key, Astro.url.pathname);
+const passedTitle = Astro.props.title as string | undefined;
+if (passedTitle !== undefined && passedTitle !== head.label) {
+  throw new Error(`${key} ${Astro.url.pathname}: layout title "${passedTitle}" does not match the route registry title "${head.label ?? ''}".`);
+}
+const title = head.title;
+const description = head.description;
+const jsonLd = structuredData(key);
 const footerLabel = key === 'agentsdlc' ? 'Agent SDLC' : `${site.name} · Agent SDLC`;
 // The nav and the footer read the route registry (src/lib/routes.ts,
 // agent-sdlc-site#16). All three sites render the nav through the same flat
@@ -35,10 +45,12 @@ const marks: Record<typeof key, string> = {
   agdr: '<svg class="brand-mark" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M4 16 L13 6 H27 V26 H13 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="2" fill="currentColor"/></svg>'
 };
 ---
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>{title}</title><meta name="description" content={site.description} /><link rel="canonical" href={canonical} />
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} />
 <link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<meta property="og:type" content="website" /><meta property="og:site_name" content={site.name} /><meta property="og:title" content={title} /><meta property="og:description" content={site.description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={ogImage} /><meta property="og:image:type" content={socialImage.type} /><meta property="og:image:width" content={String(socialImage.width)} /><meta property="og:image:height" content={String(socialImage.height)} /><meta property="og:image:alt" content={`${site.name}: ${site.kicker}`} />
-<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={site.description} /><meta name="twitter:image" content={ogImage} /><meta name="twitter:image:alt" content={`${site.name}: ${site.kicker}`} />
+<meta property="og:type" content="website" /><meta property="og:site_name" content={site.name} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={ogImage} /><meta property="og:image:type" content={socialImage.type} /><meta property="og:image:width" content={String(socialImage.width)} /><meta property="og:image:height" content={String(socialImage.height)} /><meta property="og:image:alt" content={`${site.name}: ${site.kicker}`} />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} /><meta name="twitter:image:alt" content={`${site.name}: ${site.kicker}`} />
+{twitterSite[key] && <meta name="twitter:site" content={twitterSite[key]} />}
+<script is:inline type="application/ld+json" set:html={jsonLd}></script>
 <script is:inline>
   /* Set the theme attribute before first paint, so there is no flash of
      the wrong theme. With no saved preference, follow the OS setting. */
