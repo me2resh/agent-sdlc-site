@@ -17,10 +17,11 @@ on:
 permissions:
   contents: read
 
-# One production promote at a time (#64). GitHub keeps one running and one
-# pending run in this group. A newer run replaces an older PENDING run, so
-# an older commit cannot deploy after a newer one is queued for approval.
-# A run that is already deploying is never cancelled mid-way.
+# One production promote at a time (#64). One run holds this group (a run
+# waiting for approval holds it too) and one run queues behind it; a newer
+# queued run replaces an older queued one. Deploys run in commit order, so
+# production always ends on the newest commit. A run holding the group is
+# never cancelled.
 concurrency:
   group: promote-production
   cancel-in-progress: false
