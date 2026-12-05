@@ -11,33 +11,31 @@
 // fetches. To move the pin: change `ref`, run `npm run sync:orbit-spec`,
 // then copy the hashes it prints into this file.
 //
-// Why a commit and not only the release tag: v0.1.0 does not include the
-// optional Plan `revisionNote` field added later on main. The site publishes
-// the four schemas at this pin so the published Plan schema matches the
-// source repository.
+// The pin includes the v0.2 draft schemas and cross-outcome slices.
+// The site publishes these files while the draft remains in progress.
 export const ORBIT_SPEC_SOURCE = {
   repo: 'me2resh/orbit-spec',
-  ref: '7a024046c7d65d28576a5b175978cd4f70ea91cc',
+  ref: '5695bf27f82ec8316660e9a0445f086185dcfad4',
   files: [
     {
       source: 'schema/plan.schema.json',
       dest: 'apps/site/src/data/orbit/plan.schema.json',
-      sha256: '279d4c2b8c1aca4a278f2dc767408b35dd41ecddb9b116bf4fd7526a001dae03'
+      sha256: 'f0bd38277413193d313a878f94b8a608fec59b7aded2386723d948f9ff25a74c'
     },
     {
       source: 'schema/project-snapshot.schema.json',
       dest: 'apps/site/src/data/orbit/project-snapshot.schema.json',
-      sha256: 'eede7dbc9b84619af1cdc014514e6407b11a9b68527b99f41c1cc35a68f755ff'
+      sha256: '3c4817aa4011f1ae23ab7acd52e6a0d1ba15c72bc6db7c00db4b571c08b4578e'
     },
     {
       source: 'schema/reconciliation.schema.json',
       dest: 'apps/site/src/data/orbit/reconciliation.schema.json',
-      sha256: '6d54b1638a97d80ecb01431b003abed0f248a9154cc14aa538dc395c4fd8c13f'
+      sha256: 'b38370ae6e419e09f51fa554caf347c264108452ff04ac41051c6643834dbc3f'
     },
     {
       source: 'schema/execution-slice.schema.json',
       dest: 'apps/site/src/data/orbit/execution-slice.schema.json',
-      sha256: '02e1b4315f5d82af3a19220eef4c13ddb22c1b48d87d99496ce2105991a96c5b'
+      sha256: 'e7587edb453fad91ddf1ba7d258fcb1a0b0190053dcae8101c3df47808e1b5bf'
     }
   ]
 };

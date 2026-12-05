@@ -11,7 +11,7 @@ const site = sites[key];
 // that site's URL as its canonical.
 const canonical = canonicalUrl(key, Astro.url.pathname);
 const ogImage = canonicalUrl(key, socialImage.path);
-const version = key === 'agdr' ? agdrVersionBanner : key === 'orbit' ? 'ORBIT v0.1 · Draft' : 'Agent SDLC · Early ecosystem';
+const version = key === 'agdr' ? agdrVersionBanner : key === 'orbit' ? 'ORBIT v0.2 draft · In progress' : 'Agent SDLC · Early ecosystem';
 const title = Astro.props.title ? `${Astro.props.title} — ${site.name}` : `${site.name} — ${site.kicker}`;
 const footerLabel = key === 'agentsdlc' ? 'Agent SDLC' : `${site.name} · Agent SDLC`;
 // The nav and the footer read the route registry (src/lib/routes.ts,
