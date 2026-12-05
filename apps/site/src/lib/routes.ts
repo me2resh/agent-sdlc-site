@@ -168,6 +168,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     page('/examples', 'examples', 'pages/[slug].astro', menus(nav('Examples', 4))),
     page('/integrations', 'implementations', 'pages/[slug].astro', menus(nav('Integrations', 5))),
     page('/conformance', 'conformance', 'pages/[slug].astro', menus(nav('Conformance', 6))),
+    page('/vs-adr', 'overview', 'routes/vs-adr.astro', menus(nav('How it compares', 8))),
     page('/related-standards', 'overview', 'pages/[slug].astro', menus(nav('Related standards', 7))),
     page('/changelog', 'changelog', 'pages/[slug].astro'),
     interoperabilityShort,

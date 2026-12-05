@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/StandardLayout.astro';
+import { canonicalUrl } from '../lib/seo';
+const title = 'AgDR and Architecture Decision Records (ADRs)';
+const description = 'Compare AgDR and ADRs: shared decision rationale, agent-specific metadata, required structure and where each fits. Use them together.';
+const url = canonicalUrl('agdr', '/vs-adr');
+const faq = [
+  { question: 'What does AgDR add to the ADR idea?', answer: 'AgDR adds agent-specific metadata and a defined record structure for technical decisions made by agents. It requires id, timestamp, agent, model, trigger and status, alongside a title, a Y-statement, Options Considered and Decision.' },
+  { question: 'Is session a required AgDR field?', answer: 'No. The specification says session SHOULD be included when the tooling exposes a session identifier. It is not a MUST field.' },
+  { question: 'Does every agent edit need an AgDR?', answer: 'No. The specification excludes trivial choices, following an existing project convention and bug fixes with an obvious, undebatable solution.' },
+  { question: 'Does AgDR replace ADRs?', answer: 'The two can coexist. Keep an ADR for an architectural decision and use AgDR for a related decision made by an agent. Link the records when that relationship helps explain the choice.' }
+];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'TechArticle', headline: title, description, datePublished: '2026-12-05', dateModified: '2026-12-05', author: { '@type': 'Person', name: 'Ahmed Mohamed', url: 'https://me2resh.com' }, publisher: { '@type': 'Organization', name: 'ApexScript Ltd', url: 'https://apexscript.com' }, about: ['Agent Decision Records (AgDR)', 'Architecture Decision Records (ADRs)'], url },
+    { '@type': 'FAQPage', mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }
+  ]
+};
+---
+<Layout title={title} description={description} cleanRoom>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+  <section class="page">
+    <h1>{title}</h1>
+    <p class="lede">AgDR is a standard for documenting technical decisions made by AI coding agents. An Architecture Decision Record (ADR) is a document that records an architectural decision, its context and its consequences.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>What stays the same and what AgDR adds</caption>
+        <thead><tr><th scope="col">Aspect</th><th scope="col">ADRs</th><th scope="col">AgDR</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Purpose</th><td>Preserve an architectural choice and its rationale.</td><td>Preserve a technical choice made by an agent and its rationale.</td></tr>
+          <tr><th scope="row">Scope</th><td>Architectural decisions.</td><td>Decisions including libraries, patterns, architecture and conventions.</td></tr>
+          <tr><th scope="row">Metadata</th><td>Fields depend on the chosen ADR template.</td><td>Requires <code>id</code>, <code>timestamp</code>, <code>agent</code>, <code>model</code>, <code>trigger</code> and <code>status</code>.</td></tr>
+          <tr><th scope="row">Structure</th><td>Commonly includes context, a decision and consequences; templates vary.</td><td>Requires a title, a Y-statement, <code>Options Considered</code> with at least two real options, and <code>Decision</code> with a specific justification.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Where each fits</h2>
+    <p>Use ADRs to explain architectural choices and their consequences. The practice supports a lasting account of why an architecture takes its present shape.</p>
+    <p>Use AgDR when an agent compares options, chooses a library, selects a pattern, makes an architecture choice or picks a convention. AgDR does not call for a record for trivial choices, following existing conventions or obvious, undebatable bug fixes.</p>
+    <p>AgDR records live per-project at <code>{"docs/agdr/AgDR-{NNNN}-{slug}.md"}</code>. The specification recommends <code>Context</code>, <code>Consequences</code> and <code>Artifacts</code> when there is substance to include. Read the <a href="/specification">AgDR specification</a> for the requirements or return to the <a href="/">AgDR home page</a>.</p>
+    <h2>Using them together</h2>
+    <p>Keep an ADR for the architectural direction and an AgDR for a related technical choice made by an agent. For example, an ADR can explain a service boundary while an AgDR explains an agent's choice of an implementation pattern within that boundary. Link related records through <code>Artifacts</code> so readers can follow the reasoning.</p>
+    <h2>FAQ</h2>
+    {faq.map(({ question, answer }) => <section><h3>{question}</h3><p>{answer}</p></section>)}
+    <p>Using them together preserves architectural context alongside the reasoning behind related agent decisions.</p>
+  </section>
+</Layout>
