@@ -23,3 +23,6 @@ console.log('site validation passed: registry, required files, and all site buil
 
 // Sitemaps, canonical URLs, favicons, and social tags (agent-sdlc-site#15).
 await import('./validate-sitemaps.mjs');
+
+// Source and GitHub links go to the source repository (comparison pages review).
+await import('./validate-source-links.mjs');
