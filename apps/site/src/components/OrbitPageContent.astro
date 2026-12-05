@@ -1,0 +1,50 @@
+---
+// Render the existing route content into the approved shared page frame.
+// Parse HTML rather than matching nested markup; preserve all body nodes and IDs.
+import { currentSite } from '../lib/site';
+import { parseFragment, serialize, serializeOuter, type DefaultTreeAdapterMap } from 'parse5';
+type Node = DefaultTreeAdapterMap['node'];
+type Element = DefaultTreeAdapterMap['element'];
+const { home = false, specification = false } = Astro.props;
+const siteKey = currentSite(import.meta.env.PUBLIC_SITE_KEY);
+const defaultCrumb = `${siteKey === 'agentsdlc' ? 'agent-sdlc' : siteKey} / ${Astro.url.pathname.split('/').filter(Boolean).join(' / ')}`;
+const content = await Astro.slots.render('default');
+const fragment = parseFragment(content);
+const isElement = (node: Node): node is Element => 'tagName' in node;
+const attr = (node: Element, name: string) => node.attrs.find(a => a.name === name)?.value;
+const hasClass = (node: Node, name: string) => isElement(node) && attr(node, 'class')?.split(/\s+/).includes(name);
+const descendants = (node: Node): Element[] => 'childNodes' in node ? node.childNodes.flatMap(child => isElement(child) ? [child, ...descendants(child)] : []) : [];
+// Resolve upstream-relative links at the immutable pin; vendored bytes stay intact.
+for (const node of descendants(fragment)) {
+  const href = node.attrs.find(a => a.name === 'href');
+  if (href && href.value.startsWith('../')) href.value = new URL(href.value, 'https://github.com/me2resh/orbit-spec/blob/5695bf27f82ec8316660e9a0445f086185dcfad4/docs/').href;
+}
+let output = content;
+const page = fragment.childNodes.find(node => hasClass(node, 'page'));
+if (!home && page && isElement(page)) {
+  const heading = page.childNodes.find(node => isElement(node) && node.tagName === 'h1');
+  const lede = page.childNodes.filter(isElement).find(node => hasClass(node, 'lede'));
+  const eyebrow = page.childNodes.filter(isElement).find(node => hasClass(node, 'eyebrow'));
+  const path = page.childNodes.filter(isElement).find(node => hasClass(node, 'pathbar'));
+  if (heading) {
+    const status = page.childNodes.filter(isElement).find(node => hasClass(node, 'status-row'));
+    const headerNodes = new Set([heading, lede, eyebrow, path, status].filter(Boolean));
+    page.childNodes = page.childNodes.filter(node => !headerNodes.has(node));
+    const oldToc = descendants(page).find(node => hasClass(node, 'toc'));
+    let links = oldToc ? descendants(oldToc).filter(node => node.tagName === 'a') : [];
+    if (oldToc && oldToc.parentNode && 'childNodes' in oldToc.parentNode) oldToc.parentNode.childNodes = oldToc.parentNode.childNodes.filter(node => node !== oldToc);
+    const headings = descendants(page).filter(node => node.tagName === 'h2');
+    if (siteKey === 'orbit') {
+      links = headings.map((node, index) => {
+        const id = attr(node, 'id') || `section-${index + 1}`;
+        if (!attr(node, 'id')) node.attrs.push({ name: 'id', value: id });
+        return parseFragment(`<a href="#${id}">${serialize(node)}</a>`).childNodes[0] as Element;
+      });
+      for (const node of descendants(page).filter(node => hasClass(node, 'card') || hasClass(node, 'card-grid'))) node.attrs = node.attrs.filter(a => a.name !== 'class');
+    }
+    const rail = links.length ? `<nav class="toc" aria-label="On this page"><span class="label">On this page</span><ol>${links.map((link, index) => `<li${index === 0 ? ' class="is-on"' : ''}><span aria-hidden="true" class="stn${index === 0 ? ' is-on' : ''}"></span>${serializeOuter(link)}</li>`).join('')}</ol></nav>` : '';
+    output = `<section class="product-head"><div class="wrap"><p class="crumb">${path ? serialize(path) : defaultCrumb}</p>${eyebrow ? `<p class="product-head__name">${specification ? `Specification <span class="tag">${serialize(eyebrow)}</span>` : serialize(eyebrow)}</p>` : ''}${serializeOuter(heading)}${lede ? `<p class="product-head__who">${serialize(lede)}</p>` : ''}${status ? `<div class="product-head__meta">${serialize(status)}</div>` : ''}</div></section><div class="wrap ${rail ? 'doc' : 'reading'}">${rail}<article class="prose legacy-content">${serialize(page)}</article></div>`;
+  }
+}
+---
+<Fragment set:html={output} />

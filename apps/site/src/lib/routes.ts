@@ -136,6 +136,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   orbit: [
+    ...['integrations', 'revising-a-criterion', 'cross-outcome-slices'].map(slug => page(`/${slug}`, 'specification', 'routes/orbit-doc.astro')),
     page('/', 'overview', 'pages/index.astro', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
     page('/concepts', 'overview', 'routes/concepts.astro', menus(nav('Concepts', 1))),
     page('/quick-start', 'quick-start', 'routes/quick-start.astro'),

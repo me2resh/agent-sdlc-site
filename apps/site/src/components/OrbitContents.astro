@@ -1,0 +1,8 @@
+---
+import { orbitDocs } from '../lib/orbit-docs';
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+<aside class="orbit-contents" aria-label="Documentation contents">
+<button class="contents-button" type="button" aria-expanded="false" aria-controls="orbit-contents">Contents</button>
+<nav id="orbit-contents" aria-label="Docs">{Object.entries(orbitDocs).map(([group, links]) => <section><h2>{group}</h2>{links.map(([label, href]) => <a href={href} aria-current={path === href || path.startsWith(href + '/') ? 'page' : undefined} data-current-section={path === href || path.startsWith(href + '/') ? 'true' : undefined}>{label}</a>)}{group === 'Compare' && <p>Comparison pages will sit here.</p>}</section>)}</nav>
+</aside>
