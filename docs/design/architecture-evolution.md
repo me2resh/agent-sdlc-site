@@ -8,6 +8,12 @@ Running log of material architecture choices in this repository. Newest first.
 - **Change:** Add `.github/workflows/uptime.yml`. Every 15 minutes, and on a manual run, it requests each URL in the list at the top of the script, checks the status and any required body text, and reads each host certificate. A failure opens or comments on one issue labelled `uptime`. A run where every check passes closes open `uptime` issues. The decision record is `docs/agdr/AgDR-0004-uptime-check.md`.
 - **Reasoning:** The sites need a check that stays in this repository and uses the runner's curl, openssl, and gh. The workflow token is the only credential. A scheduled workflow matches the other report-only schedules and keeps the URL list next to the workflow. See AgDR-0004 for the options set aside (an external monitor, and Route 53 health checks).
 
+## 2026-12-05: ApexYard route on the ORBIT quick start
+
+- **Ticket:** GH-56 / Add the ApexYard `/orbit` route to the ORBIT quick-start.
+- **Change:** The ORBIT quick start lists three free routes that run the same `orbit` CLI: the GitHub install, the general ORBIT plugin, and ApexYard's opt-in `/orbit` skill that comes with an ApexYard fork and keeps records under `docs/orbit/` per project.
+- **Reasoning:** Adopters can use the general plugin in any repository or opt into ApexYard's own skill with a fork and `/setup`. Both use the separate `orbit` CLI. The ApexYard link goes to `https://apexyard.ai/skills`, which includes an `/orbit` entry.
+
 ## 2026-10-31: ORBIT schema pin and drift report
 
 - **Ticket:** GH-45 / ORBIT pages behind orbit-spec.

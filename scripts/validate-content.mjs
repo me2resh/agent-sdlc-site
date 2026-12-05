@@ -40,11 +40,11 @@ for (const site of ['agentsdlc', 'orbit', 'agdr']) {
 const agdrVersion = readCurrentAgdrVersion(root);
 const agdrPages = {
   'index.html': `AgDR ${agdrVersion} · OPEN STANDARD`,
-  'specification/index.html': `AgDR ${agdrVersion} · Published`,
+  'specification/index.html': `Current specification source · AgDR ${agdrVersion} + unreleased additions`,
   'quick-start/index.html': `AgDR ${agdrVersion} · Published`,
   'conformance/index.html': `AgDR ${agdrVersion} · Published`,
   'changelog/index.html': `current published version is ${agdrVersion}.`,
-  'schema/index.html': `AgDR ${agdrVersion} schema`,
+  'schema/index.html': `Current specification source · AgDR ${agdrVersion} + unreleased additions`,
   'llms.txt': `Version ${agdrVersion} is published.`
 };
 for (const [page, expected] of Object.entries(agdrPages)) {
@@ -63,13 +63,26 @@ const agdrBuild = readFileSync(join(root, 'apps/site/dist/agdr/specification/ind
 if (agdrBuild.includes('Keep execution aligned with durable outcomes.')) throw new Error('AgDR build contains ORBIT specification copy');
 if (!agdrBuild.includes('JSON serialisation')) throw new Error('AgDR specification page is missing the JSON serialisation section');
 
-if (!agdrBuild.includes('Status: unreleased.') || !agdrBuild.includes(`is not part of AgDR ${agdrVersion}`)) throw new Error('AgDR specification page is missing the unreleased notice for section 9');
+if (!agdrBuild.includes('Status: unreleased.') || !agdrBuild.includes(`are not part of AgDR ${agdrVersion}`)) throw new Error('AgDR specification page is missing the unreleased notice for section 9');
 
 const agdrSpecMdBuild = readFileSync(join(root, 'apps/site/dist/agdr/agdr-spec.md'), 'utf8');
+const section2 = agdrSpecMdBuild.indexOf('## 2. Frontmatter fields');
 const section9 = agdrSpecMdBuild.indexOf('## 9. JSON serialisation');
 if (section9 === -1) throw new Error('/agdr-spec.md build output is missing section 9 (JSON serialisation)');
 const notice = agdrSpecMdBuild.indexOf('> **Note from agdr.dev:** Unreleased.');
-if (notice === -1 || notice > section9) throw new Error('/agdr-spec.md build output is missing the unreleased notice above section 9');
+if (notice === -1 || section2 === -1 || notice > section2) throw new Error('/agdr-spec.md build output is missing the unreleased notice above section 2');
 if (/section 9[^\n]*published/i.test(agdrSpecMdBuild + agdrBuild)) throw new Error('AgDR output calls section 9 published');
+
+for (const output of [agdrBuild, agdrSpecMdBuild, readFileSync(join(root, 'apps/site/dist/agdr/schema/index.html'), 'utf8')]) {
+  for (const field of ['approver_type', 'rules_version', '/schema/agdr.schema.json']) {
+    if (!output.includes(field)) throw new Error(`AgDR unreleased notice is missing ${field}`);
+  }
+}
+
+// The integration steps name the real plugin command and Codex skill location.
+const agdrIntegrations = readFileSync(join(root, 'apps/site/dist/agdr/integrations/index.html'), 'utf8');
+for (const fact of ['/agent-decision-record:decide', '$CODEX_HOME/skills/agdr-decide', '$agdr-decide']) {
+  if (!agdrIntegrations.includes(fact)) throw new Error(`AgDR integrations page is missing ${fact}`);
+}
 
 console.log(`content validation passed: schemas parse, no page source hard-codes an AgDR version, every AgDR page shows AgDR ${agdrVersion}, and section 9 is present and marked unreleased`);
