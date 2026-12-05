@@ -200,7 +200,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     titled('/specification', 'specification', 'routes/specification.astro', 'Specification', 'The AgDR specification defines the file, the frontmatter, the status values, and the decision body.', menus(nav('Specification', 2))),
     titled('/schema', 'schema', 'pages/[slug].astro', 'Schema', 'The JSON Schema that checks Agent Decision Record frontmatter.', menus(nav('Schema', 3))),
     titled('/examples', 'examples', 'pages/[slug].astro', 'Examples', 'Example Agent Decision Records for authentication, storage, migration, and release choices.', menus(nav('Examples', 4))),
-    titled('/integrations', 'implementations', 'pages/[slug].astro', 'Integrations', 'How to read and write AgDR records without a vendor-specific workflow.', menus(nav('Integrations', 5))),
+    titled('/integrations', 'implementations', 'pages/[slug].astro', 'Integrations', 'Set up AgDR in your coding agent from a tagged source, then validate records in CI.', menus(nav('Integrations', 5))),
     titled('/conformance', 'conformance', 'pages/[slug].astro', 'Conformance', 'What an AgDR producer, validator, and consumer each does.', menus(nav('Conformance', 6))),
     titled('/related-standards', 'overview', 'pages/[slug].astro', 'Related standards', 'AgDR records one agent decision. Another standard can describe deliberation beside it.', menus(nav('Related standards', 7))),
     titled('/changelog', 'changelog', 'pages/[slug].astro', 'Changelog', 'Published releases of the Agent Decision Record specification.'),
