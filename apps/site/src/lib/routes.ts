@@ -141,8 +141,8 @@ const orbitSchemaPages: Record<(typeof orbitSchemaRecords)[number], readonly [st
 const orbitExamplePages: Record<string, readonly [string, string]> = {
   'plan/minimal': ['Plan: Minimal Plan', 'A minimal Plan record that validates against the ORBIT Plan schema.'],
   'plan/customer-sso': ['Plan: Complete Plan', 'A complete Plan record with outcomes and acceptance criteria for one ORBIT Plan.'],
-  'project-snapshot/minimal': ['Project Snapshot: Minimal Project Snapshot', 'A minimal Project Snapshot that records one repository in an ORBIT snapshot.'],
-  'project-snapshot/customer-platform': ['Project Snapshot: Complete Project Snapshot', 'A complete Project Snapshot that records several repositories at one time.'],
+  'project-snapshot/minimal': ['Project Snapshot: Minimal Project Snapshot', 'A minimal Project Snapshot with only the required fields and an empty repository list.'],
+  'project-snapshot/customer-platform': ['Project Snapshot: Complete Project Snapshot', 'A complete Project Snapshot that records one repository at a point in time.'],
   'reconciliation/minimal': ['Reconciliation: Minimal Reconciliation', 'A minimal Reconciliation that assesses one Plan against one Project Snapshot.'],
   'reconciliation/partial-verification': ['Reconciliation: Complete Reconciliation', 'A complete Reconciliation with criterion assessments and the evidence behind them.'],
   'execution-slice/minimal': ['Execution Slice: Minimal Execution Slice', 'A minimal Execution Slice that names one bounded ORBIT change.'],
