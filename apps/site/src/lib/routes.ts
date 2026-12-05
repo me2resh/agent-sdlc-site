@@ -211,7 +211,6 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     interoperabilityShort('The Agent SDLC interoperability profile is published on agentsdlc.ai. AgDR stays independent.'),
     file('/agdr-spec.md', 'routes/agdr-spec.md.ts', 'specification'),
     file('/changelog.md', 'routes/changelog.md.ts', 'changelog'),
-    file('/schema/agdr.schema.json', 'routes/schema/agdr.schema.json.ts', 'schema'),
     file('/schema/agdr-json.schema.json', 'routes/schema/agdr-json.schema.json.ts', 'schema'),
     // Published paths for the vendored AgDR schemas. The source repository
     // points $id here in its own ticket. The build copies the file bytes.

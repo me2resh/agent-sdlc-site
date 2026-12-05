@@ -94,6 +94,7 @@ export const redirects: Record<StandardKey, readonly Redirect[]> = {
     ...agdrSoftFiles
   ],
   agdr: [
+    { from: '/schema/agdr.schema.json', to: '/schema/agdr/v1.2.json', code: 302, reason: 'Legacy current-version alias follows the released schema (design #18 section 4.2).' },
     { from: '/adopter-guide', to: '/quick-start', code: 301, reason: 'The page only linked to the ORBIT adopter guide (#31).' },
     { from: '/standards', to: `${AGENTSDLC}/standards`, code: 301, reason: 'agentsdlc.ai page, built on the wrong site (#31).' },
     ...orbitSchemaFiles
