@@ -128,6 +128,7 @@ const orbitSchemaRecords = ['plan', 'project-snapshot', 'reconciliation', 'execu
 export const routes: Record<SiteKey, readonly Route[]> = {
   agentsdlc: [
     page('/', 'overview', 'pages/index.astro', menus(footer('About Agent SDLC', 1), footer('About Agent SDLC', 1, 'orbit'), footer('About Agent SDLC', 1, 'agdr'))),
+    page('/vs-traditional-sdlc', 'overview', 'routes/vs-traditional-sdlc.astro', menus(nav('How it compares', 5))),
     page('/standards', 'overview', 'routes/standards.astro', menus(footer('Standards', 3))),
     page('/interoperability', 'overview', 'pages/interoperability.astro', menus(nav('Interoperability', 3))),
     page('/governance', 'governance', 'pages/[slug].astro', menus(nav('About', 4))),
