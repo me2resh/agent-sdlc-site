@@ -16,6 +16,7 @@
 /favicon.svg
 /integrations
 /interoperability
+/llms-full.txt
 /llms.txt
 /og-image.png
 /quick-start
@@ -23,7 +24,9 @@
 /robots.txt
 /schema
 /schema/agdr-json.schema.json
+/schema/agdr-json/draft.json
 /schema/agdr.schema.json
+/schema/agdr/v1.2.json
 /schema/execution-slice.json
 /schema/execution-slice.schema.json
 /schema/orbit-plan.json

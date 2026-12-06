@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
-import { canonicalUrl } from '../lib/seo';
+import { canonicalUrl, pageHead } from '../lib/seo';
 const title = 'Decision records compared with commit messages, PR descriptions and agent logs';
-const description = 'Compare what decision records, commit messages, PR descriptions and agent logs capture, where each fits, and how to use them together.';
+const { description } = pageHead('agdr', '/vs-commit-messages');
 const url = canonicalUrl('agdr', '/vs-commit-messages');
 const faq = [
   { question: 'Can a commit message explain a decision?', answer: 'Yes. A commit message can include reasons and alternatives. Its scope is the commit; a separate decision record gives a consequential choice its own identity and a place to describe reasoning across changes.' },
@@ -18,7 +18,8 @@ const structuredData = {
   ]
 };
 ---
-<Layout title={title} description={description}>
+<Layout title={title}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   <section class="page">
     <h1>{title}</h1>
     <p class="lede">A decision record is a document that preserves a choice and its rationale.</p>
@@ -46,6 +47,5 @@ const structuredData = {
     <h2>FAQ</h2>
     {faq.map(({ question, answer }) => <Fragment><h3>{question}</h3><p>{answer}</p></Fragment>)}
     <p>Using them together keeps the choice, change, review and execution context connected.</p>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </section>
 </Layout>

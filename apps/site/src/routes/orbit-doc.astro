@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/StandardLayout.astro';
+import { ORBIT_SPEC_SOURCE } from '../../../../scripts/orbit-spec-source.mjs';
+const docs = import.meta.glob('../data/orbit/docs/*.md', { eager: true });
+const names: Record<string,string> = { '/integrations':'adapter-contract', '/revising-a-criterion':'revising-a-criterion', '/cross-outcome-slices':'cross-outcome-slices' };
+const name = names[Astro.url.pathname.replace(/\/$/, '')];
+const doc = docs[`../data/orbit/docs/${name}.md`] as { Content: any };
+const { Content } = doc;
+const path = `docs/${name}.md`;
+---
+<Layout><section class="page"><p class="eyebrow">ORBIT docs</p><Content /><p class="source-note">Source: <a href={`https://github.com/${ORBIT_SPEC_SOURCE.repo}/blob/${ORBIT_SPEC_SOURCE.ref}/${path}`}>orbit-spec/{path} at {ORBIT_SPEC_SOURCE.ref.slice(0, 12)}</a></p></section></Layout>
