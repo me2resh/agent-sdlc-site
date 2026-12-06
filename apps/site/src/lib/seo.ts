@@ -1,5 +1,6 @@
-// Canonical URLs, sitemap routes, and social-preview metadata for the three
-// standards sites (agent-sdlc-site#15).
+// Canonical URLs, sitemap routes, page titles, meta descriptions, JSON-LD,
+// and social-preview metadata for the three standards sites
+// (agent-sdlc-site#15, GH-52).
 //
 // One URL form: no trailing slash, except the site root "/". The canonical
 // tag, og:url, and sitemap.xml all come from this module, so they cannot
@@ -7,9 +8,13 @@
 // built sitemap.xml for all three sites.
 //
 // The route list comes from the route registry in ./routes (#31). This
-// module has no route list of its own.
-import { sites, type SiteKey } from './site';
+// module has no route list of its own. Page titles and descriptions live
+// on that registry too. The home page omits `title` and uses
+// "{site name} — {kicker}". Every other page uses "{title} — {site name}".
+import { documentTitle, sites, twitterSite, type SiteKey } from './site';
 import { routes } from './routes';
+
+export { documentTitle, twitterSite };
 
 /** The path in the one URL form: no trailing slash, except "/". */
 export function canonicalPath(pathname: string): string {
@@ -65,3 +70,45 @@ export const sitemapRoutes: Record<SiteKey, readonly string[]> = {
 
 /** Social preview image. src/pages/og-image.png.ts serves it for each site. */
 export const socialImage = { path: '/og-image.png', width: 1200, height: 630, type: 'image/png' } as const;
+
+/** The title and meta description for one built page. */
+export function pageHead(key: SiteKey, pathname: string): { label?: string; title: string; description: string } {
+  const path = canonicalPath(pathname);
+  const route = routes[key].find(item => item.kind === 'page' && item.path === path);
+  if (!route?.description) throw new Error(`No meta description for ${key} ${path}`);
+  return { label: route.title, title: documentTitle(key, route.title), description: route.description };
+}
+
+/**
+ * WebSite and Organization JSON-LD for the site that serves the page.
+ * The same graph is on every page of that site. `<` is escaped so the
+ * JSON can sit inside a script element.
+ */
+export function structuredData(key: SiteKey): string {
+  const site = sites[key];
+  const url = `${site.canonicalUrl}/`;
+  const websiteId = `${url}#website`;
+  const organizationId = `${url}#organization`;
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': websiteId,
+        name: site.name,
+        url,
+        description: site.description,
+        publisher: { '@id': organizationId }
+      },
+      {
+        '@type': 'Organization',
+        '@id': organizationId,
+        name: site.name,
+        url,
+        description: site.description,
+        sameAs: [site.sourceRepo]
+      }
+    ]
+  };
+  return JSON.stringify(graph).replace(/</g, '\\u003c');
+}

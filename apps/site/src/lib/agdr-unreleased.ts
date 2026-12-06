@@ -1,24 +1,17 @@
 import { agdrCurrentVersion } from './agdr-changelog';
 
-// Section 9 "JSON serialisation" of the vendored SPEC.md is on the source
-// repository's main branch, but it is not part of any AgDR release. The
-// maintainer chose to publish it now and label it as unreleased (GH-12,
-// option b). This module holds the one notice text that the rendered
-// specification page and the served /agdr-spec.md both use.
-//
-// The vendored SPEC.md stays byte-identical to the pinned commit. The
-// notice is added to the served output at build time, never to the file.
-
-export const AGDR_UNRELEASED_HEADING = '## 9. JSON serialisation';
+// Keep vendored files byte-identical to the pinned source. Add this shared
+// notice to the served specification and the specification/schema pages.
+export const AGDR_UNRELEASED_HEADING = '## 2. Frontmatter fields';
 
 export const agdrUnreleasedNotice =
-  `Unreleased. Section 9 "JSON serialisation" is not part of AgDR ${agdrCurrentVersion}. ` +
-  'It is draft text for the next AgDR release. It can change before that release. ' +
-  'The JSON Schema for this section (/schema/agdr-json.schema.json) has the same status.';
+  `Unreleased. Section 9 "JSON serialisation" and the optional approver_type and rules_version fields ` +
+  `in section 2 and /schema/agdr/draft.json are not part of AgDR ${agdrCurrentVersion}. ` +
+  'These additions and /schema/agdr-json/draft.json are drafts and may change before release.';
 
 /**
  * Returns the spec text with the unreleased notice placed directly above
- * the section 9 heading. Throws when the heading is missing, so a changed
+ * the section 2 heading. Throws when the heading is missing, so a changed
  * upstream heading breaks the build instead of silently dropping the notice.
  */
 export function withUnreleasedNotice(spec: string): string {

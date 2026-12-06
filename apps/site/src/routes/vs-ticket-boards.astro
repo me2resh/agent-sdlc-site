@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
-import { canonicalUrl } from '../lib/seo';
+import { canonicalUrl, pageHead } from '../lib/seo';
 const title = 'ORBIT and ticket boards or roadmaps';
-const description = 'Compare durable outcomes and evidence-based reconciliation in ORBIT with task tracking on ticket boards and direction setting in roadmaps.';
+const { description } = pageHead('orbit', '/vs-ticket-boards');
 const url = canonicalUrl('orbit', '/vs-ticket-boards');
 const faq = [
   { question: 'Is an ORBIT Plan a ticket backlog?', answer: 'No. A Plan contains durable intent, outcomes and acceptance criteria. ORBIT derives the next bounded Execution Slice from current reality rather than treating the Plan as a backlog.' },
@@ -18,7 +18,8 @@ const structuredData = {
   ]
 };
 ---
-<Layout title={title} description={description}>
+<Layout title={title}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <section class="page">
     <h1>{title}</h1>
     <p class="lede">ORBIT is a planning and reconciliation specification for durable software intent and outcomes.</p>
@@ -43,6 +44,5 @@ const structuredData = {
     <h2>FAQ</h2>
     {faq.map(item => <><h3>{item.question}</h3><p>{item.answer}</p></>)}
     <p><strong>Using them together:</strong> communicate direction with a roadmap, coordinate tasks on a board, and use ORBIT to reconcile durable outcomes before materialising the next bounded change.</p>
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </section>
 </Layout>
