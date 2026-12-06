@@ -1,0 +1,277 @@
+name: Uptime check
+
+# Checks the public sites every 15 minutes. A failure opens an issue
+# labelled uptime, or comments on each open one and sets its title to
+# the current count. A run where every check passes closes open uptime
+# issues. This workflow never runs on pull requests, so a fork cannot
+# trigger it. The job uses the runner's bash, curl, openssl, and gh.
+# It does not use an action. The certificate date parse uses GNU date,
+# so the job stays on ubuntu-latest.
+on:
+  schedule:
+    # Every 15 minutes. GitHub may start the run later when runners are busy.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# One uptime run at a time. A second run waits, so two overlapping
+# schedules cannot each open an issue.
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  uptime:
+    name: Check public sites
+    runs-on: ubuntu-latest
+    # Two 15s HTTP attempts, 20s apart, for every URL, then one 15s
+    # certificate read per host. 12 minutes leaves room to file the issue.
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Run checks
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # OpenSSL prints English month names. C locale keeps `date -d` able to parse them.
+          export LC_ALL=C
+
+          # URL list. This is the only place a check is defined.
+          # Each entry is URL|status|body.
+          # A comma in the status means any listed status passes.
+          # When body is empty, the status alone decides.
+          # When body is set, a 200 response must contain that text.
+          checks=(
+            "https://agentsdlc.ai/|200|Agent SDLC"
+            "https://orbitspec.dev/|200|ORBIT"
+            "https://agdr.dev/|200|AgDR"
+            "https://apexyard.ai/|200|ApexYard"
+            "https://www.apexyard.ai/|301|"
+            "https://agentsdlc.ai/uptime-404-probe|404|"
+            # https://apexscript.com/ accepts 401 or 200. It opens at launch.
+            # After launch, tighten this entry to 200 and the body text ApexScript.
+            "https://apexscript.com/|401,200|"
+          )
+
+          # A certificate with fewer than this many days left fails the run.
+          cert_min_days=21
+          cert_min_seconds=$((cert_min_days * 24 * 60 * 60))
+
+          tmpdir=$(mktemp -d)
+          trap 'rm -rf "$tmpdir"' EXIT
+          body="$tmpdir/body"
+          failures=()
+
+          check_http() {
+            local url=$1 status=$2 needle=$3
+            local attempt code status_ok body_ok pretty detail err_line expected
+            local -a expected_codes=()
+            pretty=${status//,/ or }
+            detail=""
+            for attempt in 1 2; do
+              # -sS shows the error, -o stores the body, -w prints only the status.
+              # --max-time 15 is the per-attempt limit. curl does not follow redirects.
+              code=$(curl -sS --max-time 15 -o "$body" -w '%{http_code}' "$url" 2>"$tmpdir/curl.err" || true)
+              code=${code//$'\r'/}
+              case "$code" in
+                [0-9][0-9][0-9]) ;;
+                *) code=000 ;;
+              esac
+              status_ok=0
+              IFS=',' read -r -a expected_codes <<< "$status"
+              for expected in "${expected_codes[@]}"; do
+                if [ "$code" = "$expected" ]; then
+                  status_ok=1
+                fi
+              done
+              body_ok=1
+              if [ "$status_ok" -eq 1 ] && [ -n "$needle" ] && [ "$code" = "200" ]; then
+                if ! grep -a -F -q -- "$needle" "$body"; then
+                  body_ok=0
+                fi
+              fi
+              if [ "$status_ok" -eq 1 ] && [ "$body_ok" -eq 1 ]; then
+                printf 'PASS %s\n' "$url"
+                return 0
+              fi
+              if [ "$code" = "000" ]; then
+                err_line=$(head -n 1 "$tmpdir/curl.err" || true)
+                if [ -n "$needle" ]; then
+                  detail="$url does not respond; expected ${pretty} and the text \"${needle}\"."
+                else
+                  detail="$url does not respond; expected ${pretty}."
+                fi
+                if [ -n "$err_line" ]; then
+                  detail="${detail} ${err_line}"
+                fi
+              elif [ "$status_ok" -eq 1 ] && [ "$body_ok" -eq 0 ]; then
+                detail="$url returns 200 and the body lacks \"${needle}\"."
+              elif [ -n "$needle" ]; then
+                detail="$url returns ${code}; expected ${pretty} and the text \"${needle}\"."
+              else
+                detail="$url returns ${code}; expected ${pretty}."
+              fi
+              if [ "$attempt" -eq 1 ]; then
+                sleep 20
+              fi
+            done
+            failures+=("$detail")
+            printf 'FAIL %s\n' "$detail" >&2
+            return 0
+          }
+
+          check_cert() {
+            local host=$1 end end_epoch now left days detail
+            detail=""
+            # s_client prints the peer certificate. x509 -enddate prints notAfter.
+            # -noout keeps the certificate body out of the log.
+            if ! timeout 15 openssl s_client -servername "$host" -connect "${host}:443" </dev/null 2>"$tmpdir/tls.err" \
+                | openssl x509 -noout -enddate >"$tmpdir/enddate" 2>>"$tmpdir/tls.err"; then
+              detail="${host} certificate check fails."
+            else
+              end=$(sed -n 's/^notAfter=//p' "$tmpdir/enddate")
+              if [ -z "$end" ] || ! end_epoch=$(date -u -d "$end" +%s); then
+                detail="${host} certificate check fails."
+              else
+                now=$(date +%s)
+                left=$((end_epoch - now))
+                if [ "$left" -lt "$cert_min_seconds" ]; then
+                  if [ "$left" -lt 0 ]; then
+                    detail="${host} certificate is past its end date."
+                  else
+                    days=$((left / 86400))
+                    detail="${host} certificate has ${days} days left; ${cert_min_days} days are required."
+                  fi
+                fi
+              fi
+            fi
+            if [ -n "$detail" ]; then
+              failures+=("$detail")
+              printf 'FAIL %s\n' "$detail" >&2
+            else
+              printf 'PASS %s certificate\n' "$host"
+            fi
+            return 0
+          }
+
+          require_gh() {
+            if [ -z "${GH_TOKEN:-}" ] || [ -z "${GH_REPO:-}" ]; then
+              printf 'GH_TOKEN and GH_REPO are required.\n' >&2
+              exit 1
+            fi
+          }
+
+          ensure_label() {
+            if gh api --silent "repos/${GH_REPO}/labels/uptime" >/dev/null 2>&1; then
+              return 0
+            fi
+            gh label create uptime --repo "$GH_REPO" --description "Public site uptime check is failing" --color d73a4a || exit 1
+          }
+
+          list_open_issues() {
+            gh issue list --repo "$GH_REPO" --label uptime --state open --limit 50 --json number --jq '.[].number' >"$tmpdir/open-issues" || exit 1
+          }
+
+          write_issue_body() {
+            local n=$1 noun summary item
+            if [ "$n" -eq 1 ]; then
+              noun=check
+            else
+              noun=checks
+            fi
+            summary="The uptime check reports ${n} failing ${noun}."
+            {
+              printf '%s\n\n' "$summary"
+              for item in "${failures[@]}"; do
+                printf -- '- %s\n' "$item"
+              done
+              printf '\nA later failing run comments on this issue. A run where every check passes closes it.\n'
+            } >"$tmpdir/issue.md"
+          }
+
+          hosts_file="$tmpdir/hosts"
+          : >"$hosts_file"
+          url_count=0
+          for entry in "${checks[@]}"; do
+            url=${entry%%|*}
+            rest=${entry#*|}
+            status=${rest%%|*}
+            needle=${rest#*|}
+            if [ "$needle" = "$rest" ] || [ "$needle" = "$status" ]; then
+              needle=
+            fi
+            case "$url" in
+              https://*) ;;
+              *)
+                failures+=("Unusable URL: ${url}.")
+                printf 'FAIL Unusable URL: %s\n' "$url" >&2
+                continue
+                ;;
+            esac
+            case "$status" in
+              ""|*[!0-9,]*)
+                failures+=("Unusable status for ${url}.")
+                printf 'FAIL Unusable status for %s\n' "$url" >&2
+                continue
+                ;;
+            esac
+            host=${url#https://}
+            host=${host%%/*}
+            printf '%s\n' "$host" >>"$hosts_file"
+            url_count=$((url_count + 1))
+            check_http "$url" "$status" "$needle"
+          done
+
+          if [ "$url_count" -eq 0 ]; then
+            printf 'The URL list is empty.\n' >&2
+            exit 1
+          fi
+
+          sort -u "$hosts_file" >"$tmpdir/hosts.uniq"
+          host_count=0
+          while IFS= read -r host || [ -n "${host:-}" ]; do
+            [ -z "${host:-}" ] && continue
+            host_count=$((host_count + 1))
+            check_cert "$host"
+          done <"$tmpdir/hosts.uniq"
+
+          printf 'Checked %s URLs and %s hosts.\n' "$url_count" "$host_count"
+          n=${#failures[@]}
+          if [ "$n" -gt 0 ]; then
+            require_gh
+            if [ "$n" -eq 1 ]; then
+              title="Uptime: 1 check failing"
+            else
+              title="Uptime: ${n} checks failing"
+            fi
+            write_issue_body "$n"
+            ensure_label
+            list_open_issues
+            found=0
+            while IFS= read -r number || [ -n "${number:-}" ]; do
+              [ -z "${number:-}" ] && continue
+              found=1
+              gh issue comment "$number" --repo "$GH_REPO" --body-file "$tmpdir/issue.md" || exit 1
+              gh issue edit "$number" --repo "$GH_REPO" --title "$title" || exit 1
+            done <"$tmpdir/open-issues"
+            if [ "$found" -eq 0 ]; then
+              gh issue create --repo "$GH_REPO" --label uptime --title "$title" --body-file "$tmpdir/issue.md" || exit 1
+            fi
+            exit 1
+          fi
+
+          require_gh
+          list_open_issues
+          while IFS= read -r number || [ -n "${number:-}" ]; do
+            [ -z "${number:-}" ] && continue
+            gh issue comment "$number" --repo "$GH_REPO" --body "Every uptime check passes. This issue is closed." || exit 1
+            gh issue close "$number" --repo "$GH_REPO" || exit 1
+          done <"$tmpdir/open-issues"
+          printf 'Every check passes.\n'

@@ -15,6 +15,8 @@
 //   - a registry source file does not exist, or a file under src/routes/
 //     is in no registry entry,
 //   - a canonical owner does not build the page,
+//   - a page has no meta description, or two pages share a title or a
+//     description (GH-52),
 //   - an internal link in a built page goes to no file and no redirect key
 //     of the same site.
 //
@@ -25,6 +27,7 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { builtUrls } from './generate-url-inventory.mjs';
 import { routes } from '../apps/site/src/lib/routes.ts';
+import { documentTitle, sites } from '../apps/site/src/lib/site.ts';
 import { edgeFileExtensions, htmlRedirects, isFilePath, redirects } from '../config/redirects.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -73,6 +76,29 @@ for (const site of SITES) {
     }
   }
 }
+// 1b. Every page has its own title and description (GH-52).
+const seenTitles = new Map();
+const seenDescriptions = new Map();
+for (const site of SITES) {
+  for (const route of routes[site] ?? []) {
+    const where = `${site}${route.path}`;
+    if (route.kind !== 'page') {
+      if (route.title || route.description) problems.push(`${where}: a file route has a page title or description`);
+      continue;
+    }
+    if (!route.description || !route.description.trim()) problems.push(`${where}: a page needs a meta description`);
+    const title = documentTitle(site, route.title);
+    const priorTitle = seenTitles.get(title);
+    if (priorTitle) problems.push(`${where}: title "${title}" is also used by ${priorTitle}`);
+    else seenTitles.set(title, where);
+    const priorDescription = seenDescriptions.get(route.description);
+    if (route.description && priorDescription) problems.push(`${where}: description is also used by ${priorDescription}`);
+    else if (route.description) seenDescriptions.set(route.description, where);
+  }
+  const home = (routes[site] ?? []).find(route => route.path === '/');
+  if (home?.description !== sites[site].description) problems.push(`${site}/: home description must match the site description in src/lib/site.ts`);
+}
+
 for (const file of filesUnder(join(siteRoot, 'src/routes'))) {
   const source = relative(join(siteRoot, 'src'), file).split(sep).join('/');
   if (!usedSources.has(source)) problems.push(`${source}: no route registry entry injects this file`);
@@ -137,4 +163,4 @@ if (problems.length > 0) {
   throw new Error(`route validation failed: ${problems.length} problem(s)`);
 }
 const counts = SITES.map(site => `${site} ${built[site].size}`).join(', ');
-console.log(`route validation passed: each build equals its route registry list (${counts} files); ${linkCount} internal links resolve; ${fileCount} built files use an edge file extension`);
+console.log(`route validation passed: each build equals its route registry list (${counts} files); ${linkCount} internal links resolve; ${fileCount} built files use an edge file extension; ${seenTitles.size} page titles and ${seenDescriptions.size} descriptions are unique`);

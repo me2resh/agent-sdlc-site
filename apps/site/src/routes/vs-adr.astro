@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
-import { canonicalUrl } from '../lib/seo';
+import { canonicalUrl, pageHead } from '../lib/seo';
 const title = 'AgDR and Architecture Decision Records (ADRs)';
-const description = 'Compare AgDR and ADRs: shared decision rationale, agent-specific metadata, required structure and where each fits. Use them together.';
+const { description } = pageHead('agdr', '/vs-adr');
 const url = canonicalUrl('agdr', '/vs-adr');
 const faq = [
   { question: 'What does AgDR add to the ADR idea?', answer: 'AgDR adds agent-specific metadata and a defined record structure for technical decisions made by agents. It requires id, timestamp, agent, model, trigger and status, alongside a title, a Y-statement, Options Considered and Decision.' },
@@ -18,8 +18,8 @@ const structuredData = {
   ]
 };
 ---
-<Layout title={title} description={description} cleanRoom>
-  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+<Layout title={title}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   <section class="page">
     <h1>{title}</h1>
     <p class="lede">AgDR is a standard for documenting technical decisions made by AI coding agents. An Architecture Decision Record (ADR) is a document that records an architectural decision, its context and its consequences.</p>
