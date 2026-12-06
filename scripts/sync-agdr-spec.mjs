@@ -14,8 +14,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 
 try {
   let changedHashes = 0;
-  for (const { source, dest, sha256 } of AGDR_SPEC_SOURCE.files) {
-    const content = await fetchText(source);
+  for (const { source, dest, sha256, ref = AGDR_SPEC_SOURCE.ref } of AGDR_SPEC_SOURCE.files) {
+    const content = await fetchText(source, ref);
     writeFileSync(join(root, dest), content);
     const actual = createHash('sha256').update(content).digest('hex');
     const same = actual === sha256;

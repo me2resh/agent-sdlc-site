@@ -154,7 +154,7 @@ Agent
 </section>
 
 <section class="sec">
-  <div class="wrap"><div class="callout" style="display:flex;justify-content:space-between;gap:2rem;align-items:center;flex-wrap:wrap"><div><b>A Plan is not a backlog.</b><p>ORBIT defines portable planning and reconciliation artefacts. Your execution host decides how a justified slice becomes an issue, branch, agent run, or CI workflow.</p></div><a class="link" href="/conformance">See the boundaries →</a></div></div>
+  <div class="wrap"><div class="callout" style="display:flex;justify-content:space-between;gap:2rem;align-items:center;flex-wrap:wrap"><div><b>A Plan is not a backlog.</b><p><a href="/vs-ticket-boards">How it compares</a> with ticket boards and roadmaps.</p><p>ORBIT defines portable planning and reconciliation artefacts. Your execution host decides how a justified slice becomes an issue, branch, agent run, or CI workflow.</p></div><a class="link" href="/conformance">See the boundaries →</a></div></div>
 </section>
 
 </Layout>}
@@ -193,7 +193,7 @@ Agent
 <section class="sec sec--deep">
   <div class="wrap side">
     <div class="side__text"><span class="label">ADOPT</span><h2 class="h2">Use AgDR with the agent you already have.</h2><a class="link" href="/integrations">See installation paths →</a></div>
-    <ul class="rows"><li><b>Claude Code</b><span>Plugin or manual /decide command</span></li><li><b>Codex</b><span>Skill under <code>.codex/skills</code></span></li><li><b>Cursor</b><span>Always-on <code>.mdc</code> rule</span></li><li><b>GitHub Copilot</b><span>Repository instructions</span></li><li><b>Windsurf</b><span>Cascade rule</span></li><li><b>Any AI</b><span>System prompt instructions</span></li><li><b>Git + CI</b><span>Hooks and validator workflow</span></li></ul>
+    <ul class="rows"><li><b>Claude Code</b><span>Plugin <code>/agent-decision-record:decide</code> or manual <code>/decide</code></span></li><li><b>Codex</b><span><code>agdr-decide</code> skill in <code>$CODEX_HOME/skills/agdr-decide</code> (default <code>~/.codex/skills/agdr-decide</code>); invoke <code>$agdr-decide</code></span></li><li><b>Cursor</b><span>Always-on <code>.mdc</code> rule</span></li><li><b>GitHub Copilot</b><span>Repository instructions</span></li><li><b>Windsurf</b><span>Cascade rule</span></li><li><b>Any AI</b><span>System prompt instructions</span></li><li><b>Git + CI</b><span>Hooks and validator workflow</span></li></ul>
   </div>
 </section>
 

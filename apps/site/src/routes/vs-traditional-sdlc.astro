@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
-import { canonicalUrl } from '../lib/seo';
+import { canonicalUrl, pageHead } from '../lib/seo';
 const title = 'Agent SDLC compared with the traditional lifecycle and vibe coding';
-const description = 'Compare durable intent and decision records with traditional lifecycle stages and unstructured vibe coding, and see how the practices fit together.';
+const { description } = pageHead('agentsdlc', '/vs-traditional-sdlc');
 const url = canonicalUrl('agentsdlc', '/vs-traditional-sdlc');
 const faq = [
   { question: 'Does Agent SDLC replace the traditional lifecycle?', answer: 'Agent SDLC is a family of open standards for agentic software engineering. Its planning and decision records can support requirements, design, implementation, testing and maintenance. Keep the review and release controls your work needs.' },
@@ -18,8 +18,8 @@ const structuredData = {
   ]
 };
 ---
-<Layout title={title} description={description} showSource={false}>
-  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+<Layout title={title}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   <section class="page">
     <h1>Agent SDLC, the traditional lifecycle and vibe coding</h1>
     <p class="lede">Agent SDLC is a family of open standards for agentic software engineering.</p>

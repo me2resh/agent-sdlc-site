@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Offline check: fails when a vendored ORBIT schema differs from the
+// Offline check: fails when a vendored ORBIT file differs from the
 // SHA-256 recorded for the pinned commit in orbit-spec-source.mjs.
 // This check never uses the network, so `npm run check` and production
 // deploys do not depend on GitHub availability.

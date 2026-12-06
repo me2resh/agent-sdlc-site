@@ -5,3 +5,18 @@ export const sites = {
 } as const;
 export type SiteKey = keyof typeof sites;
 export function currentSite(key?: string): SiteKey { return key === 'orbit' || key === 'agdr' ? key : 'agentsdlc'; }
+
+/**
+ * Twitter/X site handle, including the @. A site with no account is absent,
+ * and the layout then omits twitter:site.
+ * None of the three sites has a public account.
+ */
+export const twitterSite: Partial<Record<SiteKey, `@${string}`>> = {};
+
+const titleSeparator = ' — ';
+
+/** The document title for one page. `label` is the route's `title`, if it has one. */
+export function documentTitle(key: SiteKey, label?: string): string {
+  const site = sites[key];
+  return label ? `${label}${titleSeparator}${site.name}` : `${site.name}${titleSeparator}${site.kicker}`;
+}

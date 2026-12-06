@@ -43,6 +43,12 @@ and not repository secrets, before enabling deployment:
 - On the `staging` environment: `STAGING_ROLE_ARN`, `STAGING_BUCKET`, `STAGING_DISTRIBUTION`
 - On the `production` environment: `PRODUCTION_ROLE_ARN`, `PRODUCTION_BUCKET`, `PRODUCTION_DISTRIBUTION`
 
+Set `PRODUCTION_KVS_ARN` as a repository variable or a variable on the
+`production` environment. The production workflow reads
+`vars.PRODUCTION_KVS_ARN` and writes each site's redirect map into that
+CloudFront KeyValueStore. Do not hard-code the ARN. This value is a
+variable, unlike the role, bucket, and distribution values above.
+
 An environment secret is available only to a job that names that
 environment, so a workflow run outside the deploy jobs above cannot read
 these values. GitHub does not mask a variable's value in workflow logs.
@@ -56,3 +62,26 @@ The AWS role must trust this repository's GitHub OIDC subject. Keep staging
 domains protected and noindexed in the infrastructure layer. Canonical domains
 remain in `config/standards.ts`, so deployment hostnames can change without
 changing the published identity of a standard.
+
+## Uptime
+
+`.github/workflows/uptime.yml` checks the public sites every 15 minutes
+and when someone starts it from the Actions page. The schedule uses the
+workflow on the default branch. A manual run uses the branch selected on
+the Actions page.
+
+The URL list is the array at the top of the script in that workflow.
+Each entry is one check: the URL, the status that passes (a comma joins
+statuses that all pass), and, for a 200 response, text the body must
+contain. Change an entry to change the check. The workflow reads each
+host certificate once. A certificate with fewer than 21 days left fails
+the run. The job runs on `ubuntu-latest`.
+
+A failing run opens an issue labelled `uptime`, or comments on the open
+one, and creates the `uptime` label when it is missing. A run where
+every check passes closes each open `uptime` issue and leaves a recovery
+comment. The workflow uses `GITHUB_TOKEN` only.
+
+The schedule starts about 2,880 runs a month. That is about 2,880
+minutes a month, free for a public repository. A run that retries takes
+longer.

@@ -1,4 +1,4 @@
-// Single source of truth for the ORBIT schema files that orbitspec.dev
+// Single source of truth for the ORBIT schema and documentation files that orbitspec.dev
 // vendors from me2resh/orbit-spec. Modelled on scripts/agdr-spec-source.mjs
 // (GH-12 / AgDR sync decision).
 //
@@ -17,6 +17,21 @@ export const ORBIT_SPEC_SOURCE = {
   repo: 'me2resh/orbit-spec',
   ref: '5695bf27f82ec8316660e9a0445f086185dcfad4',
   files: [
+    {
+      "source": "docs/adapter-contract.md",
+      "dest": "apps/site/src/data/orbit/docs/adapter-contract.md",
+      "sha256": "dc8b280c77060e25105fd664a65824566beac61f07a8780903697133246165d9"
+    },
+    {
+      "source": "docs/revising-a-criterion.md",
+      "dest": "apps/site/src/data/orbit/docs/revising-a-criterion.md",
+      "sha256": "49547ef13f356258394d87e73243905f0c3b0dcb6a7a81d820cc828d25f60a6e"
+    },
+    {
+      "source": "docs/cross-outcome-slices.md",
+      "dest": "apps/site/src/data/orbit/docs/cross-outcome-slices.md",
+      "sha256": "19633e1d70d8d534bc5795413fcb78686f6096990534691de843a40a9540cc15"
+    },
     {
       source: 'schema/plan.schema.json',
       dest: 'apps/site/src/data/orbit/plan.schema.json',

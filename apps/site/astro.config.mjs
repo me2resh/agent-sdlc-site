@@ -1,8 +1,9 @@
 import { defineConfig } from 'astro/config';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { standards } from '../../config/standards.ts';
 import { htmlRedirects, redirectStubHtml, redirectsDocument } from '../../config/redirects.ts';
+import { publishedSchemas } from './src/lib/published-schemas.mjs';
 import { routes } from './src/lib/routes.ts';
 
 const siteKey = process.env.PUBLIC_SITE_KEY || 'agentsdlc';
@@ -30,6 +31,14 @@ function siteRoutes() {
         }
       },
       'astro:build:done': ({ dir }) => {
+        // Copy each vendored schema to its published path. The file bytes
+        // stay the vendored source (GH-80).
+        for (const schema of publishedSchemas) {
+          if (schema.site !== key) continue;
+          const target = new URL(`.${schema.path}`, dir);
+          mkdirSync(new URL('./', target), { recursive: true });
+          copyFileSync(new URL(`./src/data/${schema.dataFile}`, import.meta.url), target);
+        }
         writeFileSync(new URL('_redirects.json', dir), `${JSON.stringify(redirectsDocument(key), null, 2)}\n`);
         for (const { from, to } of htmlRedirects(key)) {
           const stubDir = new URL(`.${from}/`, dir);
