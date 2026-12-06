@@ -15,6 +15,7 @@
 /governance
 /implementations
 /interoperability
+/llms-full.txt
 /llms.txt
 /og-image.png
 /quick-start

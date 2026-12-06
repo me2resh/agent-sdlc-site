@@ -25,6 +25,7 @@
 //     must list it.
 //
 // This module has no runtime import, so the Node validators can import it.
+import { publishedSchemas } from './published-schemas.mjs';
 // Home descriptions repeat the site descriptions in src/lib/site.ts. The
 // route validator checks that the two copies stay the same.
 import type { SiteKey } from './site';
@@ -113,6 +114,7 @@ const siteFiles: readonly Route[] = [
   file('/apple-touch-icon.png', 'pages/apple-touch-icon.png.ts'),
   file('/favicon.ico', 'pages/favicon.ico.ts'),
   file('/favicon.svg', 'pages/favicon.svg.ts'),
+  file('/llms-full.txt', 'pages/llms-full.txt.ts'),
   file('/llms.txt', 'pages/llms.txt.ts'),
   file('/og-image.png', 'pages/og-image.png.ts'),
   file('/robots.txt', 'pages/robots.txt.ts'),
@@ -166,7 +168,9 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   orbit: [
-    ...['integrations', 'revising-a-criterion', 'cross-outcome-slices'].map(slug => titled(`/${slug}`, 'specification', 'routes/orbit-doc.astro', slug, 'ORBIT specification guidance.')),
+    titled('/integrations', 'specification', 'routes/orbit-doc.astro', 'Adapter contract', 'An adapter connects a coding harness to the ORBIT CLI and must expose the required operations.'),
+    titled('/revising-a-criterion', 'specification', 'routes/orbit-doc.astro', 'Revising a criterion', 'When a change to an acceptance criterion needs a new Plan revision, and how to keep that history clear.'),
+    titled('/cross-outcome-slices', 'specification', 'routes/orbit-doc.astro', 'Cross-outcome slices', 'How one ORBIT 0.2 Execution Slice can contribute acceptance criteria from more than one outcome.'),
     page('/', 'overview', 'pages/index.astro', 'A portable specification for expressing durable software intent and reconciling it against current reality before work is materialised.', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
     titled('/concepts', 'overview', 'routes/concepts.astro', 'Concepts', 'ORBIT separates durable intent, observed project state, reconciliation, and the next bounded change.', menus(nav('Concepts', 1))),
     titled('/quick-start', 'quick-start', 'routes/quick-start.astro', 'Quick Start', 'Write one ORBIT Plan, then observe the project, reconcile, and produce one slice.'),
@@ -192,6 +196,8 @@ export const routes: Record<SiteKey, readonly Route[]> = {
       file(`/schema/${record === 'plan' ? 'orbit-plan' : record}.json`, 'pages/schema/[name].json.ts', 'schema'),
       file(`/schema/${record}.schema.json`, 'pages/schema/[name].json.ts', 'schema')
     ]),
+    // The $id path of each vendored schema. The build copies the file bytes.
+    ...publishedSchemas.filter(schema => schema.site === 'orbit').map(schema => file(schema.path, `data/${schema.dataFile}`, 'schema')),
     ...siteFiles
   ],
   agdr: [
@@ -208,8 +214,10 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     interoperabilityShort('The Agent SDLC interoperability profile is published on agentsdlc.ai. AgDR stays independent.'),
     file('/agdr-spec.md', 'routes/agdr-spec.md.ts', 'specification'),
     file('/changelog.md', 'routes/changelog.md.ts', 'changelog'),
-    file('/schema/agdr.schema.json', 'routes/schema/agdr.schema.json.ts', 'schema'),
     file('/schema/agdr-json.schema.json', 'routes/schema/agdr-json.schema.json.ts', 'schema'),
+    // Published paths for the vendored AgDR schemas. The source repository
+    // points $id here in its own ticket. The build copies the file bytes.
+    ...publishedSchemas.filter(schema => schema.site === 'agdr').map(schema => file(schema.path, `data/${schema.dataFile}`, 'schema')),
     ...siteFiles
   ]
 };

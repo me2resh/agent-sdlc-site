@@ -1,4 +1,5 @@
 ---
+import { orbitVersionBanner } from '../lib/orbit-version';
 import { currentSite, sites } from '../lib/site';
 import { agdrSourceBanner, agdrVersionBanner } from '../lib/agdr-changelog';
 import { canonicalUrl, pageHead, socialImage, structuredData, twitterSite } from '../lib/seo';
@@ -15,7 +16,7 @@ const site = sites[key];
 // that site's URL as its canonical.
 const canonical = canonicalUrl(key, Astro.url.pathname);
 const ogImage = canonicalUrl(key, socialImage.path);
-const version = key === 'agdr' ? (/^\/(specification|schema)\/?$/.test(Astro.url.pathname) ? agdrSourceBanner : agdrVersionBanner) : key === 'orbit' ? 'ORBIT v0.2 draft · In progress' : 'Agent SDLC';
+const version = key === 'agdr' ? (/^\/(specification|schema)\/?$/.test(Astro.url.pathname) ? agdrSourceBanner : agdrVersionBanner) : key === 'orbit' ? orbitVersionBanner : 'Agent SDLC';
 // The document title and meta description come from the route registry
 // (src/lib/routes.ts). A page may still pass `title`. That value must match
 // the registry label, so the visible heading and the <title> cannot drift.

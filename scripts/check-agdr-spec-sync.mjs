@@ -12,7 +12,7 @@ import { AGDR_SPEC_SOURCE } from './agdr-spec-source.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const problems = [];
 
-for (const { source, dest, sha256 } of AGDR_SPEC_SOURCE.files) {
+for (const { source, dest, sha256, ref = AGDR_SPEC_SOURCE.ref } of AGDR_SPEC_SOURCE.files) {
   const file = join(root, dest);
   if (!existsSync(file)) {
     problems.push(`MISSING: ${dest}`);
@@ -20,7 +20,7 @@ for (const { source, dest, sha256 } of AGDR_SPEC_SOURCE.files) {
   }
   const actual = createHash('sha256').update(readFileSync(file)).digest('hex');
   if (actual !== sha256) {
-    problems.push(`OUT OF SYNC: ${dest}\n  expected sha256 ${sha256} (${source} at ${AGDR_SPEC_SOURCE.ref})\n  actual   sha256 ${actual}`);
+    problems.push(`OUT OF SYNC: ${dest}\n  expected sha256 ${sha256} (${source} at ${ref})\n  actual   sha256 ${actual}`);
   }
 }
 
@@ -31,4 +31,4 @@ if (problems.length > 0) {
   console.error('See scripts/agdr-spec-source.mjs.');
   process.exit(1);
 }
-console.log(`agdr spec sync check passed (offline): ${AGDR_SPEC_SOURCE.files.length} vendored files match ${AGDR_SPEC_SOURCE.repo}@${AGDR_SPEC_SOURCE.ref.slice(0, 12)}`);
+console.log(`agdr spec sync check passed (offline): ${AGDR_SPEC_SOURCE.files.length} vendored files match their pinned refs; main source: ${AGDR_SPEC_SOURCE.repo}@${AGDR_SPEC_SOURCE.ref.slice(0, 12)}`);
