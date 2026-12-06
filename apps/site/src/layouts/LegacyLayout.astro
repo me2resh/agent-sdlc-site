@@ -75,6 +75,7 @@ const marks: Record<typeof key, string> = {
     root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
   })();
 </script>
+<slot name="head" />
 </head><body class={`${key}-site`}><a class="skip-link" href="#main">Skip to main content</a>
 <div class="fam"><div class="wrap"><span>Agent SDLC family:</span>{Object.entries(sites).map(([familyKey, family]) => <a href={family.canonicalUrl} aria-current={familyKey === key ? 'true' : undefined}><i style={{background: {agentsdlc: 'var(--accent-agent-sdlc)', orbit: 'var(--accent-orbit)', agdr: 'var(--accent-agdr)'}[familyKey]}}></i>{family.name}{familyKey === 'agentsdlc' && key !== 'agentsdlc' ? ' ↗' : ''}</a>)}<span class="by"><span class="version">{version}</span> · <a href={site.sourceRepo}>GitHub ↗</a></span></div></div>
 <header class="hdr"><div class="hdr__bar"><a href="/" class="brand" set:html={`${marks[key]}<span class="brand-name">${key === 'agentsdlc' ? '~/agent-sdlc' : site.name}</span>`}/><button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">☼</button><button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="primary-navigation" class="nav primary-nav" aria-label="Primary">{nav.map(link => <a href={menuHref(link)} aria-current={isCurrent(link) ? 'page' : undefined}>{link.label}</a>)}</nav></div></header>

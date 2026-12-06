@@ -15,7 +15,9 @@ for (const route of pages) {
  assert(nav, route.path);
  assert.deepEqual(nav.childNodes.filter(n => n.tagName).map(n => n.tagName === 'details' ? text(walk(n).find(c => c.tagName === 'summary')) : text(n)), ['Docs','GitHub','Agent SDLC family']);
  assert(!nodes.some(n => attr(n,'class') === 'fam'));
- assert(!nodes.some(n => attr(n,'href')?.startsWith('/vs-')));
+ for (const node of nodes.filter(n => attr(n, 'href')?.startsWith('/vs-'))) {
+  assert(pages.some(page => page.path === attr(node, 'href')), `${route.path}: unregistered comparison link`);
+ }
  assert(!nodes.some(n => attr(n,'class') === 'ftr__nav'));
  const legal = nodes.find(n => attr(n,'class') === 'ftr__legal');
  assert(legal, `${route.path}: missing footer credit`);
@@ -49,7 +51,7 @@ for (const [slug, source] of [['integrations','adapter-contract'],['revising-a-c
  assert(html.includes(`5695bf27f82ec8316660e9a0445f086185dcfad4/docs/${source}.md`));
  assert(html.includes('Source:'));
 }
-console.log(`ORBIT docs validation passed: ${pages.length} pages, menu, sidebar order/current pages, section anchors, full footer credits, source attribution, no comparison links or footer menus`);
+console.log(`ORBIT docs validation passed: ${pages.length} pages, menu, sidebar order/current pages, section anchors, full footer credits, source attribution, registered comparison links, no footer menus`);
 // Execute the shipped disclosure script with a small DOM model, offline.
 const { runInNewContext } = await import('node:vm');
 const html = readFileSync(new URL('../apps/site/dist/orbit/specification/index.html',import.meta.url),'utf8');

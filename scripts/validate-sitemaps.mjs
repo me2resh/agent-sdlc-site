@@ -147,7 +147,7 @@ for (const key of SITES) {
 
     const canonicals = all(html, /<link rel="canonical" href="([^"]*)"/g);
     if (canonicals.length !== 1) {
-      problems.push(`${where}: has ${canonicals.length} canonical links, expected 1`);
+      problems.push(`${where}: has ${canonicals.length} canonical links, expected at least 1`);
       continue;
     }
     const canonical = canonicals[0];
@@ -202,18 +202,21 @@ for (const key of SITES) {
     }
 
     const jsonLd = all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);
-    if (jsonLd.length !== 1) {
-      problems.push(`${where}: has ${jsonLd.length} JSON-LD scripts, expected 1`);
+    if (jsonLd.length === 0) {
+      problems.push(`${where}: has ${jsonLd.length} JSON-LD scripts, expected at least 1`);
     } else {
       let data;
       try {
-        data = JSON.parse(jsonLd[0]);
+        const documents = jsonLd.map(script => JSON.parse(script));
+        if (documents.some(document => document['@context'] !== 'https://schema.org')) throw new Error('expected https://schema.org context');
+        data = { '@context': 'https://schema.org', '@graph': documents.flatMap(document => document['@graph'] ?? [document]) };
       } catch (err) {
         problems.push(`${where}: JSON-LD does not parse (${err instanceof Error ? err.message : err})`);
         data = null;
       }
       const graph = data && Array.isArray(data['@graph']) ? data['@graph'] : [];
       const types = graph.map(node => node && node['@type']);
+      if (types.filter(type => type === 'WebSite').length !== 1 || types.filter(type => type === 'Organization').length !== 1) problems.push(`${where}: expected exactly one WebSite and Organization`);
       const website = graph.find(node => node && node['@type'] === 'WebSite');
       const organization = graph.find(node => node && node['@type'] === 'Organization');
       const siteUrl = `${origins[key]}/`;

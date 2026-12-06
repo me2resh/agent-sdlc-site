@@ -53,7 +53,7 @@ export const orbitDocs = {
       "/conformance"
     ]
   ],
-  "Compare": [],
+  "Compare": [["Ticket boards and roadmaps", "/vs-ticket-boards"]],
   "Project": [
     [
       "Changelog",
