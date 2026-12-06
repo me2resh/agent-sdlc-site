@@ -46,7 +46,7 @@ These facts come from `main` at 440d393, a local build of the ORBIT and AgDR sit
 |------|------|--------|
 | Spec text, AgDR | The site vendors `SPEC.md`, `CHANGELOG.md`, and two schemas at commit `ddebc6d` (pinned, hash-checked, offline). `/specification` is a hand-written summary. The full text is only at `/agdr-spec.md` (raw Markdown). | A reader cannot read the spec as a web page. |
 | Spec text, ORBIT | `me2resh/orbit-spec` has no `SPEC.md`. The ORBIT spec text exists only in `apps/site/src/pages/specification.astro`. | The site cannot build the ORBIT spec from a release until the text moves to the spec repository. |
-| Releases, AgDR | No git tag. One GitHub Release, v1.2.0, is a **draft** that targets `e4e1a4e`. At `e4e1a4e`, `SPEC.md` is the current text without section 9, and `agdr.schema.json` is byte-identical to `main`. `SPEC.md` first appeared in 1.2.0. | To publish the draft release creates tag `v1.2.0` at the correct commit. No version before 1.2.0 has a `SPEC.md`. |
+| Releases, AgDR | Tag `v1.2.0` exists at `e4e1a4e1702951a1a28bae918381daa61a792b70`. The released schema is pinned to that commit; current `main` includes unreleased additions. `SPEC.md` first appeared in 1.2.0. | Serve the tag-pinned schema at `/schema/agdr/v1.2.json` and the current schema at `/schema/agdr/draft.json`. No version before 1.2.0 has a `SPEC.md`. |
 | Releases, ORBIT | No tag and no release. `package.json` says `0.1.0`. | ORBIT has no citable version. |
 | Schema `$id`, ORBIT | `https://orbitspec.dev/schema/plan/v0.1.json` (and the same shape for the other three). The site serves the schemas at `/schema/plan.schema.json` and `/schema/orbit-plan.json`. The `$id` URL returns an error. | The `$id` does not resolve. |
 | Schema `$id`, AgDR | `https://github.com/me2resh/agent-decision-record/schema/agdr.schema.json`. This URL is not a file URL on GitHub. | The `$id` does not resolve and has no version. |
@@ -386,7 +386,7 @@ AgDR (agdr.dev):
 |---------|---------|------|
 | `/specification` | `/spec/<newest>` | 302. Added only after Q2 has an answer (see 2.4). |
 | `/agdr-spec.md` | `/spec/<newest>/spec.md` | 302 |
-| `/schema/agdr.schema.json` | `/schema/agdr/v<newest MAJOR.MINOR>.json` | 302 |
+| `/schema/agdr.schema.json` | `/schema/agdr/v1.2.json` (current released schema) | 302 |
 | `/schema/agdr-json.schema.json` | `/schema/agdr-json/draft.json` until a release, then the release URL | 302 |
 | `/integrations` | `/implementations#integrations` | 301 |
 | `/adopter-guide` (cross-site page, #31) | `/quick-start` | 301 |

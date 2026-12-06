@@ -43,6 +43,12 @@ and not repository secrets, before enabling deployment:
 - On the `staging` environment: `STAGING_ROLE_ARN`, `STAGING_BUCKET`, `STAGING_DISTRIBUTION`
 - On the `production` environment: `PRODUCTION_ROLE_ARN`, `PRODUCTION_BUCKET`, `PRODUCTION_DISTRIBUTION`
 
+Set `PRODUCTION_KVS_ARN` as a repository variable or a variable on the
+`production` environment. The production workflow reads
+`vars.PRODUCTION_KVS_ARN` and writes each site's redirect map into that
+CloudFront KeyValueStore. Do not hard-code the ARN. This value is a
+variable, unlike the role, bucket, and distribution values above.
+
 An environment secret is available only to a job that names that
 environment, so a workflow run outside the deploy jobs above cannot read
 these values. GitHub does not mask a variable's value in workflow logs.
