@@ -159,6 +159,7 @@ const orbitExamplePages: Record<string, readonly [string, string]> = {
 /** Pages and files of each site. The sitemap uses this order. */
 export const routes: Record<SiteKey, readonly Route[]> = {
   agentsdlc: [
+    titled('/vs-traditional-sdlc', 'overview', 'routes/vs-traditional-sdlc.astro', 'Agent SDLC compared with the traditional lifecycle and vibe coding', 'Compare durable intent and decision records with traditional lifecycle stages and unstructured vibe coding, and see how the practices fit together.', menus(nav('How it compares', 5))),
     page('/', 'overview', 'pages/index.astro', 'Portable planning, execution context and decision provenance for agentic software engineering.', menus(footer('About Agent SDLC', 1), footer('About Agent SDLC', 1, 'orbit'), footer('About Agent SDLC', 1, 'agdr'))),
     titled('/standards', 'overview', 'routes/standards.astro', 'Standards', 'ORBIT and AgDR are the open specifications in the Agent SDLC family.', menus(footer('Standards', 3))),
     titled('/interoperability', 'overview', 'pages/interoperability.astro', 'Interoperability', 'An optional profile for references between ORBIT and AgDR artefacts.', menus(nav('Interoperability', 3))),

@@ -18,7 +18,7 @@ export function llmsBody(key: SiteKey): string {
       .join(', ');
     return `# ORBIT\n\nORBIT is the Planning and Reconciliation Specification. Status: ${orbitDraftVersion}.\n\n- How it compares with ticket boards and roadmaps: ${base}/vs-ticket-boards\n- How it compares with spec-driven development: ${base}/vs-spec-driven-development\n- Concepts: ${base}/concepts\n- Quick start: ${base}/quick-start\n- Specification: ${base}/specification\n- Resources and schemas: ${base}/schemas\n- Plan resource: ${base}/schemas/plan\n- ProjectSnapshot resource: ${base}/schemas/project-snapshot\n- Reconciliation resource: ${base}/schemas/reconciliation\n- ExecutionSlice resource: ${base}/schemas/execution-slice\n- Raw schemas: ${raw}\n- Source: ${sites.orbit.sourceRepo}`;
   }
-  return `# Agent SDLC\n\nAgent SDLC is a family of open standards for agentic software engineering.\n\n- ORBIT: ${sites.orbit.canonicalUrl}\n- AgDR: ${sites.agdr.canonicalUrl}\n- Interoperability: ${base}/interoperability\n- Source: ${sites.agentsdlc.sourceRepo}`;
+  return `# Agent SDLC\n\nAgent SDLC is a family of open standards for agentic software engineering.\n\n- ORBIT: ${sites.orbit.canonicalUrl}\n- AgDR: ${sites.agdr.canonicalUrl}\n- How it compares: ${base}/vs-traditional-sdlc\n- Interoperability: ${base}/interoperability\n- Source: ${sites.agentsdlc.sourceRepo}`;
 }
 
 export function llmsDocument(key: SiteKey): string {
