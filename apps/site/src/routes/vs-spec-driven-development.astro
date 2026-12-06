@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/StandardLayout.astro';
+import { canonicalUrl, pageHead } from '../lib/seo';
+const headline = 'ORBIT and spec-driven development (SDD)';
+const { description } = pageHead('orbit', '/vs-spec-driven-development');
+const url = canonicalUrl('orbit', '/vs-spec-driven-development');
+const faq = [
+  { question: 'Does ORBIT replace spec-driven development?', answer: 'No. Spec-driven development describes what the software should do. ORBIT preserves durable intent and assesses it against current project state before execution work is materialised.' },
+  { question: 'Does ORBIT run the coding agent?', answer: 'No. ORBIT defines portable planning and reconciliation artefacts. It does not define coding agents or orchestration systems.' },
+  { question: 'How does ORBIT record progress?', answer: 'A Reconciliation records criterionAssessments against the Plan revision. Each assessment includes criterionId, status and evidence. The status values are not-verified, partially-verified, achieved and contradicted.' },
+  { question: 'Can a specification inform an ORBIT Plan?', answer: 'Yes. As an adoption approach, express the specification’s intended results as outcomes and acceptanceCriteria in a Plan. Reconcile that Plan against a ProjectSnapshot, then derive an ExecutionSlice for the next justified change.' }
+];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'TechArticle', headline, description, datePublished: '2026-12-05', dateModified: '2026-12-05', author: { '@type': 'Person', name: 'Ahmed Mohamed', url: 'https://me2resh.com' }, publisher: { '@type': 'Organization', name: 'ApexScript Ltd', url: 'https://apexscript.com' }, about: [{ '@type': 'Thing', name: 'ORBIT' }, { '@type': 'Thing', name: 'Spec-driven development' }], url },
+    { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }
+  ]
+};
+---
+<Layout title={headline}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  <section class="page">
+    <h1>{headline}</h1>
+    <p class="lede">ORBIT is a planning and reconciliation specification for durable software intent and the next bounded execution change.</p>
+    <p>Spec-driven development (SDD) is a practice that uses an explicit specification of intended software behaviour to guide implementation and verification.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Two complementary roles in software development</caption>
+        <thead><tr><th scope="col">Focus</th><th scope="col">SDD</th><th scope="col">ORBIT</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Intent</th><td>Specify what the software should do.</td><td>A Plan preserves intent, outcomes and acceptanceCriteria.</td></tr>
+          <tr><th scope="row">Verification</th><td>Check implementation against the specification.</td><td>A Reconciliation assesses a Plan revision against a ProjectSnapshot, with evidence.</td></tr>
+          <tr><th scope="row">Next change</th><td>Use the specification to guide implementation work.</td><td>An ExecutionSlice bounds a change and records the provenance that justifies it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Where each fits</h2>
+    <p>SDD fits work where intended behaviour needs an explicit description to guide implementation and verification. The practice does not prescribe one universal record format.</p>
+    <p>ORBIT fits work where durable intent needs reassessment as repository state changes. Its four portable resources are Plan, ProjectSnapshot, Reconciliation and ExecutionSlice. ORBIT v0.2 is a draft; the <a href="/specification">specification</a> and <a href="/schemas">schemas</a> define the contracts.</p>
+    <h2>Using them together</h2>
+    <p>Use SDD to describe intended behaviour. As an adoption approach, express the intended results in a Plan using outcomes and acceptanceCriteria. Observe current repository state in a ProjectSnapshot, assess the Plan revision in a Reconciliation, and derive the next bounded ExecutionSlice from that assessment.</p>
+    <p>The slice’s basedOn records planRevision, reconciliationId and repositories. Its contributesTo identifies the Acceptance Criteria it advances. These records connect intended results, current evidence and the next change; the execution workflow carries out the work.</p>
+    <h2>FAQ</h2>
+    {faq.map(item => <section><h3>{item.question}</h3><p>{item.answer}</p></section>)}
+    <p><a href="/">ORBIT home</a> · <a href="/specification">Read the specification</a></p>
+    <p>Keep the specification and the evidence loop connected. Using them together.</p>
+  </section>
+</Layout>
