@@ -17,6 +17,15 @@ on:
 permissions:
   contents: read
 
+# One production promote at a time (#64). One run holds this group (a run
+# waiting for approval holds it too) and one run queues behind it; a newer
+# queued run replaces an older queued one. Deploys run in commit order, so
+# production always ends on the newest commit. A run holding the group is
+# never cancelled.
+concurrency:
+  group: promote-production
+  cancel-in-progress: false
+
 env:
   AWS_REGION: eu-west-1
 
@@ -84,3 +93,140 @@ jobs:
         run: aws s3 sync "apps/site/dist/${{ matrix.site }}" "s3://${PRODUCTION_BUCKET}/${{ matrix.site }}" --delete
       - name: Invalidate CloudFront
         run: aws cloudfront create-invalidation --distribution-id "$PRODUCTION_DISTRIBUTION" --paths '/*'
+
+  # One write for all three sites, after every S3 sync. The production
+  # environment has one KeyValueStore. Keys are already "<site>|<path>".
+  # Parallel UpdateKeys calls conflict on the store ETag, so this is not a
+  # matrix step. Staging does not write a store. The ARN is
+  # vars.PRODUCTION_KVS_ARN (repository variable or production environment
+  # variable), never a value in this file. Invalidation stays in the sync
+  # job so a store failure still publishes the static files.
+  publish-redirects:
+    needs: deploy
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_ROLE_ARN: ${{ secrets.PRODUCTION_ROLE_ARN }}
+      PRODUCTION_KVS_ARN: ${{ vars.PRODUCTION_KVS_ARN }}
+    steps:
+      - name: Check redirect store configuration
+        shell: bash
+        run: |
+          missing=0
+          if [ -z "${AWS_ROLE_ARN}" ]; then echo "::error::Secret for AWS_ROLE_ARN is not configured"; missing=1; fi
+          if [ -z "${PRODUCTION_KVS_ARN}" ]; then echo "::error::PRODUCTION_KVS_ARN is not set. Add it as a repository variable or a production environment variable."; missing=1; fi
+          exit "$missing"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: standards-site-dist
+          path: apps/site/dist
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+      - name: Write redirect map to the production KeyValueStore
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+
+          arn = os.environ["PRODUCTION_KVS_ARN"]
+          region = "us-east-1"
+          sites = ("agentsdlc", "orbit", "agdr")
+          hosts = ("https://agentsdlc.ai/", "https://orbitspec.dev/", "https://agdr.dev/")
+          cache = {301: "max-age=3600", 302: "no-store"}
+
+          def fail(message):
+              print(f"::error::{message}", file=sys.stderr)
+              raise SystemExit(1)
+
+          def aws(args):
+              cmd = ["aws", "cloudfront-keyvaluestore", *args, "--region", region, "--output", "json"]
+              proc = subprocess.run(cmd, text=True, capture_output=True)
+              if proc.returncode != 0:
+                  sys.stderr.write(proc.stderr)
+                  raise SystemExit(proc.returncode)
+              return json.loads(proc.stdout)
+
+          puts = []
+          wanted = set()
+          for site in sites:
+              path = Path("apps/site/dist") / site / "_redirects.json"
+              if not path.is_file():
+                  fail(f"{site}: _redirects.json is missing from the build artifact")
+              doc = json.loads(path.read_text())
+              if doc.get("site") != site:
+                  fail(f"{site}: _redirects.json site field is {doc.get('site')!r}")
+              entries = doc.get("entries")
+              if not isinstance(entries, list):
+                  fail(f"{site}: _redirects.json has no entries list")
+              for entry in entries:
+                  key = entry.get("key")
+                  source = entry.get("from")
+                  target = entry.get("to")
+                  code = entry.get("code")
+                  control = entry.get("cacheControl")
+                  if not isinstance(source, str) or not source.startswith("/") or source.startswith("//") or source.startswith("/\\"):
+                      fail(f"{site}: from {source!r} is not a single-slash path")
+                  if key != f"{site}|{source}":
+                      fail(f"{site}: key {key!r} does not match the site prefix and path")
+                  if not isinstance(target, str) or target.startswith("//") or target.startswith("/\\"):
+                      fail(f"{site}: to {target!r} is not allowed")
+                  if target.startswith("/"):
+                      pass
+                  elif not any(target.startswith(host) for host in hosts):
+                      fail(f"{site}: to {target!r} is not on a canonical host")
+                  if code not in cache or control != cache[code]:
+                      fail(f"{site}: code {code!r} has Cache-Control {control!r}")
+                  # The viewer-request function reads code, to, and cacheControl.
+                  value = json.dumps({"code": code, "to": target, "cacheControl": control}, separators=(",", ":"))
+                  if len(key.encode()) > 512 or len(value.encode()) > 1024:
+                      fail(f"{site}: redirect {key} exceeds the KeyValueStore size limit")
+                  if key in wanted:
+                      fail(f"duplicate redirect key {key}")
+                  wanted.add(key)
+                  puts.append({"Key": key, "Value": value})
+
+          existing = []
+          token = None
+          while True:
+              args = ["list-keys", "--kvs-arn", arn]
+              if token:
+                  args += ["--next-token", token]
+              page = aws(args)
+              for item in page.get("Items") or []:
+                  existing.append(item["Key"])
+              token = page.get("NextToken")
+              if not token:
+                  break
+
+          deletes = [{"Key": key} for key in existing if key.startswith(tuple(f"{site}|" for site in sites)) and key not in wanted]
+          described = aws(["describe-key-value-store", "--kvs-arn", arn])
+          etag = described.get("ETag")
+          if not etag:
+              fail("describe-key-value-store returned no ETag")
+          ops = [("put", item) for item in puts] + [("delete", item) for item in deletes]
+          for start in range(0, len(ops), 50):
+              chunk = ops[start:start + 50]
+              put_chunk = [item for kind, item in chunk if kind == "put"]
+              delete_chunk = [item for kind, item in chunk if kind == "delete"]
+              args = ["update-keys", "--kvs-arn", arn, "--if-match", etag]
+              if put_chunk:
+                  args += ["--puts", json.dumps(put_chunk)]
+              if delete_chunk:
+                  args += ["--deletes", json.dumps(delete_chunk)]
+              updated = aws(args)
+              etag = updated.get("ETag")
+              if not etag:
+                  fail("update-keys returned no ETag")
+          print(f"Wrote {len(puts)} redirect keys and removed {len(deletes)} stale keys")
+          PY

@@ -82,3 +82,5 @@ if (!currentEntry) {
 export const agdrCurrentVersion: string = currentEntry.version;
 
 export const agdrVersionBanner = `AgDR ${agdrCurrentVersion} · Published`;
+
+export const agdrSourceBanner = `Current specification source · AgDR ${agdrCurrentVersion} + unreleased additions`;

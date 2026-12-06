@@ -19,7 +19,7 @@
 
 /** @typedef {'agentsdlc' | 'orbit' | 'agdr'} BrandKey */
 /** @typedef {{ bg: string, surface: string, text: string, muted: string, rule: string, accent: string }} Palette */
-/** @typedef {{ light: Palette, dark: Palette, fontDisplay: string, fontMono: string }} BrandTokens */
+/** @typedef {{ light: Palette, dark: Palette, fontDisplay: string, fontMono: string, markBg: { light: string, dark: string } }} BrandTokens */
 
 /** @type {Record<BrandKey, string>} */
 const ACCENT_TOKEN = { agentsdlc: '--accent-agent-sdlc', orbit: '--accent-orbit', agdr: '--accent-agdr' };
@@ -58,7 +58,7 @@ export function readBrandTokens(css, key) {
     rule: pairs.rule[mode],
     accent: pairs.accent[mode]
   });
-  return { light: palette('light'), dark: palette('dark'), fontDisplay: plain('--font-display'), fontMono: plain('--font-mono') };
+  return { light: palette('light'), dark: palette('dark'), markBg: pair('--mark-bg'), fontDisplay: plain('--font-display'), fontMono: plain('--font-mono') };
 }
 
 /**
@@ -89,8 +89,8 @@ export function markElements(key, weight) {
  * @param {{ square?: boolean }} [options]
  */
 export function faviconSvg(key, tokens, options = {}) {
-  const lt = tokens.light;
-  const dk = tokens.dark;
+  const lt = { ...tokens.light, bg: tokens.markBg.light };
+  const dk = { ...tokens.dark, bg: tokens.markBg.dark };
   const style =
     `.tile{fill:${lt.accent}}.g-line{fill:none;stroke:${lt.bg}}.g-dot{fill:${lt.bg}}` +
     `@media (prefers-color-scheme: dark){.tile{fill:${dk.accent}}.g-line{stroke:${dk.bg}}.g-dot{fill:${dk.bg}}}`;
@@ -119,7 +119,7 @@ export function socialImageSvg(key, tokens, copy) {
   const style =
     `.bg{fill:${p.bg}}.frame{fill:none;stroke:${p.rule}}.line{fill:none;stroke:${p.rule}}` +
     `.g-line{fill:none;stroke:${p.accent}}.g-dot{fill:${p.accent}}` +
-    `.name{fill:${p.text};font-family:${tokens.fontDisplay};font-weight:700;font-size:120px}` +
+    `.name{fill:${p.text};font-family:${tokens.fontDisplay};font-weight:800;font-size:120px}` +
     `.kicker{fill:${p.muted};font-family:${tokens.fontMono};font-size:34px}` +
     `.domain{fill:${p.accent};font-family:${tokens.fontMono};font-weight:700;font-size:34px}` +
     `.family{fill:${p.muted};font-family:${tokens.fontMono};font-size:28px}`;

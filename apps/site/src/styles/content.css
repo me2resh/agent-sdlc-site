@@ -1,0 +1,72 @@
+/* Existing routes retain their content while sharing the approved page frame. */
+header.hdr, main#main, footer.ftr { max-width: none; margin: 0; padding: 0; }
+footer.ftr { padding-block: 2.25rem 2rem; display: block; }
+.hdr .primary-nav { padding-top: 0; flex-wrap: nowrap; margin: 0; }
+.brand-name { font-weight: 800; }
+.reading { padding-block: var(--pad); }
+.legacy-content { min-width: 0; }
+.legacy-content .page { max-width: none; padding: 0; }
+.legacy-content h2 { font-weight: 800; }
+.legacy-content ul { list-style: disc; padding-left: 1.25rem; }
+.legacy-content ol { list-style: decimal; padding-left: 1.25rem; }
+.legacy-content p { margin-block: .85rem; }
+.legacy-content .code, .legacy-content .terminal { background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-sm); }
+.legacy-content .split { grid-template-columns: 1fr; gap: 1rem; }
+.toc { display: block; border: 0; padding: 0; margin: 0; font-size: inherit; }
+.toc a { white-space: normal; }
+.doc .prose > div > h2 { margin-top: 2.75rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+h2[id], section[id] { scroll-margin-top: calc(var(--hdr) + 1rem); }
+.ftr .ftr__nav { margin: 0; }
+.ftr .ftr__brand { margin: 0; }
+.ftr .ftr__nav a { font-family: var(--font-body); font-size: .9375rem; }
+.ftr__legal a { text-decoration: underline; }
+.skip-link:focus { position: fixed; z-index: 100; }
+.key { white-space: normal; }
+@media (max-width: 899px) {
+  .hdr__bar { height: auto; min-height: var(--hdr); flex-wrap: wrap; }
+  .hdr .primary-nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; padding: .5rem 0 1rem; gap: .25rem; }
+  .hdr .primary-nav.is-open { display: flex; }
+  .nav a[aria-current="page"]::after { bottom: 0; }
+  .hdr__keys { margin-left: auto; }
+  .toc { padding: 1rem 1.1rem; border: 1px solid var(--line); }
+  .fam .wrap { gap: .8rem; }
+}
+
+/* Adapt existing document primitives to the approved reading-column system. */
+.legacy-content .section-label, .legacy-content .eyebrow { font: 500 .6875rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.legacy-content .editorial, .legacy-content .split { margin: 2.75rem 0 0; padding: 2rem 0 0; border-color: var(--line); }
+.legacy-content .table-wrap { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); }
+.legacy-content .table-wrap th { font: 500 .6875rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); background: var(--page-2); }
+.legacy-content .interop-diagram { background: transparent; border: 0; padding: 0; }
+.legacy-content .interop-node { border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-sm); background: var(--card); }
+.legacy-content .interop-node strong { font-weight: 700; }
+.legacy-content .interop-node span { font: 500 .6875rem/1.2 var(--mono); text-transform: uppercase; color: var(--ink-3); }
+.legacy-content .interop-arrow, .legacy-content .interop-node { animation: none; }
+.product-head__meta .status { border-color: var(--line-2); border-radius: 3px; font: 500 .6875rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.orbit-site .hdr__bar { gap: 1rem; }
+.orbit-site .primary-nav { gap: clamp(.5rem, 1vw, 1.5rem); font-size: clamp(.75rem, 1.05vw, .9375rem); min-width: 0; }
+@media (min-width: 900px) and (max-width: 1100px) {
+  .hdr__bar { padding-inline: 22px; gap: 1rem; }
+  .primary-nav { gap: .7rem; font-size: .8rem; }
+  .orbit-site .primary-nav { gap: .5rem; font-size: .75rem; }
+}
+/* Retain route button classes with the same key styling as the mockups. */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: .55rem 1.15rem; font: 600 1rem/1.15 var(--font-body); color: var(--on-accent); background: var(--accent); border: 1px solid var(--accent); border-radius: var(--r-btn); box-shadow: var(--shadow-sm); }
+.button.quiet { color: var(--ink); background: var(--card); border-color: var(--line); }
+.contrast > p { border-top: 1px solid var(--line); }
+.legacy-content .card, .legacy-content .resource-card, .legacy-content .orbit-home-card { border-radius: var(--r-card); box-shadow: var(--shadow-sm); }
+
+/* DOM: brand, theme, menu button, links. Desktop retains brand/nav/theme. */
+.hdr__bar > .theme-toggle { order: 2; flex: none; }
+.hdr__bar > .nav-toggle { order: 3; flex: none; }
+.hdr__bar > .primary-nav { order: 1; }
+@media (max-width: 899px) {
+  .hdr__bar > .theme-toggle { order: 1; margin-left: auto; }
+  .hdr__bar > .nav-toggle { order: 2; }
+  .hdr__bar > .primary-nav { order: 3; }
+}
+.card .card-heading { font-size: 1.3rem; line-height: 1.15; }
+.chain + .term, .chain + div, .term + .term { margin-top: 1.25rem; }
+
+/* Keep the original visible theme-control glyph. */
+.hdr .theme-toggle::before { content: none; }

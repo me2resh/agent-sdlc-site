@@ -1,3 +1,4 @@
+import { publishedSchemaPath } from '../../lib/published-schemas.mjs';
 import planSchema from './plan.schema.json';
 import snapshotSchema from './project-snapshot.schema.json';
 import reconciliationSchema from './reconciliation.schema.json';
@@ -50,7 +51,7 @@ export const resources: ResourceDefinition[] = [
     description: 'Durable planning intent and desired outcomes.',
     purpose: 'A durable declaration of intent, outcomes, acceptance criteria, and the planning context that should survive execution cycles.',
     references: 'Project', schema: planSchema as JsonObject,
-    schemaPath: '/schema/plan.schema.json', sourcePath: 'apps/site/src/data/orbit/plan.schema.json', orbitSpecPath: 'schema/plan.schema.json',
+    schemaPath: publishedSchemaPath('orbit/plan.schema.json'), sourcePath: 'apps/site/src/data/orbit/plan.schema.json', orbitSpecPath: 'schema/plan.schema.json',
     examples: [example('Minimal Plan', 'minimal', planMinimal as JsonObject, 'apps/site/src/data/orbit/examples/plan-minimal.json', 'examples/plan-minimal.json'), example('Complete Plan', 'customer-sso', planComplete as JsonObject, 'apps/site/src/data/orbit/examples/plan-sso.json', 'examples/plan-sso.json')],
     relationships: [
       { name: 'Project', reference: 'project.id', meaning: 'Identifies the project whose durable intent this Plan describes.' },
@@ -65,7 +66,7 @@ export const resources: ResourceDefinition[] = [
     description: 'Point-in-time observed project and repository state.',
     purpose: 'A factual observation of project and repository state at a specific time.',
     references: 'Project, repositories', schema: snapshotSchema as JsonObject,
-    schemaPath: '/schema/project-snapshot.schema.json', sourcePath: 'apps/site/src/data/orbit/project-snapshot.schema.json', orbitSpecPath: 'schema/project-snapshot.schema.json',
+    schemaPath: publishedSchemaPath('orbit/project-snapshot.schema.json'), sourcePath: 'apps/site/src/data/orbit/project-snapshot.schema.json', orbitSpecPath: 'schema/project-snapshot.schema.json',
     examples: [example('Minimal Project Snapshot', 'minimal', snapshotMinimal as JsonObject, 'apps/site/src/data/orbit/examples/project-snapshot-minimal.json', 'examples/project-snapshot-minimal.json'), example('Complete Project Snapshot', 'customer-platform', snapshotComplete as JsonObject, 'apps/site/src/data/orbit/examples/project-snapshot-2026-09-14.json', 'examples/project-snapshot-2026-09-14.json')],
     relationships: [
       { name: 'Project', reference: 'project.id', meaning: 'Identifies the project whose state was observed.' },
@@ -79,7 +80,7 @@ export const resources: ResourceDefinition[] = [
     description: 'Structured assessment of a Plan against current evidence.',
     purpose: 'An assessment of a Plan revision against a ProjectSnapshot, with observations, criterion assessments, and planning-relevant discoveries.',
     references: 'Plan revision, ProjectSnapshot, Acceptance Criteria', schema: reconciliationSchema as JsonObject,
-    schemaPath: '/schema/reconciliation.schema.json', sourcePath: 'apps/site/src/data/orbit/reconciliation.schema.json', orbitSpecPath: 'schema/reconciliation.schema.json',
+    schemaPath: publishedSchemaPath('orbit/reconciliation.schema.json'), sourcePath: 'apps/site/src/data/orbit/reconciliation.schema.json', orbitSpecPath: 'schema/reconciliation.schema.json',
     examples: [example('Minimal Reconciliation', 'minimal', reconciliationMinimal as JsonObject, 'apps/site/src/data/orbit/examples/reconciliation-minimal.json', 'examples/reconciliation-minimal.json'), example('Complete Reconciliation', 'partial-verification', reconciliationComplete as JsonObject, 'apps/site/src/data/orbit/examples/reconciliation-001.json', 'examples/reconciliation-001.json')],
     relationships: [
       { name: 'Plan', reference: 'planId + planRevision', meaning: 'Identifies the exact Plan revision being assessed.' },
@@ -94,7 +95,7 @@ export const resources: ResourceDefinition[] = [
     description: 'The next bounded change justified by current evidence.',
     purpose: 'A bounded, execution-ready change derived from a Reconciliation and tied to the Plan revision and repository state that justified it.',
     references: 'Plan revision, Outcome, Reconciliation, Acceptance Criteria, repository provenance', schema: sliceSchema as JsonObject,
-    schemaPath: '/schema/execution-slice.schema.json', sourcePath: 'apps/site/src/data/orbit/execution-slice.schema.json', orbitSpecPath: 'schema/execution-slice.schema.json',
+    schemaPath: publishedSchemaPath('orbit/execution-slice.schema.json'), sourcePath: 'apps/site/src/data/orbit/execution-slice.schema.json', orbitSpecPath: 'schema/execution-slice.schema.json',
     examples: [example('Minimal Execution Slice', 'minimal', sliceMinimal as JsonObject, 'apps/site/src/data/orbit/examples/slice-minimal.json', 'examples/slice-minimal.json'), example('Complete Execution Slice', 'customer-sso', sliceComplete as JsonObject, 'apps/site/src/data/orbit/examples/slice-001.json', 'examples/slice-001.json')],
     relationships: [
       { name: 'Based on', reference: 'basedOn.planRevision + basedOn.reconciliationId', meaning: 'Identifies the Plan revision and Reconciliation that justified this slice.' },
@@ -116,13 +117,13 @@ type SchemaNode = { type?: string; const?: unknown; enum?: unknown[]; minimum?: 
 export type FieldRow = { field: string; type: string; required: string; meaning: string; constraints: string };
 
 const semanticMeaning: Record<string, string> = {
-  'specVersion': 'ORBIT specification version.', id: 'Stable resource identifier.', revision: 'Plan revision number.',
+  'specVersion': 'ORBIT specification version.', id: 'Stable resource identifier.', revision: 'Plan revision number.', revisionNote: 'Why this Plan revision exists. Name the changed criteria and the evidence for the change.',
   'project': 'Project identity associated with the record.', 'project.id': 'Stable project identifier.', title: 'Human-readable Plan title.', intent: 'Durable planning intent.',
   'outcomes': 'Desired results within the Plan.', 'outcomes[].id': 'Stable Outcome identifier.', 'outcomes[].title': 'Outcome title.', 'outcomes[].intent': 'Outcome intent.',
   'acceptanceCriteria': 'Stable checks for desired Outcomes.', 'acceptanceCriteria[].id': 'Stable Acceptance Criterion identifier.', 'acceptanceCriteria[].outcomeId': 'Outcome assessed by the criterion.', 'acceptanceCriteria[].statement': 'Canonical criterion wording.',
   'observedAt': 'Time at which project state was observed.', repositories: 'Observed repository states.', 'repositories[].repositoryId': 'Stable repository identifier.', 'repositories[].branch': 'Observed branch.', 'repositories[].commit': 'Observed repository revision.',
   'planId': 'Referenced Plan identifier.', 'planRevision': 'Referenced Plan revision.', 'projectSnapshotId': 'Referenced ProjectSnapshot identifier.', 'reconciledAt': 'Time at which the assessment was produced.', observations: 'Factual observations from the snapshot.', 'criterionAssessments': 'Assessments of canonical Acceptance Criteria.', 'criterionAssessments[].criterionId': 'Referenced Acceptance Criterion identifier.', 'criterionAssessments[].status': 'Assessment status.', 'criterionAssessments[].evidence': 'Evidence supporting the assessment.', 'criterionAssessments[].explanation': 'Assessment explanation.', assumptionAssessments: 'Assessments of Plan assumptions.', discoveries: 'Planning-relevant discoveries.',
-  outcomeId: 'Referenced Outcome identifier.', basedOn: 'Provenance for the slice.', 'basedOn.planRevision': 'Plan revision used for reconciliation.', 'basedOn.reconciliationId': 'Reconciliation that justified the slice.', 'basedOn.repositories': 'Repository revisions used as evidence.', objective: 'Bounded change objective.', why: 'Reason the change is justified.', contributesTo: 'Acceptance Criteria advanced by the slice.', scope: 'Explicit change boundary.', 'scope.include': 'Included work.', 'scope.exclude': 'Excluded work.'
+  outcomeId: 'Primary Outcome identifier.', outcomeIds: 'Outcomes advanced by a cross-outcome slice, including the primary Outcome. Requires v0.2.', basedOn: 'Provenance for the slice.', 'basedOn.planRevision': 'Plan revision used for reconciliation.', 'basedOn.reconciliationId': 'Reconciliation that justified the slice.', 'basedOn.repositories': 'Repository revisions used as evidence.', objective: 'Bounded change objective.', why: 'Reason the change is justified.', contributesTo: 'Acceptance Criteria advanced by the slice.', scope: 'Explicit change boundary.', 'scope.include': 'Included work.', 'scope.exclude': 'Excluded work.'
 };
 
 function nodeType(node: SchemaNode): string {
