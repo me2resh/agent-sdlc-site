@@ -2,6 +2,12 @@
 
 Running log of material architecture choices in this repository. Newest first.
 
+## 2026-12-06: ORBIT mockup layout keeps main's page metadata
+
+- **Ticket:** GH-85, merged with GH-52 and GH-80.
+- **Change:** `StandardLayout` still chooses `OrbitLayout` for ORBIT and `LegacyLayout` for Agent SDLC and AgDR. Both layouts read `pageHead`, the meta description, `twitter:site`, and the WebSite/Organization JSON-LD from the route registry. The ORBIT family switcher stays the only family control. Its panel shows `orbitVersionBanner`, the same constant `llms.txt` and the content check use, because the old family strip is gone. The three vendored orbit-spec pages stay at `/integrations`, `/revising-a-criterion`, and `/cross-outcome-slices`, each with its own title and description. Published schema `$id` paths stay on the schema pages and in the route registry.
+- **Reasoning:** The mockup replaces the shared header only on ORBIT. Page titles, descriptions, and the draft banner are site-wide contracts from GH-52 and GH-80, so they have to be true in whichever layout renders the page. A shared description on the three new pages would fail the unique-description check.
+
 ## 2026-12-05: Schema URLs, discovery files, and the production redirect store
 
 - **Ticket:** GH-80.

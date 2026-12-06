@@ -168,6 +168,9 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   orbit: [
+    titled('/integrations', 'specification', 'routes/orbit-doc.astro', 'Adapter contract', 'An adapter connects a coding harness to the ORBIT CLI and must expose the required operations.'),
+    titled('/revising-a-criterion', 'specification', 'routes/orbit-doc.astro', 'Revising a criterion', 'When a change to an acceptance criterion needs a new Plan revision, and how to keep that history clear.'),
+    titled('/cross-outcome-slices', 'specification', 'routes/orbit-doc.astro', 'Cross-outcome slices', 'How one ORBIT 0.2 Execution Slice can contribute acceptance criteria from more than one outcome.'),
     page('/', 'overview', 'pages/index.astro', 'A portable specification for expressing durable software intent and reconciling it against current reality before work is materialised.', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
     titled('/concepts', 'overview', 'routes/concepts.astro', 'Concepts', 'ORBIT separates durable intent, observed project state, reconciliation, and the next bounded change.', menus(nav('Concepts', 1))),
     titled('/quick-start', 'quick-start', 'routes/quick-start.astro', 'Quick Start', 'Write one ORBIT Plan, then observe the project, reconcile, and produce one slice.'),
