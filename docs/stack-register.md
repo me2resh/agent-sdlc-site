@@ -8,6 +8,7 @@ font loads. Licence entries describe the dependency, not linked site content.
 | Dependency | Purpose | Owner | Licence | AgDR or "none needed" |
 | --- | --- | --- | --- | --- |
 | apexscript.com | Outbound footer attribution link only; no script, no data sent by the site | @me2resh | N/A (link only) | none needed |
+| agcs.dev | Related-standard and interoperability links to the Agent Gate Contract; link only, no script, no data sent by the site | @me2resh | N/A (link only) | none needed |
 | scripts.sil.org | Named in the OFL licence text bundled with the self-hosted fonts; not called | @me2resh | N/A (licence reference only) | none needed |
 | omnibus-type/archivo | Self-hosted Archivo font; source: https://github.com/Omnibus-Type/Archivo | @me2resh | SIL OFL 1.1 | none needed |
 | IBM Plex | Self-hosted IBM Plex Mono font; IBM Corp. | @me2resh | SIL OFL 1.1 | none needed |
