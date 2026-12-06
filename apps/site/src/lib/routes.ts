@@ -210,6 +210,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     titled('/examples', 'examples', 'pages/[slug].astro', 'Examples', 'Example Agent Decision Records for authentication, storage, migration, and release choices.', menus(nav('Examples', 4))),
     titled('/integrations', 'implementations', 'pages/[slug].astro', 'Integrations', 'Set up AgDR in your coding agent from a tagged source, then validate records in CI.', menus(nav('Integrations', 5))),
     titled('/conformance', 'conformance', 'pages/[slug].astro', 'Conformance', 'What an AgDR producer, validator, and consumer each does.', menus(nav('Conformance', 6))),
+    titled('/vs-adr', 'overview', 'routes/vs-adr.astro', 'AgDR and Architecture Decision Records (ADRs)', 'Compare AgDR and ADRs: shared decision rationale, agent-specific metadata, required structure and where each fits. Use them together.', menus(nav('How it compares', 8))),
     titled('/related-standards', 'overview', 'pages/[slug].astro', 'Related standards', 'AgDR records one agent decision. Another standard can describe deliberation beside it.', menus(nav('Related standards', 7))),
     titled('/changelog', 'changelog', 'pages/[slug].astro', 'Changelog', 'Published releases of the Agent Decision Record specification.'),
     interoperabilityShort('The Agent SDLC interoperability profile is published on agentsdlc.ai. AgDR stays independent.'),
