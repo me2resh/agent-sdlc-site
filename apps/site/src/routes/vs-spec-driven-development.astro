@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
-import { canonicalUrl } from '../lib/seo';
+import { canonicalUrl, pageHead } from '../lib/seo';
 const headline = 'ORBIT and spec-driven development (SDD)';
-const description = 'Compare spec-driven development with ORBIT: specifying intended behaviour, reconciling evidence, and deriving the next bounded change. Use them together.';
+const { description } = pageHead('orbit', '/vs-spec-driven-development');
 const url = canonicalUrl('orbit', '/vs-spec-driven-development');
 const faq = [
   { question: 'Does ORBIT replace spec-driven development?', answer: 'No. Spec-driven development describes what the software should do. ORBIT preserves durable intent and assesses it against current project state before execution work is materialised.' },
@@ -18,7 +18,8 @@ const structuredData = {
   ]
 };
 ---
-<Layout title={headline} description={description} cleanRoom>
+<Layout title={headline}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   <section class="page">
     <h1>{headline}</h1>
     <p class="lede">ORBIT is a planning and reconciliation specification for durable software intent and the next bounded execution change.</p>
@@ -44,6 +45,5 @@ const structuredData = {
     {faq.map(item => <section><h3>{item.question}</h3><p>{item.answer}</p></section>)}
     <p><a href="/">ORBIT home</a> · <a href="/specification">Read the specification</a></p>
     <p>Keep the specification and the evidence loop connected. Using them together.</p>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </section>
 </Layout>
