@@ -202,6 +202,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     ...siteFiles
   ],
   agdr: [
+    titled('/vs-commit-messages', 'overview', 'routes/vs-commit-messages.astro', 'Decision records compared with commit messages, PR descriptions and agent logs', 'Compare what decision records, commit messages, PR descriptions and agent logs capture, where each fits, and how to use them together.'),
     page('/', 'overview', 'pages/index.astro', 'A durable record of a consequential technical decision made by an AI agent.', menus(nav('AgDR', 2, 'agentsdlc'), footer('AgDR', 7, 'agentsdlc'), footer('AgDR', 7, 'orbit'))),
     titled('/concepts', 'overview', 'routes/concepts.astro', 'Concepts', 'An AgDR stores one consequential decision and the rationale that remains after the session.'),
     titled('/quick-start', 'quick-start', 'routes/quick-start.astro', 'Quick Start', 'Copy the AgDR template, record one decision, and check it against the published schema.', menus(nav('Quick Start', 1))),
