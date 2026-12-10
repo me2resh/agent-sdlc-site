@@ -128,7 +128,7 @@ Validation scripts are the feature checks. These mappings describe inspected che
 
 ## Rules that apply everywhere
 
-- No `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING` file, or agent rules folder was found in this checkout. Additional agent policy: unknown.
+- `AGENTS.md` holds this map, and `CLAUDE.md` imports it with `@AGENTS.md`. No CONTRIBUTING guide or agent rules folder exists. Other agent policy: unknown.
 - Keep builds static. Keep canonical identity separate from deployment hosts.
 - Keep shared visual values in `packages/design-system/tokens.css`. Do not add literal colours elsewhere in application or package source. Define each referenced custom property. Keep plain-colour fallbacks equal to `light-dark()` pairs.
 - Keep cool neutrals and the three standard accents. Do not use warm neutral backgrounds or brown and orange accents. Do not use thick left-border callouts on tinted backgrounds.
@@ -136,7 +136,7 @@ Validation scripts are the feature checks. These mappings describe inspected che
 - Link only to public repositories listed in `config/public-repos.ts`. Confirm public status before adding an entry. Keep private identifiers out of published content.
 - Keep PR checks unprivileged. Staging must consume the checked artifact without checking out or executing PR code. Keep the same-repository guard based on `head_repository`.
 - Keep deployment credentials in environment secrets. Keep the production redirect store ARN in `PRODUCTION_KVS_ARN` as a variable. Do not hard-code its value.
-- Follow existing decision records when making related changes. The vendored AgDR specification defines record names, fields, options, and decision evidence; it does not add this site's missing agent rules file.
+- Follow existing decision records when making related changes. The vendored AgDR specification defines record names, fields, options, and decision evidence.
 
 ## Concern index
 
@@ -154,4 +154,4 @@ Validation scripts are the feature checks. These mappings describe inspected che
 
 ## Last verified
 
-Last verified: 2026-12-10 at 5f36f07.
+Last verified: 2026-12-10 at 132fef8.

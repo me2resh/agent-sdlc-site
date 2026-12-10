@@ -70,7 +70,7 @@ Do not read the rule files whole. Apply the rules that match the change.
 
 - Change this section and `docs/harness-map/` in the same PR as the code that they describe.
 - Run `/harness-map refresh` when a map file is past its `stale_after` date.
-- Last verified: 2026-12-10 at 5f36f07.
+- Last verified: 2026-12-10 at 132fef8.
 
 <!-- harness-map:reference Commands	omit -->
 <!-- harness-map:end -->
