@@ -43,7 +43,7 @@ h2[id], section[id] { scroll-margin-top: calc(var(--hdr) + 1rem); }
 .legacy-content .interop-node span { font: 500 .6875rem/1.2 var(--mono); text-transform: uppercase; color: var(--ink-3); }
 .legacy-content .interop-arrow, .legacy-content .interop-node { animation: none; }
 .product-head__meta .status { border-color: var(--line-2); border-radius: 3px; font: 500 .6875rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
-.orbit-site .hdr__bar { gap: 1rem; }
+.docs-site .hdr__bar { gap: 1rem; }
 .orbit-site .primary-nav { gap: clamp(.5rem, 1vw, 1.5rem); font-size: clamp(.75rem, 1.05vw, .9375rem); min-width: 0; }
 @media (min-width: 900px) and (max-width: 1100px) {
   .hdr__bar { padding-inline: 22px; gap: 1rem; }
@@ -95,3 +95,5 @@ h2[id], section[id] { scroll-margin-top: calc(var(--hdr) + 1rem); }
 
 /* Body headings (#92): a smaller gap below than above, so a heading never touches the content under it. */
 .legacy-content :is(h2, h3) { margin-bottom: .75rem; }
+/* A long eyebrow tag (the AgDR specification source line) wraps on phones instead of widening the page (#94). */
+@media (max-width: 899px) { .product-head__name .tag { white-space: normal; max-width: 100%; } }

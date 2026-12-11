@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
 import HomeIntro from '../components/HomeIntro.astro';
+import AgdrVersionLine from '../components/AgdrVersionLine.astro';
 import { pageIntro } from '../lib/page-intros';
 import { agdrCurrentVersion } from '../lib/agdr-changelog';
 import { currentSite } from '../lib/site';
@@ -176,6 +177,7 @@ Agent
       <p class="lede" set:html={pageIntro(key, '/')?.opening} />
       <div class="keys"><a class="key key--primary" href="/quick-start">Adopt AgDR</a><a class="key" href="#record">See an example</a><a class="key" href="/specification">Read the specification</a></div>
       <p><a class="link" href="/vs-commit-messages">Compared with commit messages, PR descriptions and agent logs →</a></p>
+      <AgdrVersionLine />
     </div>
     <div><section class="gate-card" aria-label="Example: the validator checks one AgDR">
   <div class="gc-tabs" aria-hidden="true"><span class="gc-tab is-on">Checks</span><span class="gc-tab">Record</span></div>

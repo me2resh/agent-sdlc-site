@@ -24,6 +24,7 @@ sources:
   - "apps/site/src/lib/brand-files.ts"
   - "apps/site/src/lib/brand.mjs"
   - "apps/site/src/lib/llms.ts"
+  - "apps/site/src/lib/docs-nav.ts"
   - "apps/site/src/lib/orbit-docs.ts"
   - "apps/site/src/lib/published-schemas.mjs"
   - "apps/site/src/lib/robots-policy.ts"
@@ -116,7 +117,7 @@ Validation scripts are the feature checks. These mappings describe inspected che
 - Build selector: `PUBLIC_SITE_KEY` selects `agentsdlc`, `orbit`, or `agdr`. Unknown keys fall back to `agentsdlc`.
 - Astro build integration: `apps/site/astro.config.mjs` injects registered routes, copies published schemas, writes `_redirects.json`, and creates HTML redirect stubs. Output goes to `apps/site/dist/<site>/`.
 - Route and metadata modules: `routes.ts`, `site.ts`, and `seo.ts` define ownership, menu links, titles, descriptions, canonical URLs, sitemaps, and structured data.
-- Layout selector: `StandardLayout.astro` selects `OrbitLayout.astro` for ORBIT and `LegacyLayout.astro` for the other sites.
+- Layout: `StandardLayout.astro` uses `OrbitLayout.astro` for all three sites (#94). `src/lib/docs-nav.ts` holds each site's Docs link and sidebar groups. ORBIT pages render through `OrbitPageContent.astro`; the other two sites render through `PageContent.astro`.
 - Content frames: `PageContent.astro` parses slot HTML with `parse5` at build time. ORBIT components provide contents, resource, example, schema, conformance, and page frames.
 - Content modules: AgDR changelog and unreleased helpers derive release labels and notices. ORBIT resources and documentation modules supply navigation and resource data.
 - Publication module: `published-schemas.mjs` maps local schema files to public paths. ORBIT paths come from schema IDs. AgDR paths have explicit released and draft mappings.

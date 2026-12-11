@@ -1,7 +1,5 @@
 ---
-import LegacyLayout from './LegacyLayout.astro';
+// All three sites use the ORBIT docs layout (#85, #94).
 import OrbitLayout from './OrbitLayout.astro';
-import { currentSite } from '../lib/site';
-const Layout = currentSite(import.meta.env.PUBLIC_SITE_KEY) === 'orbit' ? OrbitLayout : LegacyLayout;
 ---
-<Layout {...Astro.props}><slot name="head" slot="head" /><slot /></Layout>
+<OrbitLayout {...Astro.props}><slot name="head" slot="head" /><slot /></OrbitLayout>

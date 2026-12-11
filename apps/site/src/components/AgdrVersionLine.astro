@@ -1,0 +1,7 @@
+---
+// The AgDR version line (#94). It shows on the agdr.dev home hero and the
+// specification page only. The version comes from agdr-changelog.ts.
+import { agdrVersionBanner } from '../lib/agdr-changelog';
+import { sites } from '../lib/site';
+---
+<div class="status-row version-line"><span class="version">{agdrVersionBanner}</span> · <a href={sites.agdr.sourceRepo}>GitHub ↗</a></div>
