@@ -29,6 +29,21 @@ if (!home && page && isElement(page)) {
     page.childNodes = page.childNodes.filter(node => !headerNodes.has(node));
     // The running example at the top of the body (#90). The plain heading and opening are in the hero.
     page.childNodes = [...parseFragment(pageIntroHtml(siteKey, Astro.url.pathname)).childNodes, ...page.childNodes];
+    // Give each bare body table (for example a synced Markdown table) the shared table frame (#92).
+    for (const table of descendants(page).filter(node => node.tagName === 'table')) {
+      let up: Node | null = table.parentNode as Node | null;
+      let wrapped = false;
+      while (up && isElement(up)) { if (hasClass(up, 'table-wrap')) { wrapped = true; break; } up = up.parentNode as Node | null; }
+      const parent = table.parentNode;
+      if (wrapped || !parent || !('childNodes' in parent)) continue;
+      const wrapper = parseFragment('<div class="table-wrap"></div>').childNodes[0] as Element;
+      parent.childNodes = parent.childNodes.map(node => node === table ? wrapper : node);
+      wrapper.parentNode = parent;
+      wrapper.childNodes = [table];
+      table.parentNode = wrapper;
+      const cls = table.attrs.find(a => a.name === 'class');
+      if (cls) cls.value = `${cls.value} small-table`; else table.attrs.push({ name: 'class', value: 'small-table' });
+    }
     const oldToc = descendants(page).find(node => hasClass(node, 'toc'));
     let links = oldToc ? descendants(oldToc).filter(node => node.tagName === 'a') : [];
     if (oldToc && oldToc.parentNode && 'childNodes' in oldToc.parentNode) oldToc.parentNode.childNodes = oldToc.parentNode.childNodes.filter(node => node !== oldToc);
