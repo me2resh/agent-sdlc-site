@@ -18,6 +18,11 @@ export interface PageIntro {
   readonly heading: string;
   /** The everyday opening paragraph. Inline HTML is allowed. */
   readonly opening: string;
+  /**
+   * true: the hero keeps its own h1, because the h1 comes from a synced
+   * spec copy that must not change. The plain heading is not shown.
+   */
+  readonly keepHeroHeading?: boolean;
 }
 
 /** The ORBIT running example. The same story is on every ORBIT page. */
@@ -25,8 +30,8 @@ export const orbitLoginExample =
   '<div class="callout"><b>Example: add a login form</b><ol>' +
   '<li><strong>Plan.</strong> The intent is that users can sign in. Acceptance criterion <code>ac-1</code> says: "A user can sign in through a login form."</li>' +
   '<li><strong>Project Snapshot.</strong> The snapshot records the branch and the commit of the app repository at one time.</li>' +
-  '<li><strong>Reconciliation.</strong> The repository has no login form. The Reconciliation gives <code>ac-1</code> the status <code>not-verified</code> and records that evidence.</li>' +
-  '<li><strong>Execution Slice.</strong> The slice <code>slice-login-form</code> adds the login form only. It excludes password reset. It records the Plan revision, the Reconciliation and the commit that it comes from.</li>' +
+  '<li><strong>Reconciliation.</strong> A Reconciliation compares the Plan with the current code. The repository has no login form. The Reconciliation gives <code>ac-1</code> the status <code>not-verified</code> and records that evidence.</li>' +
+  '<li><strong>Execution Slice.</strong> A slice is one small change that a person can review alone. The slice <code>slice-login-form</code> adds the login form only. It excludes password reset. It records the Plan revision, the Reconciliation and the commit that it comes from.</li>' +
   '</ol><p>Your own tools then do the work. A new snapshot and a new Reconciliation show the next status of <code>ac-1</code>.</p></div>';
 
 /** The AgDR example. It continues the same login form story. */
@@ -34,23 +39,23 @@ export const agdrLoginExample =
   '<div class="callout"><b>Example: one login method for the login form</b><ol>' +
   '<li><strong>The choice.</strong> An agent adds a login form. The agent must choose how users sign in.</li>' +
   '<li><strong>The options.</strong> The agent compares two real options: email and password, or a single sign-on provider.</li>' +
-  '<li><strong>The Y-statement.</strong> "In the context of user login, facing two options, I decided to use email and password to achieve one login path, accepting no single sign-on."</li>' +
+  '<li><strong>The Y-statement.</strong> "In the context of the login form of a web app, facing the need for users to sign in before the first release, I decided to use email and password to achieve sign-in without an outside identity provider, accepting that users cannot use single sign-on."</li>' +
   '<li><strong>The record.</strong> The agent writes <code>docs/agdr/AgDR-0001-one-login-method.md</code>. The frontmatter names the agent, the model, the trigger and the status <code>executed</code>.</li>' +
   '</ol></div>';
 
 /** The two standards in one story, for the Agent SDLC pages that show both. */
 export const agentSdlcLoginExample =
   '<div class="callout"><b>Example: add a login form</b><ol>' +
-  '<li><strong>ORBIT.</strong> The Execution Slice <code>slice-login-form</code> states the next change: add the login form.</li>' +
+  '<li><strong>ORBIT.</strong> An Execution Slice is one small change. The slice <code>slice-login-form</code> adds the login form.</li>' +
   '<li><strong>AgDR.</strong> The record <code>AgDR-0001</code> states why the agent chose email and password as the one login method.</li>' +
   '<li><strong>Link.</strong> The AgDR can reference the slice with the <code>implements</code> relationship.</li>' +
   '</ol></div>';
 
 const recordTerms: Record<string, string> = {
-  plan: 'A Plan states what the software must do. It contains the durable intent, the outcomes and the acceptance criteria.',
+  plan: 'A Plan states what the software must do. It contains the durable intent, the outcomes and the acceptance criteria. Durable intent is the goal that stays the same while the code changes.',
   'project-snapshot': 'A Project Snapshot records the state of the code at one time. For each repository, it records the branch and the commit.',
   reconciliation: 'A Reconciliation compares one Plan revision with one Project Snapshot. For each acceptance criterion, it records a status and the evidence.',
-  'execution-slice': 'An Execution Slice, or slice, is one small change that a person can review alone. It records the Plan revision, the Reconciliation and the commits that it comes from.'
+  'execution-slice': 'An Execution Slice, or slice, is one small change that a person can review alone. A Reconciliation compares a Plan with the current code. The slice records the Plan revision, the Reconciliation and the commits that it comes from. This record of where the slice comes from is its provenance.'
 };
 const recordNames: Record<string, string> = {
   plan: 'a Plan',
@@ -74,15 +79,15 @@ const orbit: Record<string, PageIntro> = {
   },
   '/specification': {
     heading: 'Read the rules for ORBIT records',
-    opening: 'An ORBIT Plan states what the software must do and how you can see that it is complete. Before work starts, compare the Plan with the current code. Normative text states rules that you must follow. The words MUST, SHOULD and MAY show how strict each rule is.'
+    opening: 'An ORBIT Plan states what the software must do and how you can see that it is complete. Before work starts, compare the Plan with the current code. Durable intent is the goal that stays the same while the code changes. Provenance is the record of where a change or a decision comes from. Normative text states rules that you must follow. The words MUST, SHOULD and MAY show how strict each rule is.'
   },
   '/schemas': {
     heading: 'Check your records with the ORBIT schemas',
-    opening: 'A schema is a file that a tool uses to check the structure of a record. ORBIT has one JSON Schema for each of its four records. Each schema has a canonical URL, which is its one official address.'
+    opening: 'A schema is a file that a tool uses to check the structure of a record. ORBIT has one JSON Schema for each of its four records. Each schema has a canonical URL, which is its one official address. A Reconciliation compares a Plan with the current code. An Execution Slice, or slice, is one small change that a person can review alone. Provenance is the record of where a change or a decision comes from.'
   },
   '/adopter-guide': {
     heading: 'Use ORBIT for one outcome first',
-    opening: 'This guide shows one full ORBIT loop for one outcome. An outcome is a result that the software must give. Durable intent is the goal that stays the same while the code changes. You keep your current agent, tracker, repository and CI.'
+    opening: 'This guide shows one full ORBIT loop for one outcome. An outcome is a result that the software must give. Durable intent is the goal that stays the same while the code changes. You keep your current agent, tracker, repository and CI. Normative text states rules that you must follow.'
   },
   '/reconciliation': {
     heading: 'Compare the plan with the code',
@@ -90,7 +95,7 @@ const orbit: Record<string, PageIntro> = {
   },
   '/execution-slices': {
     heading: 'Plan the next change, and only that change',
-    opening: 'An execution slice is one small change that a person can review alone. For example: "add the login form". The slice states what the change includes and what it excludes. It also records the plan and the commit that it comes from. This record is its provenance. Your tools (issue tracker, branches, CI) use the slice to create the work.'
+    opening: 'An execution slice is one small change that a person can review alone. For example: "add the login form". The slice states what the change includes and what it excludes. It also records the plan and the commit that it comes from. This record of where the slice comes from is its provenance. Your tools (issue tracker, branches, CI) use the slice to create the work.'
   },
   '/examples': {
     heading: 'See complete ORBIT records',
@@ -98,11 +103,11 @@ const orbit: Record<string, PageIntro> = {
   },
   '/conformance': {
     heading: 'The tasks that a tool must do to support ORBIT',
-    opening: 'A tool does not have to do all tasks. It can do one or more of four tasks: write records, read a repository, compare the plan with the code, or do the work of a slice. Thus, ORBIT conformance is capability-based: a tool claims only the tasks that it does.'
+    opening: 'A tool does not have to do all tasks. It can do one or more of four tasks. The tasks are: write records, read a repository, compare the plan with the code, and do the work of a slice. A slice is one small change. Thus, ORBIT conformance is capability-based: a tool claims only the tasks that it does. Provenance is the record of where a change or a decision comes from.'
   },
   '/changelog': {
     heading: 'See what changed in each ORBIT version',
-    opening: 'This page lists the changes in each version of the ORBIT specification. Version 0.2 is a draft. Every record that is valid under 0.1 stays valid.'
+    opening: 'This page lists the changes in each version of the ORBIT specification. Version 0.2 is a draft. Every record that is valid under 0.1 stays valid. Provenance is the record of where a change or a decision comes from.'
   },
   '/contribute': {
     heading: 'Propose a change to ORBIT',
@@ -113,42 +118,45 @@ const orbit: Record<string, PageIntro> = {
     opening: 'An ORBIT record can reference an AgDR, which is a record of one agent decision. The rules for these references are on the Agent SDLC site. ORBIT does not need AgDR.'
   },
   '/integrations': {
+    keepHeroHeading: true,
     heading: 'Connect a coding tool to ORBIT',
-    opening: 'An adapter connects a coding harness to the ORBIT command-line tool. A coding harness is the tool that runs a coding agent. This page lists the operations that each adapter must expose.'
+    opening: 'An adapter connects a coding harness to the ORBIT command-line tool. A coding harness is the tool that runs a coding agent. This page lists the operations that each adapter must expose. Provenance is the record of where a change or a decision comes from.'
   },
   '/revising-a-criterion': {
+    keepHeroHeading: true,
     heading: 'Change an acceptance criterion safely',
-    opening: 'An acceptance criterion is a check that shows when an outcome is complete. This page tells you when a change to a criterion needs a new Plan revision. For example, a Reconciliation references revision 1 of the login Plan. To change what <code>ac-1</code> means, create revision 2.'
+    opening: 'An acceptance criterion is a check that shows when an outcome is complete. This page tells you when a change to a criterion needs a new Plan revision. A Reconciliation compares a Plan with the current code. For example, a Reconciliation references revision 1 of the login Plan. To change what <code>ac-1</code> means, create revision 2.'
   },
   '/cross-outcome-slices': {
+    keepHeroHeading: true,
     heading: 'Use one slice for several outcomes',
-    opening: 'By default, all criteria of a slice belong to one outcome. ORBIT 0.2 lets one slice contribute to criteria from more than one outcome. The slice lists those outcomes in the <code>outcomeIds</code> field.'
+    opening: 'An Execution Slice, or slice, is one small change that a person can review alone. By default, all criteria of a slice belong to one outcome. ORBIT 0.2 lets one slice contribute to criteria from more than one outcome. The slice lists those outcomes in the <code>outcomeIds</code> field.'
   },
   '/vs-spec-driven-development': {
     heading: 'Compare ORBIT with spec-driven development',
-    opening: 'Spec-driven development (SDD) describes the intended behaviour of software. ORBIT also records the goal. Then a Reconciliation compares the goal with the current code, and a slice states the next change.'
+    opening: 'Spec-driven development (SDD) describes the intended behaviour of software. ORBIT records durable intent, which is the goal that stays the same while the code changes. A Reconciliation compares a Plan with the current code. An Execution Slice, or slice, is one small change that a person can review alone. Provenance is the record of where a change or a decision comes from.'
   },
   '/vs-ticket-boards': {
     heading: 'Compare ORBIT with ticket boards and roadmaps',
-    opening: 'A ticket board organises tasks. A roadmap shows direction. An ORBIT Plan is not a list of tasks. ORBIT derives only the next change from the evidence.'
+    opening: 'A ticket board organises tasks. A roadmap shows direction. An ORBIT Plan is not a list of tasks. Durable intent is the goal that stays the same while the code changes. A Reconciliation compares a Plan with the current code. An Execution Slice, or slice, is one small change that a person can review alone. Provenance is the record of where a change or a decision comes from.'
   }
 };
 for (const [key, term] of Object.entries(recordTerms)) {
-  orbit[`/schemas/${key}`] = { heading: `Check ${recordNames[key]} record`, opening: term };
+  orbit[`/schemas/${key}`] = { heading: `Check ${recordNames[key]} record`, opening: `${term} Canonical means the one official version.` };
 }
 
 const agentsdlc: Record<string, PageIntro> = {
   '/': {
     heading: 'What Agent SDLC is for',
-    opening: 'Agent SDLC is a group of two open standards for software that AI agents help to build. ORBIT plans the work and compares the plan with the code. AgDR records why an agent made a decision. You can use one standard without the other.'
+    opening: 'Agent SDLC is a group of two open standards for software that AI agents help to build. ORBIT plans the work. Durable intent is the goal that stays the same while the code changes. A Reconciliation compares a Plan with the current code. An Execution Slice, or slice, is one small change that a person can review alone. AgDR records why an agent made a decision. Provenance is the record of where a change or a decision comes from.'
   },
   '/standards': {
     heading: 'Choose the standard that you need',
-    opening: 'Agent SDLC has two standards. Use ORBIT to plan work and to compare the plan with the code. Use AgDR to record why an agent made a decision. You can use one standard without the other.'
+    opening: 'Agent SDLC has two standards. Use ORBIT to plan work. A Reconciliation compares a Plan with the current code. An Execution Slice, or slice, is one small change that a person can review alone. Use AgDR to record why an agent made a decision. Provenance is the record of where a change or a decision comes from. You can use one standard without the other.'
   },
   '/interoperability': {
     heading: 'Link ORBIT records and AgDR records',
-    opening: 'This profile is a set of optional rules. The rules let an ORBIT record and an AgDR reference each other. For example, an AgDR can name the slice that it explains. A slice is one small change.'
+    opening: 'This profile is a set of optional rules. The rules let an ORBIT record and an AgDR reference each other. A Reconciliation compares a Plan with the current code. A slice is one small change. For example, an AgDR can name the slice that it explains. Normative text states rules that you must follow.'
   },
   '/governance': {
     heading: 'How the specifications change',
@@ -164,7 +172,7 @@ const agentsdlc: Record<string, PageIntro> = {
   },
   '/vs-traditional-sdlc': {
     heading: 'Compare Agent SDLC with other ways to build software',
-    opening: 'The traditional lifecycle organises development work in stages. Vibe coding is work from prompts, with no fixed structure. Agent SDLC adds records that stay after an agent session ends.'
+    opening: 'The traditional lifecycle organises development work in stages. Vibe coding is work from prompts, with no fixed structure. Agent SDLC adds records that stay after an agent session ends. Durable intent is the goal that stays the same while the code changes. A Reconciliation compares a Plan with the current code. An Execution Slice, or slice, is one small change that a person can review alone.'
   }
 };
 
@@ -247,11 +255,27 @@ export function pageExample(site: SiteKey): string {
   return site === 'orbit' ? orbitLoginExample : site === 'agdr' ? agdrLoginExample : agentSdlcLoginExample;
 }
 
-/** The intro of one page as HTML for the top of the page body. */
+/**
+ * The example of one page as HTML for the top of the page body. The plain
+ * heading is the hero h1 and the opening is directly under it, so the body
+ * holds only the example.
+ */
 export function pageIntroHtml(site: SiteKey, pathname: string): string {
   const intro = pageIntro(site, pathname);
   if (!intro) return '';
   const path = normalise(pathname);
   const example = site === 'agentsdlc' && !['/', '/interoperability', '/standards'].includes(path) ? '' : pageExample(site);
-  return `<section id="about-this-page"><h2>${intro.heading}</h2><p>${intro.opening}</p>${example}</section>`;
+  return example ? `<section id="about-this-page">${example}</section>` : '';
+}
+
+/**
+ * The hero heading and the paragraphs under it. The plain heading replaces
+ * the old h1, except where the h1 comes from a synced spec copy. The
+ * opening comes before the old lede, so the opening explains the terms first.
+ */
+export function pageHeroHtml(site: SiteKey, pathname: string, oldHeading: string, oldLede: string): string {
+  const intro = pageIntro(site, pathname);
+  if (!intro) return oldHeading + (oldLede ? `<p class="product-head__who">${oldLede}</p>` : '');
+  const heading = intro.keepHeroHeading ? oldHeading : `<h1>${intro.heading}</h1>`;
+  return heading + `<p class="product-head__who">${intro.opening}</p>` + (oldLede ? `<p class="product-head__who">${oldLede}</p>` : '');
 }
