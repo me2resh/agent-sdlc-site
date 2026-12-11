@@ -2,6 +2,7 @@
 // Render the existing route content into the approved shared page frame.
 // Parse HTML rather than matching nested markup; preserve all body nodes and IDs.
 import { currentSite } from '../lib/site';
+import { ORBIT_SPEC_SOURCE } from '../../../../scripts/orbit-spec-source.mjs';
 import { parseFragment, serialize, serializeOuter, type DefaultTreeAdapterMap } from 'parse5';
 type Node = DefaultTreeAdapterMap['node'];
 type Element = DefaultTreeAdapterMap['element'];
@@ -17,7 +18,7 @@ const descendants = (node: Node): Element[] => 'childNodes' in node ? node.child
 // Resolve upstream-relative links at the immutable pin; vendored bytes stay intact.
 for (const node of descendants(fragment)) {
   const href = node.attrs.find(a => a.name === 'href');
-  if (href && href.value.startsWith('../')) href.value = new URL(href.value, 'https://github.com/me2resh/orbit-spec/blob/5695bf27f82ec8316660e9a0445f086185dcfad4/docs/').href;
+  if (href && href.value.startsWith('../')) href.value = new URL(href.value, `https://github.com/${ORBIT_SPEC_SOURCE.repo}/blob/${ORBIT_SPEC_SOURCE.ref}/docs/`).href;
 }
 let output = content;
 const page = fragment.childNodes.find(node => hasClass(node, 'page'));

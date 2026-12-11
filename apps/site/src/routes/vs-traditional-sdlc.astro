@@ -6,9 +6,9 @@ const { description } = pageHead('agentsdlc', '/vs-traditional-sdlc');
 const url = canonicalUrl('agentsdlc', '/vs-traditional-sdlc');
 const faq = [
   { question: 'Does Agent SDLC replace the traditional lifecycle?', answer: 'Agent SDLC is a family of open standards for agentic software engineering. Its planning and decision records can support requirements, design, implementation, testing and maintenance. Keep the review and release controls your work needs.' },
-  { question: 'What changes when agents implement the code?', answer: 'Implementation context can sit inside a temporary agent session. Agent SDLC provides durable artefacts: ORBIT preserves intent and assesses it against current evidence; AgDR preserves a consequential technical decision and its rationale.' },
-  { question: 'Why can unstructured vibe coding lose intent and decisions?', answer: 'When intent and reasons live only in prompts, later readers have to reconstruct them from the conversation or code. A working result alone does not explain the original goal, the alternatives or the accepted tradeoff. Explicit records make that context available beyond the session.' },
-  { question: 'Can exploratory coding sit alongside these records?', answer: 'Yes. Use exploratory coding to learn, then record the intended outcomes in an ORBIT Plan and consequential agent choices in an AgDR. Keep lifecycle checks around the resulting change. These practices support using them together.' }
+  { question: 'What changes when agents implement the code?', answer: 'A temporary agent session can contain the implementation context. Agent SDLC provides durable artefacts. ORBIT preserves intent and assesses it against current evidence. AgDR preserves a consequential technical decision and its rationale.' },
+  { question: 'Why can unstructured vibe coding lose intent and decisions?', answer: 'When intent and reasons are only in prompts, later readers have to reconstruct them from the conversation or code. A working result alone does not explain the original goal, the alternatives or the accepted tradeoff. Explicit records make that context available beyond the session.' },
+  { question: 'Can you use exploratory coding together with these records?', answer: 'Yes. Use exploratory coding to learn. Then record the intended outcomes in an ORBIT Plan and the consequential agent choices in an AgDR. Apply the lifecycle checks to the change.' }
 ];
 const structuredData = {
   '@context': 'https://schema.org',
@@ -38,12 +38,12 @@ const structuredData = {
       </table>
     </div>
     <h2>Where each fits</h2>
-    <p>The traditional lifecycle gives development activities a place, whether people or agents implement the code. Requirements, review, testing and maintenance still matter when an agent writes a change.</p>
-    <p>Agent SDLC fits where intent and reasoning need to survive sessions. ORBIT separates durable planning intent from current observed state and bounded execution work. AgDR records consequential technical choices, rather than trivial choices or simply following an existing convention.</p>
+    <p>The traditional lifecycle organises development activities, whether people or agents implement the code. Requirements, review, testing and maintenance still matter when an agent writes a change.</p>
+    <p>Agent SDLC fits where intent and reasons need to remain available after a session ends. ORBIT separates durable planning intent from current observed state and bounded execution work. AgDR records consequential technical choices. It does not record trivial choices or choices that follow an existing convention.</p>
     <p>Unstructured vibe coding fits quick exploration when the aim is to discover what a result might look like. If a prototype becomes maintained software, capture the goals and reasons explicitly: the code alone does not preserve that explanation.</p>
     <h2>Using them together</h2>
     <p>Keep lifecycle stages and checks. Use an ORBIT Plan for intended outcomes, a ProjectSnapshot for observed state, a Reconciliation for assessment and an ExecutionSlice for the next bounded change. Record consequential agent decisions in AgDR. ORBIT and AgDR remain independent standards.</p>
-    <p>Use prompt-led exploration to learn what you want, then carry that learning into explicit records and reviewable changes. Read the <a href="/interoperability">interoperability profile</a>, explore the <a href="/standards">standards</a> or return to the <a href="/">Agent SDLC home page</a>.</p>
+    <p>Use prompt-led exploration to learn what you want. Then write what you learn in explicit records and reviewable changes. Read the <a href="/interoperability">interoperability profile</a>, explore the <a href="/standards">standards</a> or return to the <a href="/">Agent SDLC home page</a>.</p>
     <h2>Frequently asked questions</h2>
     {faq.map(({ question, answer }) => <section><h3>{question}</h3><p>{answer}</p></section>)}
   </section>

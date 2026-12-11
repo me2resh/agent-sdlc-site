@@ -5,7 +5,7 @@ import { agdrCurrentVersion } from './agdr-changelog';
 export const AGDR_UNRELEASED_HEADING = '## 2. Frontmatter fields';
 
 export const agdrUnreleasedNotice =
-  `Unreleased. Section 9 "JSON serialisation" and the optional approver_type and rules_version fields ` +
+  `Unreleased. Section 9 "JSON serialization" and the optional approver_type and rules_version fields ` +
   `in section 2 and /schema/agdr/draft.json are not part of AgDR ${agdrCurrentVersion}. ` +
   'These additions and /schema/agdr-json/draft.json are drafts and may change before release.';
 

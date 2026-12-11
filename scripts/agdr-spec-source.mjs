@@ -15,7 +15,7 @@
 // immutable v1.2.0 tag commit override below.
 export const AGDR_SPEC_SOURCE = {
   repo: 'me2resh/agent-decision-record',
-  ref: 'e919620659226cca2f6ceab9e4c19bfe427d144a',
+  ref: 'aac0f06b48eb20e9e9e54fe46764d1885e5c97ac',
   files: [
     {
       source: 'schema/agdr.schema.json',
@@ -26,7 +26,7 @@ export const AGDR_SPEC_SOURCE = {
     {
       source: 'SPEC.md',
       dest: 'apps/site/src/data/agdr/SPEC.md',
-      sha256: 'cef192cac807b874eeccfc3675206fde653d23b3d48c6e7046fa25381bf66e59'
+      sha256: '58127f3934b22622ab54f195cb6b463481a6a8253354c2f160c86d00be12f770'
     },
     {
       source: 'CHANGELOG.md',
@@ -36,12 +36,12 @@ export const AGDR_SPEC_SOURCE = {
     {
       source: 'schema/agdr.schema.json',
       dest: 'apps/site/src/data/agdr/agdr.schema.json',
-      sha256: '3add7433e2607e9371ae21eb9b2c8f584e1cdaa4b491b4346a5cd177434905c0'
+      sha256: '174b0dc2fd004b382bbfcc410c6f9b45481ec1ae30c80c6de96674fc10e91a30'
     },
     {
       source: 'schema/agdr-json.schema.json',
       dest: 'apps/site/src/data/agdr/agdr-json.schema.json',
-      sha256: '96e1a70d6aab212ae6a0132c79c4491ee1a595a83b94b525cfec9f9dc021214e'
+      sha256: 'f975fc54300ca14319d61352e7e0ba3666943423520edbaa3b20f6dcd9daeee0'
     }
   ]
 };

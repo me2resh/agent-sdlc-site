@@ -64,14 +64,14 @@ for (const [page, expected] of Object.entries(agdrPages)) {
 
 const agdrBuild = readFileSync(join(root, 'apps/site/dist/agdr/specification/index.html'), 'utf8');
 if (agdrBuild.includes('Keep execution aligned with durable outcomes.')) throw new Error('AgDR build contains ORBIT specification copy');
-if (!agdrBuild.includes('JSON serialisation')) throw new Error('AgDR specification page is missing the JSON serialisation section');
+if (!agdrBuild.includes('JSON serialization') || !agdrBuild.includes('#9-json-serialization')) throw new Error('AgDR specification page is missing the JSON serialization section or its link to the SPEC anchor 9-json-serialization');
 
 if (!agdrBuild.includes('Status: unreleased.') || !agdrBuild.includes(`are not part of AgDR ${agdrVersion}`)) throw new Error('AgDR specification page is missing the unreleased notice for section 9');
 
 const agdrSpecMdBuild = readFileSync(join(root, 'apps/site/dist/agdr/agdr-spec.md'), 'utf8');
 const section2 = agdrSpecMdBuild.indexOf('## 2. Frontmatter fields');
-const section9 = agdrSpecMdBuild.indexOf('## 9. JSON serialisation');
-if (section9 === -1) throw new Error('/agdr-spec.md build output is missing section 9 (JSON serialisation)');
+const section9 = agdrSpecMdBuild.indexOf('## 9. JSON serialization');
+if (section9 === -1) throw new Error('/agdr-spec.md build output is missing section 9 (JSON serialization)');
 const notice = agdrSpecMdBuild.indexOf('> **Note from agdr.dev:** Unreleased.');
 if (notice === -1 || section2 === -1 || notice > section2) throw new Error('/agdr-spec.md build output is missing the unreleased notice above section 2');
 if (/section 9[^\n]*published/i.test(agdrSpecMdBuild + agdrBuild)) throw new Error('AgDR output calls section 9 published');
@@ -119,11 +119,11 @@ if (orbitLlms.includes('Version 0.1')) throw new Error('orbit/llms.txt still har
 const orbitHome = readFileSync(join(root, 'apps/site/dist/orbit/index.html'), 'utf8');
 if (!orbitHome.includes(orbitVersionBanner)) throw new Error('ORBIT layout banner does not use orbitVersionBanner');
 const agdrFull = readFileSync(join(root, 'apps/site/dist/agdr/llms-full.txt'), 'utf8');
-if (!agdrFull.includes('## 9. JSON serialisation')) throw new Error('agdr/llms-full.txt is missing the specification text');
+if (!agdrFull.includes('## 9. JSON serialization')) throw new Error('agdr/llms-full.txt is missing the specification text');
 if (!agdrFull.includes('> **Note from agdr.dev:** Unreleased.')) throw new Error('agdr/llms-full.txt is missing the unreleased notice');
 for (const site of ['agentsdlc', 'orbit']) {
   const full = readFileSync(join(root, 'apps/site/dist', site, 'llms-full.txt'), 'utf8');
-  if (full.includes('## 9. JSON serialisation')) throw new Error(`${site}/llms-full.txt includes the AgDR specification`);
+  if (full.includes('## 9. JSON serialization')) throw new Error(`${site}/llms-full.txt includes the AgDR specification`);
 }
 
 for (const output of [agdrBuild, agdrSpecMdBuild, readFileSync(join(root, 'apps/site/dist/agdr/schema/index.html'), 'utf8')]) {

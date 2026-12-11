@@ -15,22 +15,22 @@
 // The site publishes these files while the draft remains in progress.
 export const ORBIT_SPEC_SOURCE = {
   repo: 'me2resh/orbit-spec',
-  ref: '5695bf27f82ec8316660e9a0445f086185dcfad4',
+  ref: '973d801e79e63acf3d830c60bec4d2f1c12a7871',
   files: [
     {
       "source": "docs/adapter-contract.md",
       "dest": "apps/site/src/data/orbit/docs/adapter-contract.md",
-      "sha256": "dc8b280c77060e25105fd664a65824566beac61f07a8780903697133246165d9"
+      "sha256": "7afa4771a2c193317d2acc948f0c51ad1cc986920b1d393e3659732bd21da23e"
     },
     {
       "source": "docs/revising-a-criterion.md",
       "dest": "apps/site/src/data/orbit/docs/revising-a-criterion.md",
-      "sha256": "49547ef13f356258394d87e73243905f0c3b0dcb6a7a81d820cc828d25f60a6e"
+      "sha256": "65f92f5b28980e2cd89bee752d73a20d68194854bbace3e8dd9af33bb35dac8b"
     },
     {
       "source": "docs/cross-outcome-slices.md",
       "dest": "apps/site/src/data/orbit/docs/cross-outcome-slices.md",
-      "sha256": "19633e1d70d8d534bc5795413fcb78686f6096990534691de843a40a9540cc15"
+      "sha256": "131d1e2904853446b6c15764867fba47d8ef5a0195475fc39328845692f4e0e1"
     },
     {
       source: 'schema/plan.schema.json',
@@ -50,7 +50,7 @@ export const ORBIT_SPEC_SOURCE = {
     {
       source: 'schema/execution-slice.schema.json',
       dest: 'apps/site/src/data/orbit/execution-slice.schema.json',
-      sha256: 'e7587edb453fad91ddf1ba7d258fcb1a0b0190053dcae8101c3df47808e1b5bf'
+      sha256: '5dc4c5791e96d39d3a6af1493c8f15e671358e994ab15ed2f18edeeefa401dbc'
     }
   ]
 };

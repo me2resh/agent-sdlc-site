@@ -49,7 +49,7 @@ export const resources: ResourceDefinition[] = [
   {
     key: 'plan', canonicalName: 'Plan', displayName: 'Plan',
     description: 'Durable planning intent and desired outcomes.',
-    purpose: 'A durable declaration of intent, outcomes, acceptance criteria, and the planning context that should survive execution cycles.',
+    purpose: 'A durable declaration of intent, outcomes, acceptance criteria, and the planning context that should persist across execution cycles.',
     references: 'Project', schema: planSchema as JsonObject,
     schemaPath: publishedSchemaPath('orbit/plan.schema.json'), sourcePath: 'apps/site/src/data/orbit/plan.schema.json', orbitSpecPath: 'schema/plan.schema.json',
     examples: [example('Minimal Plan', 'minimal', planMinimal as JsonObject, 'apps/site/src/data/orbit/examples/plan-minimal.json', 'examples/plan-minimal.json'), example('Complete Plan', 'customer-sso', planComplete as JsonObject, 'apps/site/src/data/orbit/examples/plan-sso.json', 'examples/plan-sso.json')],
@@ -63,7 +63,7 @@ export const resources: ResourceDefinition[] = [
   },
   {
     key: 'project-snapshot', canonicalName: 'ProjectSnapshot', displayName: 'Project Snapshot',
-    description: 'Point-in-time observed project and repository state.',
+    description: 'The observed state of the project and its repositories at one point in time.',
     purpose: 'A factual observation of project and repository state at a specific time.',
     references: 'Project, repositories', schema: snapshotSchema as JsonObject,
     schemaPath: publishedSchemaPath('orbit/project-snapshot.schema.json'), sourcePath: 'apps/site/src/data/orbit/project-snapshot.schema.json', orbitSpecPath: 'schema/project-snapshot.schema.json',
@@ -87,13 +87,13 @@ export const resources: ResourceDefinition[] = [
       { name: 'ProjectSnapshot', reference: 'projectSnapshotId', meaning: 'Identifies the observed project state used for the assessment.' },
       { name: 'Acceptance Criteria', reference: 'criterionAssessments[].criterionId', meaning: 'Links each assessment to a canonical criterion in the Plan revision.' }
     ],
-    invariants: ['Criterion assessments refer to canonical Acceptance Criteria by ID.', 'A Reconciliation does not rewrite acceptance-criterion wording.', 'Observations describe factual current state; discoveries describe planning-relevant implications.'],
+    invariants: ['Criterion assessments refer to canonical Acceptance Criteria by ID.', 'A Reconciliation does not rewrite acceptance-criterion wording.', 'Observations describe the factual current state. Discoveries describe planning-relevant implications.'],
     related: [{ label: 'Plan', href: '/schemas/plan' }, { label: 'Project Snapshot', href: '/schemas/project-snapshot' }, { label: 'Execution Slice', href: '/schemas/execution-slice' }]
   },
   {
     key: 'execution-slice', canonicalName: 'ExecutionSlice', displayName: 'Execution Slice',
     description: 'The next bounded change justified by current evidence.',
-    purpose: 'A bounded, execution-ready change derived from a Reconciliation and tied to the Plan revision and repository state that justified it.',
+    purpose: 'A bounded, execution-ready change derived from a Reconciliation and linked to the Plan revision and repository state that justified it.',
     references: 'Plan revision, Outcome, Reconciliation, Acceptance Criteria, repository provenance', schema: sliceSchema as JsonObject,
     schemaPath: publishedSchemaPath('orbit/execution-slice.schema.json'), sourcePath: 'apps/site/src/data/orbit/execution-slice.schema.json', orbitSpecPath: 'schema/execution-slice.schema.json',
     examples: [example('Minimal Execution Slice', 'minimal', sliceMinimal as JsonObject, 'apps/site/src/data/orbit/examples/slice-minimal.json', 'examples/slice-minimal.json'), example('Complete Execution Slice', 'customer-sso', sliceComplete as JsonObject, 'apps/site/src/data/orbit/examples/slice-001.json', 'examples/slice-001.json')],

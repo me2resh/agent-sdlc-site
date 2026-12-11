@@ -20,7 +20,7 @@ const completeExample = resource.examples[1];
 
 <section class="editorial" id="examples"><h2 class="section-label">EXAMPLES</h2><div class="resource-grid example-resource-grid">{resource.examples.map(item => <article class="resource-card"><p class="type-label">{resource.canonicalName}</p><h3>{item.label}</h3><p>Schema-valid JSON for the {resource.displayName} resource.</p><div class="resource-actions"><a href={`/examples/${resource.key}/${item.slug}`}>Open example →</a><a href={`/examples/${resource.key}/${item.slug}.json`}>Raw JSON ↗</a></div></article>)}</div></section>
 
-<section class="editorial" id="raw-schema"><h2 class="section-label">RAW SCHEMA</h2><div class="guide-note"><p>The canonical machine-readable contract is available at <a href={resource.schemaPath}>{resource.schemaPath}</a>.</p><p>Use it for tooling, CI validation, and agent integrations. The human guide explains semantics; the schema defines structural conformance.</p></div></section>
+<section class="editorial" id="raw-schema"><h2 class="section-label">RAW SCHEMA</h2><div class="guide-note"><p>The canonical machine-readable contract is available at <a href={resource.schemaPath}>{resource.schemaPath}</a>.</p><p>Use it for tooling, CI validation, and agent integrations. This guide explains the semantics. The schema defines structural conformance.</p></div></section>
 
 <section class="editorial" id="related-resources"><h2 class="section-label">RELATED RESOURCES</h2><div class="resource-actions related-links">{resource.related.map(item => <a href={item.href}>{item.label} →</a>)}</div></section>
 </section></Layout>
