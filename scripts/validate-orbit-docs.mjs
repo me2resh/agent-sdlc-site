@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'parse5';
 import { routes } from '../apps/site/src/lib/routes.ts';
 import { orbitDocs } from '../apps/site/src/lib/orbit-docs.ts';
+import { ORBIT_SPEC_SOURCE } from './orbit-spec-source.mjs';
 const walk = node => [node, ...(node.childNodes ?? []).flatMap(walk)];
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
 const text = node => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join('');
@@ -48,7 +49,7 @@ for (const pattern of [/new IntersectionObserver/, /addEventListener\('hashchang
 assert(!walk(parse(railHtml)).some(n => n.tagName === 'li' && attr(n, 'class') === 'is-on'), 'rail must stay neutral without JS');
 for (const [slug, source] of [['integrations','adapter-contract'],['revising-a-criterion','revising-a-criterion'],['cross-outcome-slices','cross-outcome-slices']]) {
  const html=readFileSync(new URL(`../apps/site/dist/orbit/${slug}/index.html`,import.meta.url),'utf8');
- assert(html.includes(`5695bf27f82ec8316660e9a0445f086185dcfad4/docs/${source}.md`));
+ assert(html.includes(`${ORBIT_SPEC_SOURCE.ref}/docs/${source}.md`));
  assert(html.includes('Source:'));
 }
 console.log(`ORBIT docs validation passed: ${pages.length} pages, menu, sidebar order/current pages, section anchors, full footer credits, source attribution, registered comparison links, no footer menus`);
