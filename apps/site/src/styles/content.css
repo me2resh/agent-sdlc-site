@@ -88,6 +88,8 @@ h2[id], section[id] { scroll-margin-top: calc(var(--hdr) + 1rem); }
   .legacy-content .table-wrap table.wide-table { min-width: 48rem; }
   .legacy-content .table-wrap table.wide-table.field-table { min-width: 60rem; }
   .legacy-content .table-wrap table:not(.wide-table) { width: 100%; }
+  /* The caption stays at the left of the frame and never scrolls with a wide table. */
+  .legacy-content .table-wrap caption { text-align: left; position: sticky; left: 0; max-width: calc(100vw - 3rem); padding: .75rem 1rem 0; }
   .legacy-content .table-wrap table:not(.wide-table) :is(th, td):first-child { white-space: normal; }
 }
 
