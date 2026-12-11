@@ -50,6 +50,10 @@ for (const key of ['agentsdlc', 'agdr']) {
   assert(!nodes.some(n => attr(n,'class') === 'fam'), `${key} ${route.path}: top family strip`);
   const versionLine = nodes.some(n => attr(n,'class') === 'version' && /^AgDR \S+ · Published$/.test(text(n)));
   assert.equal(versionLine, key === 'agdr' && (route.path === '/' || route.path === '/specification'), `${key} ${route.path}: version line`);
+  assert.equal(text(nodes.find(n => attr(n,'class') === 'brand-name')), { agentsdlc: 'Agent SDLC', agdr: 'AgDR' }[key], `${key} ${route.path}: brand text`);
+  if (key === 'agdr' && route.path !== '/' && route.path !== '/specification') {
+   for (const eyebrow of nodes.filter(n => attr(n,'class') === 'product-head__name')) assert(!/AgDR \d/.test(text(eyebrow)), `${key} ${route.path}: version in the eyebrow`);
+  }
   if (route.path === '/') continue;
   const sidebar = nodes.find(n => attr(n,'id') === 'orbit-contents');
   assert(sidebar, `${key} ${route.path}: sidebar`);
