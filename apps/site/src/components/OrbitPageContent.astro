@@ -2,6 +2,7 @@
 // Render the existing route content into the approved shared page frame.
 // Parse HTML rather than matching nested markup; preserve all body nodes and IDs.
 import { currentSite } from '../lib/site';
+import { pageIntroHtml } from '../lib/page-intros';
 import { ORBIT_SPEC_SOURCE } from '../../../../scripts/orbit-spec-source.mjs';
 import { parseFragment, serialize, serializeOuter, type DefaultTreeAdapterMap } from 'parse5';
 type Node = DefaultTreeAdapterMap['node'];
@@ -31,6 +32,8 @@ if (!home && page && isElement(page)) {
     const status = page.childNodes.filter(isElement).find(node => hasClass(node, 'status-row'));
     const headerNodes = new Set([heading, lede, eyebrow, path, status].filter(Boolean));
     page.childNodes = page.childNodes.filter(node => !headerNodes.has(node));
+    // Plain heading, everyday opening and the running example (#90).
+    page.childNodes = [...parseFragment(pageIntroHtml(siteKey, Astro.url.pathname)).childNodes, ...page.childNodes];
     const oldToc = descendants(page).find(node => hasClass(node, 'toc'));
     let links = oldToc ? descendants(oldToc).filter(node => node.tagName === 'a') : [];
     if (oldToc && oldToc.parentNode && 'childNodes' in oldToc.parentNode) oldToc.parentNode.childNodes = oldToc.parentNode.childNodes.filter(node => node !== oldToc);

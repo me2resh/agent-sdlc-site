@@ -1,0 +1,14 @@
+---
+// Plain heading, everyday opening and example below the home hero (#90).
+// Reuses the home section classes; adds no new visual design.
+import { pageIntro, pageExample } from '../lib/page-intros';
+import { currentSite } from '../lib/site';
+const site = currentSite(import.meta.env.PUBLIC_SITE_KEY);
+const intro = pageIntro(site, '/');
+---
+{intro && <section class="sec" id="about-this-page">
+  <div class="wrap">
+    <div class="sec__head"><span class="label">ABOUT</span><h2 class="h2">{intro.heading}</h2><p class="lede" set:html={intro.opening} /></div>
+    <Fragment set:html={pageExample(site)} />
+  </div>
+</section>}
