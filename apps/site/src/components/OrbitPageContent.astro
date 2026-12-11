@@ -36,13 +36,13 @@ if (!home && page && isElement(page)) {
     page.childNodes = page.childNodes.filter(node => !headerNodes.has(node));
     // The running example at the top of the body (#90). The plain heading and opening are in the hero.
     page.childNodes = [...parseFragment(pageIntroHtml(siteKey, Astro.url.pathname)).childNodes, ...page.childNodes];
-    // Mark a wide body table (4 or more columns, or a cell that holds only long code) so that only it scrolls on phones (#92).
+    // Mark a wide body table (3 or more columns, or a cell that holds only long code) so that only it scrolls on phones (#92).
     for (const table of descendants(page).filter(node => node.tagName === 'table')) {
       const rows = descendants(table).filter(node => node.tagName === 'tr');
       const columns = Math.max(0, ...rows.map(row => row.childNodes.filter(cell => isElement(cell) && (cell.tagName === 'td' || cell.tagName === 'th')).length));
       const cellText = (node: Node): string => '#text' === node.nodeName ? (node as unknown as { value: string }).value : 'childNodes' in node ? node.childNodes.map(cellText).join('') : '';
       const codeCell = descendants(table).some(cell => (cell.tagName === 'td' || cell.tagName === 'th') && (descendants(cell).some(node => node.tagName === 'pre') || (() => { const kids = cell.childNodes.filter(n => isElement(n) || cellText(n).trim()); return kids.length === 1 && isElement(kids[0]) && kids[0].tagName === 'code' && cellText(kids[0]).length > 24; })()));
-      if (columns < 4 && !codeCell) continue;
+      if (columns < 3 && !codeCell) continue;
       const cls = table.attrs.find(a => a.name === 'class');
       if (cls) cls.value = `${cls.value} wide-table`; else table.attrs.push({ name: 'class', value: 'wide-table' });
     }

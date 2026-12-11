@@ -77,14 +77,18 @@ h2[id], section[id] { scroll-margin-top: calc(var(--hdr) + 1rem); }
 .legacy-content :is(p, ul, ol, .table-wrap, pre, .callout, [id="about-this-page"]):last-child { margin-bottom: 0; }
 .legacy-content :is(ul, ol) > li + li { margin-top: .5rem; }
 .legacy-content .table-wrap th, .legacy-content .table-wrap td { padding: .75rem 1rem; }
-/* The wrapper scrolls on narrow screens, so the table itself keeps table layout and fills the frame. */
-.legacy-content .table-wrap table { display: table; overflow-wrap: normal; word-break: normal; }
-/* On phones only a wide table (4 or more columns, or long code cells) keeps a minimum width and scrolls.
-   A table with 2 or 3 columns fills the frame and wraps its text. */
+/* Table cells (#92): columns size to their content and words never split.
+   Only code inside a cell may break anywhere. */
+.legacy-content .table-wrap table { display: table; table-layout: auto; }
+.legacy-content .table-wrap :is(th, td) { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.legacy-content .table-wrap :is(th, td) code { overflow-wrap: anywhere; }
+/* On phones a wide table (3 or more columns, or long code cells) keeps a minimum width and scrolls
+   inside its frame. A 2-column table fills the frame and wraps its text. */
 @media (max-width: 700px) {
-  .legacy-content .table-wrap table.wide-table { min-width: 36rem; }
-  .legacy-content .table-wrap table:not(.wide-table) { width: 100%; table-layout: fixed; overflow-wrap: break-word; }
-  .legacy-content .table-wrap table:not(.wide-table) :is(th, td):first-child { width: 35%; white-space: normal; }
+  .legacy-content .table-wrap table.wide-table { min-width: 48rem; }
+  .legacy-content .table-wrap table.wide-table.field-table { min-width: 60rem; }
+  .legacy-content .table-wrap table:not(.wide-table) { width: 100%; }
+  .legacy-content .table-wrap table:not(.wide-table) :is(th, td):first-child { white-space: normal; }
 }
 
 /* Body headings (#92): a smaller gap below than above, so a heading never touches the content under it. */
