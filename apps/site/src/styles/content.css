@@ -97,3 +97,7 @@ h2[id], section[id] { scroll-margin-top: calc(var(--hdr) + 1rem); }
 .legacy-content :is(h2, h3) { margin-bottom: .75rem; }
 /* A long eyebrow tag (the AgDR specification source line) wraps on phones instead of widening the page (#94). */
 @media (max-width: 899px) { .product-head__name .tag { white-space: normal; max-width: 100%; } }
+/* The Contents button keeps a gap above the open sidebar list (#94). The closed state does not change. */
+.contents-button[aria-expanded="true"] { margin-bottom: .75rem; }
+/* "~/agent-sdlc" is too wide for a one-row header on phones. Below 480px only the mark shows; screen readers still read the name (#94). */
+@media (max-width: 479px) { .agentsdlc-site .brand-name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; } }
