@@ -5,10 +5,10 @@ const title = 'ORBIT and ticket boards or roadmaps';
 const { description } = pageHead('orbit', '/vs-ticket-boards');
 const url = canonicalUrl('orbit', '/vs-ticket-boards');
 const faq = [
-  { question: 'Is an ORBIT Plan a ticket backlog?', answer: 'No. A Plan contains durable intent, outcomes and acceptance criteria. ORBIT derives the next bounded Execution Slice from current reality rather than treating the Plan as a backlog.' },
+  { question: 'Is an ORBIT Plan a ticket backlog?', answer: 'No. A Plan contains durable intent, outcomes and acceptance criteria. ORBIT does not treat the Plan as a backlog. It derives the next bounded ExecutionSlice from current reality.' },
   { question: 'Does a completed ticket prove an outcome is achieved?', answer: 'A completed ticket records workflow progress. In ORBIT, a Reconciliation assesses acceptance criteria against observed project state and records evidence for each assessment.' },
   { question: 'Does ORBIT replace a roadmap?', answer: 'A roadmap communicates intended direction and priorities. ORBIT provides portable planning and reconciliation artefacts. A team can use a roadmap to communicate direction while using ORBIT to assess outcomes against current evidence.' },
-  { question: 'Can an Execution Slice become a ticket?', answer: 'Yes. The execution host decides how a justified slice becomes a ticket. Keep the link to the Execution Slice so its scope and provenance remain available alongside the board’s workflow status.' }
+  { question: 'Can an ExecutionSlice become a ticket?', answer: 'Yes. The execution host decides how a justified slice becomes a ticket. Keep the link to the ExecutionSlice so its scope and provenance remain available alongside the board’s workflow status.' }
 ];
 const structuredData = {
   '@context': 'https://schema.org',
@@ -30,8 +30,8 @@ const structuredData = {
       <tbody>
         <tr><th scope="row">Planning focus</th><td>A Plan preserves intent, outcomes and acceptance criteria.</td><td>A board tracks tasks; a roadmap communicates direction and priorities.</td></tr>
         <tr><th scope="row">Current state</th><td>A ProjectSnapshot records observed project and repository state.</td><td>A board shows recorded workflow status; a roadmap shows intended direction.</td></tr>
-        <tr><th scope="row">Assessment</th><td>A Reconciliation assesses a Plan revision against a ProjectSnapshot, with evidence.</td><td>Reviewing tasks or priorities helps a team discuss progress and adjust plans.</td></tr>
-        <tr><th scope="row">Next work</th><td>An ExecutionSlice describes the next bounded change justified by evidence.</td><td>A board organises work items; a roadmap provides context for prioritising them.</td></tr>
+        <tr><th scope="row">Assessment</th><td>A Reconciliation assesses a Plan revision against a ProjectSnapshot, with evidence.</td><td>A team reviews tasks or priorities to discuss progress and adjust plans.</td></tr>
+        <tr><th scope="row">Next work</th><td>An ExecutionSlice describes the next bounded change that the evidence justifies.</td><td>A board organises work items; a roadmap provides context for prioritising them.</td></tr>
       </tbody>
     </table></div>
     <h2>Where each fits</h2>
@@ -39,10 +39,10 @@ const structuredData = {
     <p>ORBIT fits planning that keeps desired outcomes available across execution cycles. A Plan separates durable intent from disposable execution work. A Reconciliation connects acceptance criteria to evidence, and an ExecutionSlice carries the Plan revision, Reconciliation and repository provenance that justify a bounded change.</p>
     <p>Read the <a href="/specification">ORBIT v0.2 draft specification</a> and <a href="/schemas">resource schemas</a>, or return to the <a href="/">ORBIT home page</a>.</p>
     <h2>Using them together</h2>
-    <p>Keep the intended direction visible on the roadmap and durable outcomes in the Plan. Observe project state, reconcile it against the Plan, then derive the next justified Execution Slice. The execution host can materialise that slice as a ticket on the board.</p>
-    <p>Keep a link from the ticket to the slice. After execution, use fresh observations and evidence to reassess the Plan’s acceptance criteria. Board status supports coordination; reconciliation supports the assessment of outcomes.</p>
+    <p>Keep the intended direction visible on the roadmap and durable outcomes in the Plan. Then do these steps:</p><ol><li>Observe the project state.</li><li>Reconcile the project state against the Plan.</li><li>Derive the next justified ExecutionSlice.</li></ol><p>The execution host can create a ticket on the board from that slice.</p>
+    <p>Keep a link from the ticket to the slice. After execution, use new observations and evidence to reassess the Plan’s acceptance criteria. Board status supports coordination; reconciliation supports the assessment of outcomes.</p>
     <h2>FAQ</h2>
     {faq.map(item => <><h3>{item.question}</h3><p>{item.answer}</p></>)}
-    <p><strong>Using them together:</strong> communicate direction with a roadmap, coordinate tasks on a board, and use ORBIT to reconcile durable outcomes before materialising the next bounded change.</p>
+    <p><strong>Using them together:</strong> use a roadmap to communicate direction. Use a board to coordinate tasks. Use ORBIT to reconcile durable outcomes before you create the next bounded change.</p>
   </section>
 </Layout>

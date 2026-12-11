@@ -64,7 +64,7 @@ for (const [page, expected] of Object.entries(agdrPages)) {
 
 const agdrBuild = readFileSync(join(root, 'apps/site/dist/agdr/specification/index.html'), 'utf8');
 if (agdrBuild.includes('Keep execution aligned with durable outcomes.')) throw new Error('AgDR build contains ORBIT specification copy');
-if (!agdrBuild.includes('JSON serialisation')) throw new Error('AgDR specification page is missing the JSON serialisation section');
+if (!agdrBuild.includes('JSON serialization') || !agdrBuild.includes('#9-json-serialization')) throw new Error('AgDR specification page is missing the JSON serialization section or its link to the SPEC anchor 9-json-serialization');
 
 if (!agdrBuild.includes('Status: unreleased.') || !agdrBuild.includes(`are not part of AgDR ${agdrVersion}`)) throw new Error('AgDR specification page is missing the unreleased notice for section 9');
 

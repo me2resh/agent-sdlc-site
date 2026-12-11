@@ -10,7 +10,7 @@ export const llmCredit = `\n## Credit\n\n- Created by Ahmed Mohamed: https://me2
 export function llmsBody(key: SiteKey): string {
   const base = sites[key].canonicalUrl;
   if (key === 'agdr') {
-    return `# AgDR\n\nAgDR is the Agent Decision Record specification. Version ${agdrCurrentVersion} is published.\n\n- Specification: ${base}/specification\n- Released schema: ${base}${publishedSchemaPath('agdr/released-1.2.0.schema.json')}\n- Draft schema (unreleased approver_type and rules_version): ${base}${publishedSchemaPath('agdr/agdr.schema.json')}\n- Draft JSON serialisation schema: ${base}${publishedSchemaPath('agdr/agdr-json.schema.json')}\n- Examples: ${base}/examples\n- AgDR and ADRs: ${base}/vs-adr\n- Decision records compared with commit messages, PR descriptions and agent logs: ${base}/vs-commit-messages\n- Source: ${sites.agdr.sourceRepo}`;
+    return `# AgDR\n\nAgDR is the Agent Decision Record specification. Version ${agdrCurrentVersion} is published.\n\n- Specification: ${base}/specification\n- Released schema: ${base}${publishedSchemaPath('agdr/released-1.2.0.schema.json')}\n- Draft schema (unreleased approver_type and rules_version): ${base}${publishedSchemaPath('agdr/agdr.schema.json')}\n- Draft JSON serialization schema: ${base}${publishedSchemaPath('agdr/agdr-json.schema.json')}\n- Examples: ${base}/examples\n- AgDR and ADRs: ${base}/vs-adr\n- Decision records compared with commit messages, PR descriptions and agent logs: ${base}/vs-commit-messages\n- Source: ${sites.agdr.sourceRepo}`;
   }
   if (key === 'orbit') {
     const raw = ['orbit/plan.schema.json', 'orbit/project-snapshot.schema.json', 'orbit/reconciliation.schema.json', 'orbit/execution-slice.schema.json']
