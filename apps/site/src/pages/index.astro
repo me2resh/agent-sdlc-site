@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
+import HomeIntro from '../components/HomeIntro.astro';
 import { agdrCurrentVersion } from '../lib/agdr-changelog';
 import { currentSite } from '../lib/site';
 const key = currentSite(import.meta.env.PUBLIC_SITE_KEY);
@@ -43,6 +44,8 @@ const interop = `{\n  \"rel\": \"implements\",\n  \"type\": \"orbit.execution-sl
 </section></div>
   </div>
 </section>
+
+<HomeIntro />
 
 <section class="sec" id="standards">
   <div class="wrap">
@@ -139,6 +142,8 @@ Agent
   </div>
 </section>
 
+<HomeIntro />
+
 <section class="sec has-rail">
   <div class="rail" aria-hidden="true"></div>
   <div class="wrap">
@@ -184,6 +189,8 @@ Agent
 </section></div>
   </div>
 </section>
+
+<HomeIntro />
 
 <section class="sec" id="record">
   <div class="wrap side">
