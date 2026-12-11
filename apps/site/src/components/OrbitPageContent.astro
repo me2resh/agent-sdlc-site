@@ -2,6 +2,7 @@
 // Render the existing route content into the approved shared page frame.
 // Parse HTML rather than matching nested markup; preserve all body nodes and IDs.
 import { currentSite } from '../lib/site';
+import { pageHeroHtml, pageIntro, pageIntroHtml } from '../lib/page-intros';
 import { ORBIT_SPEC_SOURCE } from '../../../../scripts/orbit-spec-source.mjs';
 import { parseFragment, serialize, serializeOuter, type DefaultTreeAdapterMap } from 'parse5';
 type Node = DefaultTreeAdapterMap['node'];
@@ -21,6 +22,8 @@ for (const node of descendants(fragment)) {
   if (href && href.value.startsWith('../')) href.value = new URL(href.value, `https://github.com/${ORBIT_SPEC_SOURCE.repo}/blob/${ORBIT_SPEC_SOURCE.ref}/docs/`).href;
 }
 let output = content;
+// Synced doc pages: the plain heading is the only h1. The synced h1 text moves into the eyebrow line (#92).
+const syncedTitle = pageIntro(siteKey, Astro.url.pathname)?.syncedTitle === true;
 const page = fragment.childNodes.find(node => hasClass(node, 'page'));
 if (!home && page && isElement(page)) {
   const heading = page.childNodes.find(node => isElement(node) && node.tagName === 'h1');
@@ -31,6 +34,33 @@ if (!home && page && isElement(page)) {
     const status = page.childNodes.filter(isElement).find(node => hasClass(node, 'status-row'));
     const headerNodes = new Set([heading, lede, eyebrow, path, status].filter(Boolean));
     page.childNodes = page.childNodes.filter(node => !headerNodes.has(node));
+    // The running example at the top of the body (#90). The plain heading and opening are in the hero.
+    page.childNodes = [...parseFragment(pageIntroHtml(siteKey, Astro.url.pathname)).childNodes, ...page.childNodes];
+    // Mark a wide body table (3 or more columns, or a cell that holds only long code) so that only it scrolls on phones (#92).
+    for (const table of descendants(page).filter(node => node.tagName === 'table')) {
+      const rows = descendants(table).filter(node => node.tagName === 'tr');
+      const columns = Math.max(0, ...rows.map(row => row.childNodes.filter(cell => isElement(cell) && (cell.tagName === 'td' || cell.tagName === 'th')).length));
+      const cellText = (node: Node): string => '#text' === node.nodeName ? (node as unknown as { value: string }).value : 'childNodes' in node ? node.childNodes.map(cellText).join('') : '';
+      const codeCell = descendants(table).some(cell => (cell.tagName === 'td' || cell.tagName === 'th') && (descendants(cell).some(node => node.tagName === 'pre') || (() => { const kids = cell.childNodes.filter(n => isElement(n) || cellText(n).trim()); return kids.length === 1 && isElement(kids[0]) && kids[0].tagName === 'code' && cellText(kids[0]).length > 24; })()));
+      if (columns < 3 && !codeCell) continue;
+      const cls = table.attrs.find(a => a.name === 'class');
+      if (cls) cls.value = `${cls.value} wide-table`; else table.attrs.push({ name: 'class', value: 'wide-table' });
+    }
+    // Give each bare body table (for example a synced Markdown table) the shared table frame (#92).
+    for (const table of descendants(page).filter(node => node.tagName === 'table')) {
+      let up: Node | null = table.parentNode as Node | null;
+      let wrapped = false;
+      while (up && isElement(up)) { if (hasClass(up, 'table-wrap')) { wrapped = true; break; } up = up.parentNode as Node | null; }
+      const parent = table.parentNode;
+      if (wrapped || !parent || !('childNodes' in parent)) continue;
+      const wrapper = parseFragment('<div class="table-wrap"></div>').childNodes[0] as Element;
+      parent.childNodes = parent.childNodes.map(node => node === table ? wrapper : node);
+      wrapper.parentNode = parent;
+      wrapper.childNodes = [table];
+      table.parentNode = wrapper;
+      const cls = table.attrs.find(a => a.name === 'class');
+      if (cls) cls.value = `${cls.value} small-table`; else table.attrs.push({ name: 'class', value: 'small-table' });
+    }
     const oldToc = descendants(page).find(node => hasClass(node, 'toc'));
     let links = oldToc ? descendants(oldToc).filter(node => node.tagName === 'a') : [];
     if (oldToc && oldToc.parentNode && 'childNodes' in oldToc.parentNode) oldToc.parentNode.childNodes = oldToc.parentNode.childNodes.filter(node => node !== oldToc);
@@ -44,7 +74,7 @@ if (!home && page && isElement(page)) {
       for (const node of descendants(page).filter(node => hasClass(node, 'card') || hasClass(node, 'card-grid'))) node.attrs = node.attrs.filter(a => a.name !== 'class');
     }
     const rail = links.length ? `<nav class="toc" aria-label="On this page"><span class="label">On this page</span><ol>${links.map(link => `<li><span aria-hidden="true" class="stn"></span>${serializeOuter(link)}</li>`).join('')}</ol></nav>` : '';
-    output = `<section class="product-head"><div class="wrap"><p class="crumb">${path ? serialize(path) : defaultCrumb}</p>${eyebrow ? `<p class="product-head__name">${specification ? `Specification <span class="tag">${serialize(eyebrow)}</span>` : serialize(eyebrow)}</p>` : ''}${serializeOuter(heading)}${lede ? `<p class="product-head__who">${serialize(lede)}</p>` : ''}${status ? `<div class="product-head__meta">${serialize(status)}</div>` : ''}</div></section><div class="wrap ${rail ? 'doc' : 'reading'}">${rail}<article class="prose legacy-content">${serialize(page)}</article></div>`;
+    output = `<section class="product-head"><div class="wrap"><p class="crumb">${path ? serialize(path) : defaultCrumb}</p>${eyebrow ? `<p class="product-head__name">${specification ? `Specification <span class="tag">${serialize(eyebrow)}</span>` : serialize(eyebrow)}${syncedTitle && isElement(heading) ? ` · ${serialize(heading)}` : ''}</p>` : ''}${pageHeroHtml(siteKey, Astro.url.pathname, serializeOuter(heading), lede ? serialize(lede) : '', syncedTitle && isElement(heading) ? attr(heading, 'id') ?? '' : '')}${status ? `<div class="product-head__meta">${serialize(status)}</div>` : ''}</div></section><div class="wrap ${rail ? 'doc' : 'reading'}">${rail}<article class="prose legacy-content">${serialize(page)}</article></div>`;
   }
 }
 ---

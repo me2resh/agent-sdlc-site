@@ -22,7 +22,7 @@ const structuredData = {
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   <section class="page">
     <h1>{headline}</h1>
-    <p class="lede">ORBIT is a planning and reconciliation specification for durable software intent and the next bounded execution change.</p>
+    <p class="lede">ORBIT is a specification for planning. It records the goal of the software and states the next bounded change.</p>
     <p>Spec-driven development (SDD) is a practice that uses an explicit specification of intended software behaviour to guide implementation and verification.</p>
     <div class="table-wrap">
       <table>
@@ -31,13 +31,13 @@ const structuredData = {
         <tbody>
           <tr><th scope="row">Intent</th><td>Specify what the software should do.</td><td>A Plan preserves intent, outcomes and acceptanceCriteria.</td></tr>
           <tr><th scope="row">Verification</th><td>Check implementation against the specification.</td><td>A Reconciliation assesses a Plan revision against a ProjectSnapshot, with evidence.</td></tr>
-          <tr><th scope="row">Next change</th><td>Use the specification to guide implementation work.</td><td>An ExecutionSlice bounds a change and records the provenance that justifies it.</td></tr>
+          <tr><th scope="row">Next change</th><td>Use the specification to guide implementation work.</td><td>An ExecutionSlice bounds a change. It records its provenance, which is the record of where the change comes from.</td></tr>
         </tbody>
       </table>
     </div>
     <h2>Where each fits</h2>
     <p>SDD fits work where intended behaviour needs an explicit description to guide implementation and verification. The practice does not prescribe one universal record format.</p>
-    <p>ORBIT fits work where durable intent needs reassessment as repository state changes. Its four portable resources are Plan, ProjectSnapshot, Reconciliation and ExecutionSlice. ORBIT v0.2 is a draft; the <a href="/specification">specification</a> and <a href="/schemas">schemas</a> define the contracts.</p>
+    <p>ORBIT fits work where durable intent (the goal that stays the same while the code changes) needs reassessment as repository state changes. Its four portable resources are Plan, ProjectSnapshot, Reconciliation and ExecutionSlice. ORBIT v0.2 is a draft; the <a href="/specification">specification</a> and <a href="/schemas">schemas</a> define the contracts.</p>
     <h2>Using them together</h2>
     <p>Use SDD to describe intended behaviour. As an adoption approach, express the intended results in a Plan using outcomes and acceptanceCriteria. Then do these steps:</p><ol><li>Observe the current repository state in a ProjectSnapshot.</li><li>Assess the Plan revision in a Reconciliation.</li><li>Derive the next bounded ExecutionSlice from that assessment.</li></ol>
     <p>The slice’s basedOn records planRevision, reconciliationId and repositories. Its contributesTo identifies the acceptanceCriteria that the slice contributes to. These records connect intended results, current evidence and the next change. The execution workflow does the work.</p>
