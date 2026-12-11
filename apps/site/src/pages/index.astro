@@ -56,7 +56,7 @@ const interop = `{\n  \"rel\": \"implements\",\n  \"type\": \"orbit.execution-sl
     <div class="cards cards--2">
       <section class="card card--std" style="--c:var(--accent-orbit)">
         <span class="std-name"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-18 16 16)"/><circle cx="26.5" cy="9" r="2.1" fill="currentColor"/></svg>ORBIT</span>
-        <span class="label">STANDARD</span><span class="label">Planning and Reconciliation Specification</span>
+        <span class="label">STANDARD</span><span class="label">Plans work and compares the plan with the code</span>
         <h2 class="card-heading">Keep execution aligned with durable outcomes.</h2>
         <p>Define intent and outcomes once. Reconcile them against the current project state. Create only the next bounded execution slice.</p>
         <a class="link" style="color:var(--c)" href="https://orbitspec.dev">Explore ORBIT →</a><p class="mono">orbitspec.dev</p>
@@ -78,11 +78,11 @@ const interop = `{\n  \"rel\": \"implements\",\n  \"type\": \"orbit.execution-sl
     <div class="side__text">
       <span class="label">HOW THEY WORK TOGETHER</span>
       <h2 class="h2">The standards are independent. You can use them together.</h2>
-      <p>ORBIT determines what work is justified next. AgDR records why an agent made a consequential technical decision during that work.</p>
+      <p>ORBIT determines what work is justified next. A Reconciliation compares the plan with the current code. AgDR records why an agent made a consequential technical decision during that work.</p>
       <p>Neither standard depends on the other.</p>
     </div>
     <div><ol class="chain">
-      <li><span class="stn is-on"></span><b>ORBIT Plan</b><span>Durable intent and outcomes</span></li>
+      <li><span class="stn is-on"></span><b>ORBIT Plan</b><span>The goal and its outcomes</span></li>
       <li><span class="stn is-on"></span><b>Reconciliation</b><span>Evidence against the current project state</span></li>
       <li><span class="stn is-on"></span><b>Execution Slice</b><span>The next bounded change</span></li>
       <li><span class="stn"></span><b>Agent</b><span>Writes the code and, when a choice is consequential, an AgDR</span></li>
@@ -110,7 +110,7 @@ Agent
       <span class="h">Transient</span><span class="h">Durable artefacts</span>
       <p><b>Conversation</b>Useful while the session is active, but not a durable engineering record.</p><p><b>ORBIT Plan</b>Preserves intended outcomes.</p>
       <p><b>Agent session</b>Ends when the run finishes or context resets.</p><p><b>AgDR</b>Preserves why an agent made a consequential technical decision.</p>
-      <p><b>Runtime prompt</b>Describes what the agent knew or was told at that moment.</p><p><b>Evidence and execution provenance</b>Can preserve what supported an assessment and which project state justified work.</p>
+      <p><b>Runtime prompt</b>Describes what the agent knew or was told at that moment.</p><p><b>Evidence and where the work comes from</b>Can preserve what supported an assessment and which project state justified work.</p>
     </div>
   </div>
 </section>

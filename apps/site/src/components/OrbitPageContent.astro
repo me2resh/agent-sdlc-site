@@ -2,7 +2,7 @@
 // Render the existing route content into the approved shared page frame.
 // Parse HTML rather than matching nested markup; preserve all body nodes and IDs.
 import { currentSite } from '../lib/site';
-import { pageHeroHtml, pageIntroHtml } from '../lib/page-intros';
+import { pageHeroHtml, pageIntro, pageIntroHtml } from '../lib/page-intros';
 import { ORBIT_SPEC_SOURCE } from '../../../../scripts/orbit-spec-source.mjs';
 import { parseFragment, serialize, serializeOuter, type DefaultTreeAdapterMap } from 'parse5';
 type Node = DefaultTreeAdapterMap['node'];
@@ -22,6 +22,8 @@ for (const node of descendants(fragment)) {
   if (href && href.value.startsWith('../')) href.value = new URL(href.value, `https://github.com/${ORBIT_SPEC_SOURCE.repo}/blob/${ORBIT_SPEC_SOURCE.ref}/docs/`).href;
 }
 let output = content;
+// Synced doc pages: the plain heading is the only h1. The synced h1 text moves into the eyebrow line (#92).
+const syncedTitle = pageIntro(siteKey, Astro.url.pathname)?.syncedTitle === true;
 const page = fragment.childNodes.find(node => hasClass(node, 'page'));
 if (!home && page && isElement(page)) {
   const heading = page.childNodes.find(node => isElement(node) && node.tagName === 'h1');
@@ -47,7 +49,7 @@ if (!home && page && isElement(page)) {
       for (const node of descendants(page).filter(node => hasClass(node, 'card') || hasClass(node, 'card-grid'))) node.attrs = node.attrs.filter(a => a.name !== 'class');
     }
     const rail = links.length ? `<nav class="toc" aria-label="On this page"><span class="label">On this page</span><ol>${links.map(link => `<li><span aria-hidden="true" class="stn"></span>${serializeOuter(link)}</li>`).join('')}</ol></nav>` : '';
-    output = `<section class="product-head"><div class="wrap"><p class="crumb">${path ? serialize(path) : defaultCrumb}</p>${eyebrow ? `<p class="product-head__name">${specification ? `Specification <span class="tag">${serialize(eyebrow)}</span>` : serialize(eyebrow)}</p>` : ''}${pageHeroHtml(siteKey, Astro.url.pathname, serializeOuter(heading), lede ? serialize(lede) : '')}${status ? `<div class="product-head__meta">${serialize(status)}</div>` : ''}</div></section><div class="wrap ${rail ? 'doc' : 'reading'}">${rail}<article class="prose legacy-content">${serialize(page)}</article></div>`;
+    output = `<section class="product-head"><div class="wrap"><p class="crumb">${path ? serialize(path) : defaultCrumb}</p>${eyebrow ? `<p class="product-head__name">${specification ? `Specification <span class="tag">${serialize(eyebrow)}</span>` : serialize(eyebrow)}${syncedTitle && isElement(heading) ? ` · ${serialize(heading)}` : ''}</p>` : ''}${pageHeroHtml(siteKey, Astro.url.pathname, serializeOuter(heading), lede ? serialize(lede) : '')}${status ? `<div class="product-head__meta">${serialize(status)}</div>` : ''}</div></section><div class="wrap ${rail ? 'doc' : 'reading'}">${rail}<article class="prose legacy-content">${serialize(page)}</article></div>`;
   }
 }
 ---

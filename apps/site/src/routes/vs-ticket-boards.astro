@@ -22,7 +22,7 @@ const structuredData = {
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <section class="page">
     <h1>{title}</h1>
-    <p class="lede">ORBIT is a planning and reconciliation specification for durable software intent and outcomes.</p>
+    <p class="lede">ORBIT is a specification for planning. It records the goal of the software and its outcomes.</p>
     <p>A ticket board is a view of tasks and their workflow status. A roadmap is a view of intended direction and priorities over time.</p>
     <div class="table-wrap"><table>
       <caption>Planning, tracking and evidence</caption>
@@ -36,7 +36,7 @@ const structuredData = {
     </table></div>
     <h2>Where each fits</h2>
     <p>A ticket board fits day-to-day coordination of tasks and workflow status. A roadmap fits communication about direction and priorities. Either can carry links to supporting evidence; neither practice alone prescribes ORBIT’s record structure.</p>
-    <p>ORBIT fits planning that keeps desired outcomes available across execution cycles. A Plan separates durable intent from disposable execution work. A Reconciliation connects acceptance criteria to evidence, and an ExecutionSlice carries the Plan revision, Reconciliation and repository provenance that justify a bounded change.</p>
+    <p>ORBIT fits planning that keeps desired outcomes available across execution cycles. A Plan separates durable intent (the goal that stays the same while the code changes) from disposable execution work. A Reconciliation connects acceptance criteria to evidence, and an ExecutionSlice carries the Plan revision, Reconciliation and repository provenance (the commits that the slice comes from) that justify a bounded change.</p>
     <p>Read the <a href="/specification">ORBIT v0.2 draft specification</a> and <a href="/schemas">resource schemas</a>, or return to the <a href="/">ORBIT home page</a>.</p>
     <h2>Using them together</h2>
     <p>Keep the intended direction visible on the roadmap and durable outcomes in the Plan. Then do these steps:</p><ol><li>Observe the project state.</li><li>Reconcile the project state against the Plan.</li><li>Derive the next justified ExecutionSlice.</li></ol><p>The execution host can create a ticket on the board from that slice.</p>
