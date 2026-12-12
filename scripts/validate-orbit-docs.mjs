@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'parse5';
 import { routes } from '../apps/site/src/lib/routes.ts';
 import { orbitDocs } from '../apps/site/src/lib/orbit-docs.ts';
+import { docsNav } from '../apps/site/src/lib/docs-nav.ts';
 import { ORBIT_SPEC_SOURCE } from './orbit-spec-source.mjs';
 const walk = node => [node, ...(node.childNodes ?? []).flatMap(walk)];
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
@@ -35,6 +36,32 @@ for (const route of pages) {
  const button = nodes.find(n => attr(n,'aria-controls') === 'orbit-contents');
  assert.equal(button.tagName,'button');assert.equal(attr(button,'aria-expanded'),'false');
  for (const link of nodes.filter(n => n.tagName === 'a' && attr(n,'href')?.startsWith('#') && n.parentNode?.tagName === 'li')) assert(nodes.some(n => attr(n,'id') === attr(link,'href').slice(1)), `${route.path}: missing section anchor`);
+}
+// agentsdlc.ai and agdr.dev use the same header and sidebar with their own docs menu (#94).
+for (const key of ['agentsdlc', 'agdr']) {
+ const { home, groups } = docsNav[key];
+ const sitePages = routes[key].filter(route => route.kind === 'page');
+ for (const route of sitePages) {
+  const nodes = walk(parse(readFileSync(new URL(`../apps/site/dist/${key}${route.path === '/' ? '' : route.path}/index.html`, import.meta.url), 'utf8')));
+  const nav = nodes.find(node => attr(node, 'class') === 'orbit-top');
+  assert(nav, `${key} ${route.path}: header menu`);
+  assert.deepEqual(nav.childNodes.filter(n => n.tagName).map(n => n.tagName === 'details' ? text(walk(n).find(c => c.tagName === 'summary')) : text(n)), ['Docs','GitHub','Agent SDLC family'], `${key} ${route.path}`);
+  assert.equal(attr(nav.childNodes.find(n => n.tagName === 'a'), 'href'), home, `${key} ${route.path}: Docs link`);
+  assert(!nodes.some(n => attr(n,'class') === 'fam'), `${key} ${route.path}: top family strip`);
+  const versionLine = nodes.some(n => attr(n,'class') === 'version' && /^AgDR \S+ · Published$/.test(text(n)));
+  assert.equal(versionLine, key === 'agdr' && (route.path === '/' || route.path === '/specification'), `${key} ${route.path}: version line`);
+  assert.equal(text(nodes.find(n => attr(n,'class') === 'brand-name')), { agentsdlc: 'Agent SDLC', agdr: 'AgDR' }[key], `${key} ${route.path}: brand text`);
+  if (key === 'agdr' && route.path !== '/' && route.path !== '/specification') {
+   for (const eyebrow of nodes.filter(n => attr(n,'class') === 'product-head__name')) assert(!/AgDR \d/.test(text(eyebrow)), `${key} ${route.path}: version in the eyebrow`);
+  }
+  if (route.path === '/') continue;
+  const sidebar = nodes.find(n => attr(n,'id') === 'orbit-contents');
+  assert(sidebar, `${key} ${route.path}: sidebar`);
+  assert.deepEqual(walk(sidebar).filter(n => n.tagName === 'h2').map(text), Object.keys(groups), `${key} ${route.path}: sidebar groups`);
+  assert.deepEqual(walk(sidebar).filter(n => n.tagName === 'a').map(n => [text(n), attr(n,'href')]), Object.values(groups).flat(), `${key} ${route.path}: sidebar items`);
+  assert(walk(sidebar).some(n => attr(n,'href') === route.path && attr(n,'aria-current') === 'page'), `${key} ${route.path}: current page in the sidebar`);
+ }
+ console.log(`${key} docs validation passed: ${sitePages.length} pages, menu, no top strip, version line, sidebar groups and current page`);
 }
 // Preserve the owner-approved installation routes and the status prerequisite.
 const quickStart = walk(parse(readFileSync(new URL('../apps/site/dist/orbit/quick-start/index.html', import.meta.url), 'utf8')));

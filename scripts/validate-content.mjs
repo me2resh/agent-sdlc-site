@@ -36,7 +36,7 @@ for (const site of ['agentsdlc', 'orbit', 'agdr']) {
   }
 }
 
-// Every built AgDR page shows the current version from
+// Each listed AgDR page names only the current version from
 // apps/site/src/lib/agdr-changelog.ts. readCurrentAgdrVersion() re-derives
 // that version from CHANGELOG.md; check-agdr-changelog-version.mjs proves
 // that the module renders the same value. See GH-22.
@@ -44,17 +44,19 @@ const agdrVersion = readCurrentAgdrVersion(root);
 const agdrPages = {
   'index.html': `AgDR ${agdrVersion} · OPEN STANDARD`,
   'specification/index.html': `Current specification source · AgDR ${agdrVersion} + unreleased additions`,
-  'quick-start/index.html': `AgDR ${agdrVersion} · Published`,
-  'conformance/index.html': `AgDR ${agdrVersion} · Published`,
+  // #94: the version line shows on the home and specification pages only.
+  // These pages show no version line, but any AgDR version they name must be current.
+  'quick-start/index.html': null,
+  'conformance/index.html': null,
   'changelog/index.html': `current published version is ${agdrVersion}.`,
-  'schema/index.html': `Current specification source · AgDR ${agdrVersion} + unreleased additions`,
+  'schema/index.html': null,
   'llms.txt': `Version ${agdrVersion} is published.`
 };
 for (const [page, expected] of Object.entries(agdrPages)) {
   const file = join(root, 'apps/site/dist/agdr', page);
   if (!existsSync(file)) throw new Error(`Missing AgDR build output: ${file}`);
   const html = readFileSync(file, 'utf8');
-  if (!html.includes(expected)) throw new Error(`AgDR page ${page} does not show the current version (expected "${expected}")`);
+  if (expected !== null && !html.includes(expected)) throw new Error(`AgDR page ${page} does not show the current version (expected "${expected}")`);
   // The changelog page lists every release, so older versions are correct there.
   if (page === 'changelog/index.html') continue;
   for (const match of html.matchAll(/\bAgDR[\s-]*v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)/g)) {
@@ -138,4 +140,4 @@ for (const fact of ['/agent-decision-record:decide', '$CODEX_HOME/skills/agdr-de
   if (!agdrIntegrations.includes(fact)) throw new Error(`AgDR integrations page is missing ${fact}`);
 }
 
-console.log(`content validation passed: schemas parse, no page source hard-codes an AgDR version, every AgDR page shows AgDR ${agdrVersion}, and section 9 is present and marked unreleased`);
+console.log(`content validation passed: schemas parse, no page source hard-codes an AgDR version, listed AgDR pages name only AgDR ${agdrVersion}, and section 9 is present and marked unreleased`);

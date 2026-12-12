@@ -60,7 +60,7 @@ Do not read the rule files whole. Apply the rules that match the change.
 - Keep `pendingTargets` current. The validator rejects unused entries and entries whose targets now exist.
 - Use `edgeFileExtensions` to classify files. A version such as `/spec/1.2.0` is a page. The edge implementation lives outside this repository.
 - Regenerate brand assets with `node scripts/generate-brand-assets.mjs` after a token, mark, site name, or kicker change. The build rejects stale source hashes. The generator comment requires Node 23.6 or later and `sharp`; CI does not run it.
-- The design-system README describes the superseded font design. Use the accepted December alignment record and current tokens. ORBIT uses its own layout.
+- The design-system README describes the superseded font design. Use the accepted December alignment record and current tokens. All three sites use the ORBIT docs layout. Each site's docs menu is in `apps/site/src/lib/docs-nav.ts`.
 - Some design records describe future version pages and stores. Check current code and workflows before using those descriptions as implementation facts.
 - Production writes redirects once after all three site deploys. Parallel store writes conflict on ETags. The store API uses `us-east-1`.
 - Keep production concurrency at workflow scope with cancellation disabled. A manual rerun of an old run can still publish old code.

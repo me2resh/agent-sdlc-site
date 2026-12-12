@@ -43,7 +43,7 @@ h2[id], section[id] { scroll-margin-top: calc(var(--hdr) + 1rem); }
 .legacy-content .interop-node span { font: 500 .6875rem/1.2 var(--mono); text-transform: uppercase; color: var(--ink-3); }
 .legacy-content .interop-arrow, .legacy-content .interop-node { animation: none; }
 .product-head__meta .status { border-color: var(--line-2); border-radius: 3px; font: 500 .6875rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
-.orbit-site .hdr__bar { gap: 1rem; }
+.docs-site .hdr__bar { gap: 1rem; }
 .orbit-site .primary-nav { gap: clamp(.5rem, 1vw, 1.5rem); font-size: clamp(.75rem, 1.05vw, .9375rem); min-width: 0; }
 @media (min-width: 900px) and (max-width: 1100px) {
   .hdr__bar { padding-inline: 22px; gap: 1rem; }
@@ -95,3 +95,11 @@ h2[id], section[id] { scroll-margin-top: calc(var(--hdr) + 1rem); }
 
 /* Body headings (#92): a smaller gap below than above, so a heading never touches the content under it. */
 .legacy-content :is(h2, h3) { margin-bottom: .75rem; }
+/* A long eyebrow tag (the AgDR specification source line) wraps on phones instead of widening the page (#94). */
+@media (max-width: 899px) { .product-head__name .tag { white-space: normal; max-width: 100%; } }
+/* The Contents button keeps a gap above the open sidebar list (#94). The closed state does not change. */
+.contents-button[aria-expanded="true"] { margin-bottom: .75rem; }
+/* "Agent SDLC" is too wide for a one-row header on phones. Below 480px only the mark shows; screen readers still read the name (#94). */
+@media (max-width: 479px) { .agentsdlc-site .brand-name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; } }
+/* The link under the hero buttons keeps the same space as the other hero lines (#94). */
+.hero .keys + p { margin-top: 1.25rem; }
