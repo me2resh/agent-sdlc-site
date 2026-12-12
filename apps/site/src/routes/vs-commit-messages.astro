@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
-import { canonicalUrl, pageHead } from '../lib/seo';
+import { canonicalUrl, pageHead, publisherId } from '../lib/seo';
 const title = 'Decision records compared with commit messages, PR descriptions and agent logs';
 const { description } = pageHead('agdr', '/vs-commit-messages');
 const url = canonicalUrl('agdr', '/vs-commit-messages');
@@ -13,7 +13,7 @@ const faq = [
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'TechArticle', headline: title, description, datePublished: '2026-12-05', dateModified: '2026-12-05', author: { '@type': 'Person', name: 'Ahmed Mohamed', url: 'https://me2resh.com' }, publisher: { '@type': 'Organization', name: 'ApexScript Ltd', url: 'https://apexscript.com' }, about: ['Decision records', 'Commit messages', 'PR descriptions', 'Agent logs'], url },
+    { '@type': 'TechArticle', headline: title, description, datePublished: '2026-12-05', dateModified: '2026-12-05', author: { '@type': 'Person', name: 'Ahmed Mohamed', url: 'https://me2resh.com' }, publisher: { '@id': publisherId }, about: ['Decision records', 'Commit messages', 'PR descriptions', 'Agent logs'], url },
     { '@type': 'FAQPage', mainEntity: faq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }
   ]
 };

@@ -125,9 +125,9 @@ const siteFiles: readonly Route[] = [
 ];
 
 // The short interoperability page on ORBIT and AgDR. agentsdlc.ai owns the
-// profile (#25, PR #28). The page stays until the edge layer is live (Q12).
-// Each copy has its own description. The canonical URL still points at agentsdlc.ai.
-const interoperabilityShort = (description: string): Route => titled('/interoperability', 'overview', 'pages/interoperability.astro', 'Interoperability', description, { canonicalOwner: 'agentsdlc' });
+// profile (#25, PR #28) and the short page links to it. The short page has
+// its own content, so it is self-canonical and in its site's sitemap (#96).
+const interoperabilityShort = (description: string): Route => titled('/interoperability', 'overview', 'pages/interoperability.astro', 'Interoperability', description);
 
 const orbitExamples: readonly [string, readonly string[]][] = [
   ['plan', ['minimal', 'customer-sso']],
@@ -174,7 +174,7 @@ export const routes: Record<SiteKey, readonly Route[]> = {
     titled('/integrations', 'specification', 'routes/orbit-doc.astro', 'Adapter contract', 'An adapter connects a coding harness to the ORBIT CLI. The adapter must expose the required operations.'),
     titled('/revising-a-criterion', 'specification', 'routes/orbit-doc.astro', 'Revising a criterion', 'When a change to an acceptance criterion needs a new Plan revision, and how to keep that history clear.'),
     titled('/cross-outcome-slices', 'specification', 'routes/orbit-doc.astro', 'Cross-outcome slices', 'How one ORBIT 0.2 Execution Slice can contribute to acceptance criteria from more than one outcome.'),
-    page('/', 'overview', 'pages/index.astro', 'A portable specification for expressing durable software intent and reconciling it against the current project state before work is created.', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
+    page('/', 'overview', 'pages/index.astro', 'ORBIT is a set of record formats for the plan of a software project. A Reconciliation compares the Plan with the current code. An Execution Slice states only the next change.', menus(nav('ORBIT', 1, 'agentsdlc'), footer('ORBIT', 6, 'agentsdlc'), footer('ORBIT', 6, 'agdr'))),
     titled('/concepts', 'overview', 'routes/concepts.astro', 'Concepts', 'ORBIT separates durable intent, observed project state, reconciliation, and the next bounded change.', menus(nav('Concepts', 1))),
     titled('/quick-start', 'quick-start', 'routes/quick-start.astro', 'Quick Start', 'Write one ORBIT Plan. Observe the project. Reconcile the Plan. Produce one slice.'),
     titled('/specification', 'specification', 'routes/specification.astro', 'Specification', 'The ORBIT draft defines the Plan, Project Snapshot, Reconciliation, and Execution Slice.', menus(nav('Specification', 2))),

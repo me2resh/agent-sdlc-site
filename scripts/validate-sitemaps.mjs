@@ -14,7 +14,10 @@
 //     a file they name is missing from the build,
 //   - a page title or meta description differs from the route registry, or
 //     two built pages share one (GH-52),
-//   - JSON-LD is missing, does not parse, or has no WebSite and Organization,
+//   - JSON-LD is missing or does not parse, a page has no WebSite or no
+//     ApexScript Ltd publisher node, another Organization node exists, a
+//     publisher is not the ApexScript Ltd @id, or an @id reference has no
+//     node on the page (#96),
 //   - twitter:site is present for a site with no account, or absent for a
 //     site that has one,
 //   - robots.txt names a different sitemap,
@@ -31,7 +34,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { routes } from '../apps/site/src/lib/routes.ts';
-import { documentTitle, sites, twitterSite } from '../apps/site/src/lib/site.ts';
+import { documentTitle, publisherNode, sites, twitterSite } from '../apps/site/src/lib/site.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'apps/site/dist');
@@ -216,15 +219,27 @@ for (const key of SITES) {
       }
       const graph = data && Array.isArray(data['@graph']) ? data['@graph'] : [];
       const types = graph.map(node => node && node['@type']);
-      if (types.filter(type => type === 'WebSite').length !== 1 || types.filter(type => type === 'Organization').length !== 1) problems.push(`${where}: expected exactly one WebSite and Organization`);
-      const website = graph.find(node => node && node['@type'] === 'WebSite');
-      const organization = graph.find(node => node && node['@type'] === 'Organization');
       const siteUrl = `${origins[key]}/`;
+      const websites = graph.filter(node => node && node['@type'] === 'WebSite');
+      const organizations = graph.filter(node => node && node['@type'] === 'Organization');
+      const website = websites[0];
       if (data?.['@context'] !== 'https://schema.org') problems.push(`${where}: JSON-LD @context is not https://schema.org`);
-      if (!website || !organization) problems.push(`${where}: JSON-LD graph has ${types.join(', ') || 'no types'}, expected WebSite and Organization`);
+      if (websites.length !== 1) problems.push(`${where}: JSON-LD graph has ${types.join(', ') || 'no types'}, expected exactly one WebSite`);
       if (website && (website.name !== sites[key].name || website.url !== siteUrl)) problems.push(`${where}: WebSite JSON-LD name or url does not match ${sites[key].name} ${siteUrl}`);
-      if (organization && (organization.name !== sites[key].name || organization.url !== siteUrl)) problems.push(`${where}: Organization JSON-LD name or url does not match ${sites[key].name} ${siteUrl}`);
-      if (website && organization && website.publisher?.['@id'] !== organization['@id']) problems.push(`${where}: WebSite publisher does not point at the Organization`);
+      // One publisher (#96): a standard is not an Organization.
+      if (organizations.length !== 1 || organizations[0]['@id'] !== publisherNode['@id'] || organizations[0].name !== publisherNode.name || organizations[0].url !== publisherNode.url) problems.push(`${where}: expected one Organization, ${publisherNode.name} at ${publisherNode['@id']}; found ${JSON.stringify(organizations.map(node => node.name))}`);
+      const ids = new Set(graph.map(node => node && node['@id']).filter(Boolean));
+      const refs = [];
+      const visit = (value, field) => {
+        if (Array.isArray(value)) { value.forEach(item => visit(item, field)); return; }
+        if (!value || typeof value !== 'object') return;
+        if (field === 'publisher' && value['@id'] !== publisherNode['@id']) problems.push(`${where}: publisher is ${JSON.stringify(value)}, expected {"@id":"${publisherNode['@id']}"}`);
+        if (field && value['@id'] && Object.keys(value).length === 1) refs.push(value['@id']);
+        for (const [name, child] of Object.entries(value)) visit(child, name);
+      };
+      graph.forEach(node => visit(node, null));
+      if (website && !website.publisher) problems.push(`${where}: WebSite has no publisher`);
+      for (const ref of refs) if (!ids.has(ref)) problems.push(`${where}: JSON-LD @id reference ${ref} has no node on the page`);
     }
   }
 
@@ -243,5 +258,5 @@ if (problems.length > 0) {
 }
 const urlCount = SITES.reduce((sum, key) => sum + sitemaps[key].size, 0);
 console.log(
-  `sitemap validation passed: ${pageCount} built pages and ${urlCount} sitemap URLs agree on 3 sites; ${stubCount} redirect stubs are skipped and not in a sitemap; canonical URLs use the registry domains and no trailing slash; favicon, og:image, and Twitter Card tags are present; each page has its own title and description and valid WebSite and Organization JSON-LD`
+  `sitemap validation passed: ${pageCount} built pages and ${urlCount} sitemap URLs agree on 3 sites; ${stubCount} redirect stubs are skipped and not in a sitemap; canonical URLs use the registry domains and no trailing slash; favicon, og:image, and Twitter Card tags are present; each page has its own title and description and valid WebSite JSON-LD with the one ApexScript Ltd publisher`
 );

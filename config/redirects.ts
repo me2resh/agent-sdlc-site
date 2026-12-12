@@ -67,7 +67,8 @@ const orbitSchemaFiles: readonly Redirect[] = [
 
 /** The AgDR files that other sites served as "Not found" (design #18 section 4.2). */
 const agdrSoftFiles: readonly Redirect[] = [
-  { from: '/agdr-spec.md', to: `${AGDR}/spec/1.2.0/spec.md`, code: 301, reason: 'Soft-404 file (#31). PR 4 serves the target.' },
+  // 302 until agdr.dev serves a versioned spec file. Then point it there (#96).
+  { from: '/agdr-spec.md', to: `${AGDR}/agdr-spec.md`, code: 302, reason: 'Soft-404 file (#31). agdr.dev serves the target.' },
   { from: '/schema/agdr.schema.json', to: `${AGDR}/schema/agdr/v1.2.json`, code: 301, reason: 'Soft-404 file (#31). agdr.dev serves the target.' },
   { from: '/schema/agdr-json.schema.json', to: `${AGDR}/schema/agdr-json/draft.json`, code: 301, reason: 'Soft-404 file (#31). agdr.dev serves the target.' }
 ];
@@ -109,9 +110,7 @@ export const redirects: Record<StandardKey, readonly Redirect[]> = {
  * adds it. Until that PR merges, a redirect to one of these URLs leads to a
  * 404 at the edge (design #18, PR 2b row).
  */
-export const pendingTargets: Readonly<Record<string, string>> = {
-  [`${AGDR}/spec/1.2.0/spec.md`]: 'PR 4'
-};
+export const pendingTargets: Readonly<Record<string, string>> = {};
 
 /**
  * File extensions that the edge function serves as files (design #18 section

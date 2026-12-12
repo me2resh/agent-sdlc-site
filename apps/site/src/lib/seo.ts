@@ -11,10 +11,10 @@
 // module has no route list of its own. Page titles and descriptions live
 // on that registry too. The home page omits `title` and uses
 // "{site name} — {kicker}". Every other page uses "{title} — {site name}".
-import { documentTitle, sites, twitterSite, type SiteKey } from './site';
+import { documentTitle, publisherId, publisherNode, sites, twitterSite, type SiteKey } from './site';
 import { routes } from './routes';
 
-export { documentTitle, twitterSite };
+export { documentTitle, publisherId, publisherNode, twitterSite };
 
 /** The path in the one URL form: no trailing slash, except "/". */
 export function canonicalPath(pathname: string): string {
@@ -41,8 +41,8 @@ function ownersOf(key: SiteKey): Readonly<Record<string, SiteKey>> {
  * the copy. Do not combine the two.
  *
  * Since #31 a site builds only the pages that the route registry assigns to
- * it. The one remaining entry is the short /interoperability page on ORBIT
- * and AgDR (#25). It goes away when that page becomes a 301 (design #18, Q12).
+ * it. Since #96 no route has a canonical owner: the short /interoperability
+ * page on ORBIT and AgDR has different content, so it is self-canonical.
  */
 export const canonicalOwner: Record<SiteKey, Readonly<Record<string, SiteKey>>> = {
   agentsdlc: ownersOf('agentsdlc'),
@@ -80,34 +80,36 @@ export function pageHead(key: SiteKey, pathname: string): { label?: string; titl
 }
 
 /**
- * WebSite and Organization JSON-LD for the site that serves the page.
- * The same graph is on every page of that site. `<` is escaped so the
- * JSON can sit inside a script element.
+ * JSON-LD for the site that serves the page: the WebSite, its publisher, and
+ * for ORBIT and AgDR a SoftwareSourceCode node for the standard and its
+ * source repository. The same graph is on every page of that site. `<` is
+ * escaped so the JSON can sit inside a script element.
  */
 export function structuredData(key: SiteKey): string {
   const site = sites[key];
   const url = `${site.canonicalUrl}/`;
-  const websiteId = `${url}#website`;
-  const organizationId = `${url}#organization`;
+  const publisher = { '@id': publisherId };
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': websiteId,
+        '@id': `${url}#website`,
         name: site.name,
         url,
         description: site.description,
-        publisher: { '@id': organizationId }
+        publisher
       },
-      {
-        '@type': 'Organization',
-        '@id': organizationId,
+      publisherNode,
+      ...(key === 'agentsdlc' ? [] : [{
+        '@type': 'SoftwareSourceCode',
+        '@id': `${url}#standard`,
         name: site.name,
-        url,
         description: site.description,
-        sameAs: [site.sourceRepo]
-      }
+        url,
+        codeRepository: site.sourceRepo,
+        publisher
+      }])
     ]
   };
   return JSON.stringify(graph).replace(/</g, '\\u003c');
