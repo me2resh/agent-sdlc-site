@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
-import { canonicalUrl, pageHead } from '../lib/seo';
+import { canonicalUrl, pageHead, publisherId } from '../lib/seo';
 const headline = 'ORBIT and spec-driven development (SDD)';
 const { description } = pageHead('orbit', '/vs-spec-driven-development');
 const url = canonicalUrl('orbit', '/vs-spec-driven-development');
@@ -13,7 +13,7 @@ const faq = [
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'TechArticle', headline, description, datePublished: '2026-12-05', dateModified: '2026-12-05', author: { '@type': 'Person', name: 'Ahmed Mohamed', url: 'https://me2resh.com' }, publisher: { '@type': 'Organization', name: 'ApexScript Ltd', url: 'https://apexscript.com' }, about: [{ '@type': 'Thing', name: 'ORBIT' }, { '@type': 'Thing', name: 'Spec-driven development' }], url },
+    { '@type': 'TechArticle', headline, description, datePublished: '2026-12-05', dateModified: '2026-12-05', author: { '@type': 'Person', name: 'Ahmed Mohamed', url: 'https://me2resh.com' }, publisher: { '@id': publisherId }, about: [{ '@type': 'Thing', name: 'ORBIT' }, { '@type': 'Thing', name: 'Spec-driven development' }], url },
     { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }
   ]
 };

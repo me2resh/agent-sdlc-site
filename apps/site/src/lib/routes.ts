@@ -125,9 +125,9 @@ const siteFiles: readonly Route[] = [
 ];
 
 // The short interoperability page on ORBIT and AgDR. agentsdlc.ai owns the
-// profile (#25, PR #28). The page stays until the edge layer is live (Q12).
-// Each copy has its own description. The canonical URL still points at agentsdlc.ai.
-const interoperabilityShort = (description: string): Route => titled('/interoperability', 'overview', 'pages/interoperability.astro', 'Interoperability', description, { canonicalOwner: 'agentsdlc' });
+// profile (#25, PR #28) and the short page links to it. The short page has
+// its own content, so it is self-canonical and in its site's sitemap (#96).
+const interoperabilityShort = (description: string): Route => titled('/interoperability', 'overview', 'pages/interoperability.astro', 'Interoperability', description);
 
 const orbitExamples: readonly [string, readonly string[]][] = [
   ['plan', ['minimal', 'customer-sso']],

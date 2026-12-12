@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/StandardLayout.astro';
-import { canonicalUrl, pageHead } from '../lib/seo';
+import { canonicalUrl, pageHead, publisherId } from '../lib/seo';
 const title = 'ORBIT and ticket boards or roadmaps';
 const { description } = pageHead('orbit', '/vs-ticket-boards');
 const url = canonicalUrl('orbit', '/vs-ticket-boards');
@@ -13,7 +13,7 @@ const faq = [
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'TechArticle', headline: title, description, datePublished: '2026-12-05', dateModified: '2026-12-05', author: { '@type': 'Person', name: 'Ahmed Mohamed', url: 'https://me2resh.com' }, publisher: { '@type': 'Organization', name: 'ApexScript Ltd', url: 'https://apexscript.com' }, about: ['ORBIT', 'Ticket boards', 'Roadmaps'], url },
+    { '@type': 'TechArticle', headline: title, description, datePublished: '2026-12-05', dateModified: '2026-12-05', author: { '@type': 'Person', name: 'Ahmed Mohamed', url: 'https://me2resh.com' }, publisher: { '@id': publisherId }, about: ['ORBIT', 'Ticket boards', 'Roadmaps'], url },
     { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }
   ]
 };

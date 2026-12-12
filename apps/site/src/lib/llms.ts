@@ -25,12 +25,41 @@ export function llmsDocument(key: SiteKey): string {
   return `${llmsBody(key).replace(/\n*$/, '\n')}${llmCredit}`;
 }
 
+/** One synced file for llms-full.txt: its path in the source repository and its text. */
+export interface SyncedFile {
+  readonly source: string;
+  readonly text: string;
+}
+
+/** A block of synced files from one source repository at one pinned commit. */
+export interface SyncedSource {
+  readonly title: string;
+  readonly repo: string;
+  readonly ref: string;
+  readonly files: readonly SyncedFile[];
+}
+
 /**
- * llms.txt plus the site's full specification text, when this repository
- * vendors one. The Credit block stays at the end.
+ * The full text of one source block. Each file starts with a heading that
+ * names its path and its source URL at the pinned commit. A JSON file goes
+ * in a fenced code block.
  */
-export function llmsFullDocument(key: SiteKey, specification: string | null): string {
+export function syncedText({ title, repo, ref, files }: SyncedSource): string {
+  const parts = files.map(({ source, text }) => {
+    const body = text.replace(/^\n+/, '').replace(/\n*$/, '\n');
+    const content = source.endsWith('.json') ? `\`\`\`json\n${body}\`\`\`\n` : body;
+    return `## File: ${source}\n\nSource: https://github.com/${repo}/blob/${ref}/${source}\n\n${content}`;
+  });
+  return `# ${title}\n\nThe text below is copied at build time from ${repo} at commit ${ref.slice(0, 12)}.\n\n${parts.join('\n')}`;
+}
+
+/**
+ * llms.txt plus the full text of the synced specification and docs copies
+ * (#96). The build makes the text from the vendored files, so nobody copies
+ * it by hand. The Credit block stays at the end.
+ */
+export function llmsFullDocument(key: SiteKey, sources: readonly string[]): string {
   const summary = llmsBody(key).replace(/\n*$/, '\n');
-  const spec = specification ? `\n${specification.replace(/^\n+/, '').replace(/\n*$/, '\n')}` : '';
-  return `${summary}${spec}${llmCredit}`;
+  const full = sources.map(text => `\n${text.replace(/^\n+/, '').replace(/\n*$/, '\n')}`).join('');
+  return `${summary}${full}${llmCredit}`;
 }

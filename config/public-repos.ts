@@ -8,6 +8,8 @@ export const publicGitHubRepos: readonly string[] = [
   'me2resh/agent-sdlc-site',
   'me2resh/orbit-spec',
   'me2resh/agent-decision-record',
+  // The maintainer answer on the agentsdlc.ai governance page (#96).
+  'me2resh/apexyard',
   // The Archivo font's source, named in its OFL licence file (#57).
   'omnibus-type/archivo'
 ];

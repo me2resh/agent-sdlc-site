@@ -123,9 +123,18 @@ if (!orbitHome.includes(orbitVersionBanner)) throw new Error('ORBIT layout banne
 const agdrFull = readFileSync(join(root, 'apps/site/dist/agdr/llms-full.txt'), 'utf8');
 if (!agdrFull.includes('## 9. JSON serialization')) throw new Error('agdr/llms-full.txt is missing the specification text');
 if (!agdrFull.includes('> **Note from agdr.dev:** Unreleased.')) throw new Error('agdr/llms-full.txt is missing the unreleased notice');
+// orbitspec.dev and agentsdlc.ai get the synced full text (#96). ORBIT has
+// only its own docs and schemas. agentsdlc.ai has the text of both standards.
 for (const site of ['agentsdlc', 'orbit']) {
   const full = readFileSync(join(root, 'apps/site/dist', site, 'llms-full.txt'), 'utf8');
-  if (full.includes('## 9. JSON serialization')) throw new Error(`${site}/llms-full.txt includes the AgDR specification`);
+  const summary = readFileSync(join(root, 'apps/site/dist', site, 'llms.txt'), 'utf8');
+  if (full.length <= summary.length) throw new Error(`${site}/llms-full.txt is not larger than llms.txt`);
+  for (const fact of ['# ORBIT adapter contract', '# Cross-outcome Execution Slices', '# Revising a criterion', '## File: schema/plan.schema.json', '## File: schema/execution-slice.schema.json']) {
+    if (!full.includes(fact)) throw new Error(`${site}/llms-full.txt is missing the synced ORBIT text: ${fact}`);
+  }
+  const hasAgdr = full.includes('## 9. JSON serialization') && full.includes('> **Note from agdr.dev:** Unreleased.');
+  if (site === 'orbit' && full.includes('## 9. JSON serialization')) throw new Error('orbit/llms-full.txt includes the AgDR specification');
+  if (site === 'agentsdlc' && !hasAgdr) throw new Error('agentsdlc/llms-full.txt is missing the AgDR specification or its unreleased notice');
 }
 
 for (const output of [agdrBuild, agdrSpecMdBuild, readFileSync(join(root, 'apps/site/dist/agdr/schema/index.html'), 'utf8')]) {

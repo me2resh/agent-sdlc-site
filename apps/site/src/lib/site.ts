@@ -4,6 +4,13 @@ export const sites = {
   agdr: { name: 'AgDR', kicker: 'Agent Decision Record', canonicalUrl: 'https://agdr.dev', description: 'A durable record of a consequential technical decision made by an AI agent.', sourceRepo: 'https://github.com/me2resh/agent-decision-record' }
 } as const;
 export type SiteKey = keyof typeof sites;
+
+/**
+ * The one publisher of the three sites: ApexScript Ltd (#96). A standard is
+ * not an Organization. Every `publisher` value on every page is this `@id`.
+ */
+export const publisherId = 'https://apexscript.com/#organization';
+export const publisherNode = { '@type': 'Organization', '@id': publisherId, name: 'ApexScript Ltd', url: 'https://apexscript.com/' } as const;
 export function currentSite(key?: string): SiteKey { return key === 'orbit' || key === 'agdr' ? key : 'agentsdlc'; }
 
 /**

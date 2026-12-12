@@ -6,6 +6,9 @@ import '@agent-sdlc/design-system/tokens.css';
 import '../styles/legacy.css';
 import '../styles/alignment.css';
 import '../styles/content.css';
+// Docs layout CSS. It loads in the head, after the other style files, so the
+// first paint has the final layout (#96).
+import '../styles/docs-layout.css';
 import OrbitPageContent from '../components/OrbitPageContent.astro';
 import LegacyPageContent from '../components/PageContent.astro';
 import OrbitContents from '../components/OrbitContents.astro';
@@ -77,6 +80,8 @@ const marks: Record<typeof key, string> = {
     } catch (err) { saved = null; }
     var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+    /* Set the js class before first paint. The layout CSS reads it (#96). */
+    root.classList.add('js');
   })();
 </script>
 <slot name="head" />
@@ -107,41 +112,8 @@ const marks: Record<typeof key, string> = {
   });
 </script>
 
-<style is:inline>
-.orbit-top { display:flex; align-items:center; gap:1.3rem; margin-left:auto; font-weight:600; }
-.orbit-top a { text-decoration:none; }
-.family-switcher { position:relative; }
-.family-switcher summary { cursor:pointer; }
-.family-switcher > div { position:absolute; right:0; z-index:30; min-width:13rem; padding:1rem; background:var(--card); border:1px solid var(--line); border-radius:var(--r-card); }
-.family-switcher a { display:block; padding:.5rem; }
-.orbit-docs { display:grid; grid-template-columns:16rem minmax(0,1fr); max-width:1600px; margin:auto; }
-.orbit-document { min-width:0; }
-.orbit-docs .doc { grid-template-columns:minmax(0,1fr) 11rem; gap:2rem; }
-.orbit-docs .toc { grid-column:2; grid-row:1; }
-.orbit-docs .prose { grid-column:1; grid-row:1; }
-.orbit-contents { position:sticky; top:var(--hdr); align-self:start; max-height:calc(100dvh - var(--hdr)); overflow-y:auto; padding:1.25rem 1rem; border-right:1px solid var(--line); }
-.orbit-contents nav { display:flex; flex-direction:column; gap:1.1rem; margin:0; }
-.orbit-contents section { min-width:0; }
-.orbit-contents h2 { margin:0 0 .4rem; font:500 .6875rem/1.2 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); }
-.orbit-contents a { display:block; padding:.35rem .5rem; text-decoration:none; font-size:.9rem; line-height:1.4; }
-.orbit-contents a[data-current-section=true] { color:var(--accent); font-weight:700; border-left:3px solid var(--accent); }
-.orbit-contents a[aria-current=page] { color:var(--accent); font-weight:700; }
-.orbit-contents p { font-size:.85rem; color:var(--ink-2); }
-.contents-button { display:none; }
-.docs-site pre { max-width:100%; overflow:auto; }
-.docs-site table { display:block; max-width:100%; overflow:auto; }
-.docs-site .prose { overflow-wrap:anywhere; }
-@media(max-width:1100px) { .orbit-docs .doc { grid-template-columns:minmax(0,1fr); } .orbit-docs .toc { grid-column:1; grid-row:1; position:static; } .orbit-docs .prose { grid-row:2; } }
-@media(max-width:899px) {
- .orbit-top { gap:.65rem; font-size:.75rem; flex-wrap:wrap; } .docs-site .hdr__bar { gap:.5rem; } .docs-site .brand { font-size:1rem; } .docs-site .theme-toggle { width:30px; }
- .orbit-docs { display:block; } .orbit-contents { position:static; max-height:none; overflow:visible; padding:1rem var(--gutter); border-right:0; border-bottom:1px solid var(--line); }
- .js .contents-button { display:block; padding:.6rem 1rem; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:var(--r-btn); font:inherit; }
- .orbit-contents nav { position:static; max-height:none; } .orbit-contents.is-enhanced nav[hidden] { display:none; }
-}
-</style>
 <script is:inline>
 (() => {
- document.documentElement.classList.add('js');
  const contents = document.querySelector('aside.orbit-contents');
  const button = document.querySelector('button.contents-button');
  const nav = document.getElementById('orbit-contents');
