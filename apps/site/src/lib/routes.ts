@@ -106,6 +106,7 @@ const menus = (...entries: MenuEntry[]): Partial<Route> => ({ menus: entries });
 /** Files that every site builds. */
 const siteFiles: readonly Route[] = [
   file('/404.html', 'public/404.html'),
+  file('/.well-known/security.txt', 'public/.well-known/security.txt'),
   file('/fonts/archivo-latin.woff2', 'public/fonts/archivo-latin.woff2'),
   file('/fonts/ibm-plex-mono-latin-500-normal.woff2', 'public/fonts/ibm-plex-mono-latin-500-normal.woff2'),
   file('/fonts/OFL-Archivo.txt', 'public/fonts/OFL-Archivo.txt'),
