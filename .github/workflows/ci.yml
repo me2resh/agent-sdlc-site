@@ -39,4 +39,6 @@ jobs:
           name: standards-site-dist
           path: apps/site/dist
           if-no-files-found: error
+          # Keep the hidden .well-known folder (security.txt) in the artifact.
+          include-hidden-files: true
           retention-days: 7
